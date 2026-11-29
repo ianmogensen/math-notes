@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{The real nonnegative rank of Liu's threefold 1-product}
+\author{Ian Mogensen}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the \(24\times39\) matrix \(S\) of Liu, the real nonnegative rank
+of \(S\otimes_1 S\otimes_1 S\) is \(41\). We give an explicit integer
+factorization and a lower bound valid for arbitrary nonnegative real factors.
+\end{abstract}
+
+\section*{Setup}
+Use the matrix \(S\) in
+\href{https://arxiv.org/html/2611.33631v1\#S3}{Liu (arXiv:2611.33631v1, Section 3)}.
+The graph \(G\) has six clusters \(C_j\), indexed modulo \(6\), each
+with two nodes. Join every node in \(C_j\) to each node in \(C_{j+1}\).
+The four edges between those clusters have type \(j\).
+The vector \(R_v\) indicates the four edges incident to \(v\).
+For \(t\in\mathbb Z/3\), \(X_t\) indicates the edges of types
+\(2t+2,2t+3,2t+4\) modulo \(6\). The \(39\) columns of \(S\)
+are \(X_t\) and \(X_t+10^6R_v\) for the three choices of \(t\) and
+the twelve choices of \(v\) in the shifted case.
+The 1-product here stacks three independently chosen columns in order.
+Its nonnegative rank is the least number of nonnegative vectors whose
+nonnegative linear combinations include every column.
+
+Let $M$ be the threefold 1-product, with three row blocks indexed by copies of the edge set of $G$. Write $L=10^6$, and let $A_s$ indicate the edges of type $2s$, for $s\in\mathbb Z/3$.
+
+\section*{Upper bound}
+
+Include all 36 stars supported in individual blocks. Include also the three generators $(A_s,A_s,0)$ for $s=0,1,2$ and the two generators $(0,0,A_s)$ for $s=0,1$. In a single block we have
+
+\[X_t=A_{t+1}+\sum_{v\in C_{2t+4}}R_v=A_{t+2}+\sum_{v\in C_{2t+3}}R_v,\]
+
+because the stars in each sum cover the two types incident to the indicated cluster exactly once. Thus the label $s$ for a column indexed by $t$ can be either element of $\mathbb Z/3\setminus\{t\}$. The first two blocks always have a common permitted label, and the third block always has a permitted label in $\{0,1\}$. Using the corresponding generators with coefficient one and adding the stars from the displayed identities gives the three base columns. For a shifted column, add $L$ times its one-block star. This generates every column of $M$ with 41 generators.
+
+\section*{Probe assignments}
+
+Suppose that $M$ has a factorization with $r\le40$ generators. Discard any zero generators and normalize each remaining generator $g$ to $\|g\|_\infty=1$. In any nonnegative representation of a vector $x$, the coefficient of $g$ is at most $\|x\|_\infty$, by evaluating at a coordinate where $g$ equals one.
+
+For each node $v$ of the disjoint union of the three copies of $G$, let $\widehat R_v$ be its one-block star. Use the probe $Y_v=\widehat R_v+L^{-1}(X_0,X_0,X_0)$, which is a scaled column of $M$. Fix a representation of each probe. Set
+
+\[\tau=1/6250,\qquad \beta=1/(L\tau)=1/160.\]
+
+Assign a generator to $v$ if its coefficient in $Y_v$ is at least $\tau$. Such a generator is at most $\beta$ outside the star of $v$. Every coordinate where it attains one therefore lies in every star to which it is assigned. Each edge belongs to exactly two stars, so a generator has at most two assignments. With two assignments, the nodes are the endpoints of a single edge in one block, and the generator is at most $\beta$ off that edge. Call such a generator centered at that edge.
+
+A private generator for a node is one assigned only to that node. Call a node deficient if it has no private generator. Each edge of a deficient node's star must have a generator centered there. Indeed, if $e$ were an edge with no such generator, every generator assigned to the deficient node would be at most $\beta$ at $e$. Probe coefficients are less than two, and coefficients of generators unassigned to this node are less than $\tau$. Hence $Y_v(e)\le40(2\beta+\tau)<1$, contradicting $Y_v(e)\ge1$.
+
+Let $b$ be the number of deficient nodes. Reserve one private generator for each of the $36-b$ other nodes. Call the remaining generators extras, and let $a$ be the number of assigned extras and $u$ the number of extras with no assignments. Then
+
+\[r=36-b+a+u,\qquad a+u\le4+b.\]
+
+If the deficient nodes span $m$ edges, the union of their stars has $4b-m$ edges. These require distinct centered generators among the assigned extras, so $a\ge4b-m$. The degree bound gives $m\le2b$, implying $b\le4$. For $b=2,3,4$, bipartiteness gives $m\le\lfloor b^2/4\rfloor$, and in each case $4b-m>4+b$. Thus $b$ is zero or one.
+
+\section*{Alternating sums and the unassigned generators}
+
+Call a block good if at most one assigned extra has assignments there. Call a node exceptional if an extra is assigned to it. In a good block the exceptional nodes consist of at most one node or two endpoints of an edge. Choose one node per cluster in the block, avoiding the exceptional nodes. This is possible because each cluster contains two nodes, and the endpoints of an edge belong to distinct clusters. The selected nodes give a six-cycle. Let $D$ be the alternating sum on its edges, with plus signs on even types, applied to that block. It annihilates every one-block star, since each selected node meets one cycle edge of each sign and every other node meets none. It takes value one on every $X_t$ in that block, since each $X_t$ contributes two even types and one odd type.
+
+For a reserved generator $g$ at a node $v$ that is not exceptional, $g$ is the only generator assigned to $v$. Write $Y_v=\lambda g+h$. Each entry of $h$ lies in $[0,40\tau]$, so $\lambda\ge 1-40\tau$ by evaluating on the star and using $g\le1$. The three signs of each kind in $D$ give $|D(h)|\le 3\cdot40\tau$. Also $D(Y_v)=L^{-1}$, so
+
+\[|D(g)|\le\frac{L^{-1}+3\cdot40\tau}{1-40\tau}<\frac1{50}.\]
+
+For every assigned extra and every reserved generator at an exceptional node, each of the six cycle entries is at most $\beta$. Indeed, the cycle avoids every exceptional node in its block, and assignments in other blocks bound the whole cycle by $\beta$. Consequently $|D(g)|\le3\beta<1/50$ for these generators as well.
+
+A small target is any column $(X_{t_1},X_{t_2},X_{t_3})$. All its coefficients are at most one by normalization. On each good block, the total contribution of the assigned generators to $D$ has absolute value at most $40/50<1$. Since the target has alternating sum one, some unassigned generator used in the target must have a positive coordinate in that block.
+
+We now count the unassigned generators needed to satisfy this condition. For each unassigned generator and each block where it is nonzero, choose one positive coordinate once and for all. Choose a forbidden index for that coordinate, meaning a value of $t$ for which $X_t$ vanishes there. Such an index exists for every edge. A generator can be used only if the target avoids its chosen forbidden index in every block where it is nonzero.
+
+Fix a good block and fix the target indices in the other two blocks. Among the unassigned generators nonzero in the good block, retain those whose chosen forbidden indices in the other blocks are avoided. There must be at least two retained generators. If there were zero, no generator could serve the block. If there were one, choosing its forbidden index in the good block would again leave no generator to serve it.
+
+Let $q$ be the number of good blocks. For each good block, average the retained count over independent uniform choices of the other indices. An unassigned generator nonzero in $d$ blocks contributes $(2/3)^{d-1}$ to this average for each good block in which it is nonzero. Thus its total contribution over good blocks is at most $d(2/3)^{d-1}\le4/3$, since $d\in\{1,2,3\}$. It follows that
+
+\[2q\le \frac43u.\]
+
+\section*{Excluding the budget of 40}
+
+If $b=1$, four centered generators are required in the deficient node's block. Since $a+u\le5$, at most one extra remains beyond those four, and $u\le1$. The other two blocks are good, contradicting the counting inequality.
+
+If $b=0$, we have $a+u\le4$. Each block that fails to be good needs at least two assigned extras, and each assigned extra is assigned within only one block. Hence at least one block is good, forcing $u\ge2$ and therefore $a\le2$. If $a=2$, at least two blocks are good, forcing $u\ge3$ although $a+u\le4$. If $a\le1$, all three blocks are good, forcing $u\ge5$. This exhausts the possibilities and proves the lower bound of 41.
+
+\paragraph{Verification and disclosure.}
+The accompanying Python program checks the integer upper-bound dictionary
+against all \(59{,}319\) columns. The lower bound is the argument above.
+AI tools assisted discovery, drafting, and code. This note is unrefereed.
+\end{document}

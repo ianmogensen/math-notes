@@ -1,0 +1,11 @@
+{
+  "title": "Solved Problems",
+  "creators": [
+    {
+      "name": "Mogensen, Ian"
+    }
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "description": "Unrefereed mathematical counterexamples, bounds, and partial theorems with exact verification code. AI tools assisted discovery, drafting, and verification."
+}
