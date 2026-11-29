@@ -1,7 +1,3 @@
-# Solved Problems
-
-Mathematical counterexamples, exact bounds, and partial theorems by Ian Mogensen with AI collaborators (GPT-6.2 Astra, GPT-6.2 Sol, Claude).
-
 ## Index
 
 | Problem | Primary Source | Outcome | Result | Verification |
