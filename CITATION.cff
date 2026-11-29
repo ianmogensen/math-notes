@@ -6,6 +6,12 @@ authors:
   - given-names: Ian
     family-names: Mogensen
     email: mogensen.ian@gmail.com
-abstract: "Unrefereed mathematical notes with AI assistance in discovery, drafting, and verification."
+references:
+  - type: software
+    title: "ChatGPT"
+    authors:
+      - name: "OpenAI"
+    version: "GPT-6.2 Sol" 
+abstract: "Math solutions with AI assistance in discovery, drafting, and verification."
 repository-code: https://github.com/ianmogensen/math-notes
 license: MIT
