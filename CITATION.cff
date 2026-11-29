@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use these notes or verifiers, please cite this repository."
+title: "Solved Problems"
+type: software
+authors:
+  - given-names: Ian
+    family-names: Mogensen
+    email: mogensen.ian@gmail.com
+license: MIT

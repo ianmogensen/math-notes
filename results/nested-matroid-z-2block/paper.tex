@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Real-rooted \(Z\)-polynomials for a family of two-block nested matroids}
+\author{Ian Mogensen}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+
+The \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjNestedMatroidZ}{nested-matroid conjecture} asks whether the \(Z\)-polynomial of every nested matroid has only real zeros. We prove it for the following family.
+
+\paragraph{Restricted theorem.}
+Let \(r\ge3\), \(m\ge2\), and take a set \(A\) of size \(r-1\) followed in the ground-set order by a set \(D\) of size \(m\). Take as bases all \(r\)-sets containing at most two elements of \(D\). Then the Z-polynomial is real-rooted. In the source's notation this means \(q_i=i+1\) for \(1\le i\le r-2\), and \(q_i=i+m-1\) for \(i=r-1,r\): the condition at \(r-2\) forces at least \(r-2\) elements of \(A\), and all other bounds then follow from strict increase. For \(r\ge4\) and \(m\ge3\), three elements of \(D\) form a dependent set of size \(3<r\), so this is an infinite non-paving family outside the sparse paving theorem of Xie and Zhang~\cite{XZ}.
+
+\paragraph{Recurrence convention.}
+We use the palindromicity of the matroid Z-polynomial in degree equal to the rank, and the defining KL degree bound (Proudfoot, Young, and Xu~\cite{PXY}). In particular we can compute using a simple recursion. In rank \(j>0\), sum the shifted contraction KL polynomials over nonempty flats, then add the unique polynomial of degree \(<j/2\) making the result palindromic in degree \(j\). Uniqueness follows since a palindromic difference supported strictly below the middle vanishes. In rank zero both polynomials are 1. All matroids used below are loopless. Simplifying parallel classes does not affect the recursion, because flats contain either all or none of each class, and the recursion on upper intervals uses only the ranked flat lattice.
+
+\paragraph{The uniform reference.}
+Write \(H_j,K_j\) for Z and KL of the uniform matroid of rank \(j\) on \(j+1\) elements, \(j\ge1\). In the formulas involving sequences only, set \(K_0=0\) as a sentinel (not a rank-zero KL polynomial). Put \(c_h=\binom{2h}{h}/(h+1)\). We first establish
+\[
+ H_j=\sum_{2h\le j}\binom{j}{2h}c_h t^h(1+t)^{j-2h},\qquad K_j+tK_{j-1}=B_j:=\sum_{2h\le j}\binom{j}{2h}c_h t^h.
+\]
+Indeed, define candidate \(K_j\) by the second formula. These meet the strict degree bound: to see this, put \(C(x)=\sum c_h x^h=(1-\sqrt{1-4x})/(2x)\) by the binomial expansion. Substitution gives \(C(-z/(1-z)^2)=1-z\). Thus, summing by the binomial series,
+\[
+ \sum_{d\ge0} z^d\sum_{h=0}^d(-1)^h\binom{d+h}{2h}c_h=\frac1{1-z}C\!\left(\frac{-z}{(1-z)^2}\right)=1.
+\]
+The coefficient of \(t^k\) in \(K_j\) vanishes for \(k>j\) by the recurrence. For \(k\le j\le 2k\), put \(d=j-k\). Unrolling \(K_j=B_j-tK_{j-1}\) gives that coefficient as \((-1)^k\sum_{h=0}^d(-1)^h\binom{d+h}{2h}c_h\), minus \((-1)^k\) if \(d=0\) (the unrolling stops before \(B_0\)). Indeed the term of degree \(h\) comes from \(B_{d+h}\), and \(h>d\) contributes zero. The displayed series proves the required vanishing.
+
+Uniform proper flats are precisely the subsets of sizes \(s<j\), and their contractions are uniform. The flat sum including the bottom with our candidates is therefore \(t^j+\sum_{s<j}\binom{j+1}{s}t^sK_{j-s}\). By Pascal's identity this is \(\sum_{s=0}^j\binom js t^s B_{j-s}\), with \(B_0=1\). Substitution and the binomial theorem give precisely the claimed formula for \(H_j\), which is palindromic. Recurrence uniqueness proves both uniform formulas. In particular \([t^h]tK_{2h-1}=c_h\) for \(h\ge1\), by the formula for \(B_{2h}\) and the strict degree bound.
+
+\paragraph{Enlarging the distinguished block.}
+For rank \(j\ge1\) use the theorem's construction with \(|A|=j-1\), and denote its polynomials by \(Z_{j,m},P_{j,m}\). At \(m=2\) it is uniform. Define
+\[
+ T_j=\sum_{1\le 2h\le j}\binom{j-1}{2h-1}c_h t^h,\qquad L_j=T_j-tK_{j-1}.
+\]
+Then \(\deg L_j<j/2\): in even rank the middle coefficient cancels by the preceding paragraph, and in odd rank both terms already satisfy the bound. We claim that \(P_{j,m}=K_j+(m-2)L_j\) and
+\[
+ Z_{j,m}=H_j+(m-2)\sum_{1\le 2h\le j}\binom{j-1}{2h-1}c_h t^h(1+t)^{j-2h}.
+\]
+To check this, the rank of a subset with occupancies \(s,b\) in \(A,D\) is \(\min(j,s+\min(b,2))\): an independent selection of at most two block elements and at most \(j\) total elements extends to a basis by filling from \(A\) and, if necessary, \(D\). Below full rank, flatness therefore allows zero, one, or all block elements, with any choice of \(s\) other elements subject to the rank bound. With zero block elements the contraction is the same family of rank \(j-s\). With one block element the remaining block becomes parallel and simplifies to one point, giving the uniform matroid of rank \(j-s-1\) on \(j-s\) elements. With the whole block present the contraction depends only on \(j,s\), not on \(m\) (it is uniform on the remaining elements of \(A\)).
+
+Insert the proposed bottom KL term and proceed by induction on \(j\) for all nonempty flats. Subtract the flat sum for \(m=2\). The full flat contributes \(t^j\) to each sum. For each \(s\) with \(s+2<j\), there are \(\binom{j-1}{s}\) whole-block proper flats in either sum, each with the same rank and contraction, so all these terms cancel. From zero-block flats one gets the terms involving \(L\) below, and from the increase in the number of singleton-block choices the terms involving \(K\). The difference is
+\[
+ (m-2)\sum_{s=0}^{j-1}\binom{j-1}{s}t^s(L_{j-s}+tK_{j-s-1})=(m-2)\sum_{s=0}^{j-1}\binom{j-1}{s}t^s T_{j-s}.
+\]
+Here the sentinel omits a singleton-block choice at full rank. This computation also works in rank one, where only bottom and top occur. Summing first at fixed \(h\) gives the claimed difference of Z-polynomials by the binomial theorem. It is palindromic in degree \(j\), so the KL degree bound and uniqueness finish the induction.
+
+\paragraph{Root argument.}
+Let \(G(x)=\sum_h\binom r{2h}c_h x^h\). We give the root argument for the uniform reference explicitly. The coefficient of \(t^i\) in \(H_r\) is
+\[
+ \binom ri\sum_h\frac{\binom ih\binom{r-i}{h}}{h+1}=\binom ri\frac{\binom{r+1}{i}}{i+1}
+\]
+by Vandermonde's identity, since \(\binom{i}{h}/(h+1)=\binom{i+1}{h+1}/(i+1)\). Consequently, up to a positive constant,
+\[
+ x^r H_r((x-1)/x)=\frac{1}{x(x-1)}\frac{d^r}{dx^r}\big[x^{r+1}(x-1)^{r+1}\big].
+\]
+Indeed the Leibniz coefficient on \(x^{r-i}(x-1)^i\) on the right is \(\binom ri (r+1)!^2/((r+1-i)!(i+1)!)\). Each differentiation gives one more distinct interior zero on \((0,1)\) by Rolle's theorem between consecutive zeros including the endpoints, which persist through order \(r\). Thus \(H_r\) has \(r\) distinct negative roots. Since \(H_r(t)=(1+t)^rG(t/(1+t)^2)\), every root of \(G\) is negative real: its preimages solve a quadratic (the root is nonzero since \(G(0)=1\)), are not \(-1\), and must be roots of \(H_r\). The roots of \(G\) are simple as well, since multiplicity in \(G\) would persist at a preimage.
+
+By \(\binom{r-1}{2h-1}=(2h/r)\binom r{2h}\), the corresponding polynomial for \(Z_{r,m}\) is exactly \(G(x)+a xG'(x)\), \(a=2(m-2)/r\). For \(a>0\), at each root of \(G\) its sign is opposite the derivative's sign. Hence it has one zero between every two successive roots of \(G\), and another between the largest root and zero (the leading coefficient of \(G\) is positive and the value at zero is 1). These account for the entire degree; constants and \(a=0\) need no argument. Finally each negative root \(u\) yields two negative real preimages under \(t/(1+t)^2\), since \(u(1+t)^2-t\) has discriminant \(1-4u>0\), product of roots 1 and negative sum. Any remaining factors of \(Z_{r,m}\) are powers of \(1+t\). This proves the restricted theorem. The case \(r=1\) is uniform up to simplifying one parallel class, and for \(r=2\) the family is uniform; the same computation includes both ranks.
+
+The calculation uses both the capacity two of the distinguished block and the size \(r-1\) of its complement: the singleton-block contractions then simplify to the very same corank-one uniform reference used in the difference formula. It does not resolve arbitrary two-block shapes, or general multi-block nested matroids.
+
+\paragraph{Verification.}
+AI tools assisted the exploration, proof drafting, and Python verification. The verifier checks the two polynomial identities from the flat-lattice definition for \(3\le r\le6\) and \(2\le m\le6\). The written argument establishes the all-parameter result. The note is unrefereed.
+
+\begin{thebibliography}{2}
+\bibitem{PXY} N.~Proudfoot, B.~Young, and Y.~Xu, \emph{The \(Z\)-polynomial of a matroid}, \href{https://arxiv.org/abs/1706.05575v1}{arXiv:1706.05575v1}.
+\bibitem{XZ} M.~H.~Y.~Xie and P.~B.~Zhang, \emph{Real-rootedness of the \(Z\)-polynomials of sparse paving matroids and strict interlacing for uniform matroids}, \href{https://arxiv.org/abs/2609.07636v1}{arXiv:2609.07636v1}.
+\end{thebibliography}
+\end{document}

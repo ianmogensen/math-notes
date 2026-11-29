@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill\penalty50\hskip1em\relax$\square$\par\medskip}
+
+\title{Quadratic lower bounds for Hamilton-connectedness in $\{K_{1,r+1}, K_{1,r+1}+e\}$-free split graphs}
+\author{Ian Mogensen\\ \small \texttt{mogensen.ian@gmail.com}}
+\date{November 29, 2026}
+
+\begin{document}
+\pdfstringdefDisableCommands{\def\texttt#1{#1}}
+\maketitle
+
+\begin{abstract}
+For each integer $r \ge 3$, let $\mathcal{C}_r$ denote the class of $r$-connected $\{K_{1,r+1}, K_{1,r+1}+e\}$-free split graphs, and let $n_{\mathrm{HC}}(r)$ be the least integer $n$ such that every graph in $\mathcal{C}_r$ of order at least $n$ is Hamilton-connected (Problem~6.1 of Tian and Dong, \href{https://arxiv.org/html/2603.12770v2\#S6}{arXiv:2603.12770v2}), with $n_{\mathrm{HC}}(r)=\infty$ if no such threshold exists. Generalizing the common-neighbor mechanism behind their $22$-vertex construction at $r=5$, we prove $n_{\mathrm{HC}}(4) \ge 15$, $n_{\mathrm{HC}}(6) \ge 33$, and $n_{\mathrm{HC}}(r) \ge \frac{r^2 - 2r + 17}{4}$ for every $r \ge 6$. Moreover, $n_{\mathrm{HC}}(r) \ge r^2 - 2r + 5$ whenever $r/2 - 1$ is a prime power, and $n_{\mathrm{HC}}(r) \ge (1 - o(1))r^2$ asymptotically. These constructions also refute Conjecture~1.14 of Zai, Lv, and Sabir (\href{https://arxiv.org/html/2611.32794v1\#S1}{arXiv:2611.32794v1}) for all $r \ge 6$.
+\end{abstract}
+
+\section{Introduction}
+A finite simple graph $G$ is \emph{Hamilton-connected} if every pair of distinct vertices is joined by a Hamiltonian path. Let $K_{1,r+1}+e$ denote the graph obtained from the star $K_{1,r+1}$ by adding an edge between two leaves. Tian and Dong~\cite{TDv1} proved that every $3$-connected $\{K_{1,4}, K_{1,4}+e\}$-free split graph of order at least $13$ is Hamilton-connected, and originally conjectured (Conjecture~6.1 of~\cite{TDv1}, restated as Conjecture~1.14 of~\cite{ZLS}) that order $2r+7$ suffices for all $r \ge 3$. In their revised preprint~\cite{TDv2}, they constructed a $22$-vertex counterexample at $r=5$ and posed Problem~6.1: determine the exact threshold $n_{\mathrm{HC}}(r)$ for $r \ge 3$, noting $n_{\mathrm{HC}}(3) \le 13$ and $n_{\mathrm{HC}}(5) \ge 23$.
+
+We give a quadratic lower bound for $n_{\mathrm{HC}}(r)$ and an explicit lower bound at $r=4$.
+
+\section{Main Results}
+
+\begin{lemma}\label{lem:main}
+Let $r \ge 3$ and $n \ge r + 2$. Suppose $G$ has a split partition $(S, I)$ with $|S| = |I| = n$ such that the bipartite subgraph between $S$ and $I$ is $r$-regular and every two distinct vertices in $S$ share at least $2$ common neighbors in $I$. Then $G \in \mathcal{C}_r$ and $G$ is not Hamilton-connected; hence $n_{\mathrm{HC}}(r) \ge 2n + 1$.
+\end{lemma}
+
+\begin{proof}
+Since $n \ge r+2$, we have $|V(G)| = 2n > r$, and any clique intersecting $I$ has size at most $r+1 < n$, so $S$ is the maximum clique. Deleting any set $T \subseteq V(G)$ of at most $r-1$ vertices leaves at least $n - (r-1) \ge 3$ vertices in the clique $S \setminus T$, while every remaining vertex in $I \setminus T$ has $r$ neighbors in $S$ and thus retains at least one neighbor in $S \setminus T$. Therefore $G - T$ is connected, and $G$ is $r$-connected.
+
+Suppose for a contradiction that $G$ contains an induced copy of $K_{1,r+1}$ or $K_{1,r+1}+e$, with center $c$ and leaf set $L$ of size $r+1$ spanning at most one edge. Every vertex of $I$ has degree $r$, so $c \in S$. Because $S$ is a clique, $|L \cap S| \le 2$; because $|N_I(c)| = r$, $|L \cap S| \ge 1$.
+\begin{itemize}
+\item If $|L \cap S| = 1$, say $L \cap S = \{s\}$, then $L \cap I = N_I(c)$. Since $|N_I(c) \cap N_I(s)| \ge 2$, $G[L]$ contains at least two edges, a contradiction.
+\item If $|L \cap S| = 2$, say $L \cap S = \{s_1, s_2\}$, then $L \cap I = N_I(c) \setminus \{y\}$ for some $y \in N_I(c)$. Since $|N_I(c) \cap N_I(s_1)| \ge 2$, $s_1$ has at least one neighbor in $L \cap I$. Together with $s_1 s_2$, $G[L]$ spans at least two edges, a contradiction.
+\end{itemize}
+Hence $G \in \mathcal{C}_r$. Finally, along any Hamiltonian path with both endpoints in $S$, the $n$ vertices of the independent set $I$ must occupy distinct gaps between consecutive vertices of $S$; since there are only $n-1$ such gaps, no such path exists.
+\end{proof}
+
+\begin{theorem}\label{thm:small}
+We have $n_{\mathrm{HC}}(4) \ge 15$ and $n_{\mathrm{HC}}(6) \ge 33$.
+\end{theorem}
+
+\begin{proof}
+For $r = 4$, take $S = \{s_i : i \in \mathbb{Z}_7\}$, $I = \{x_j : j \in \mathbb{Z}_7\}$, and join $s_i$ to $x_j$ if and only if $j - i \in D_4 = \{0, 3, 5, 6\} \subseteq \mathbb{Z}_7$. Since $\{1,2,4\}$ is a $(7,3,1)$-difference set, its complement $D_4$ satisfies $|D_4 \cap (D_4 + d)| = 2$ for every nonzero $d \in \mathbb{Z}_7$. Thus every two distinct vertices in $S$ share two common neighbors in $I$, and Lemma~\ref{lem:main} with $n = 7 \ge 4+2$ gives a $14$-vertex graph in $\mathcal{C}_4$ that is not Hamilton-connected.
+
+For $r = 6$, index $S$ and $I$ by $\mathbb{F}_2^4$ and join $s_u$ to $x_v$ if and only if $u + v \in D_6$, where $D_6 = \{0000, 1000, 0100, 0010, 0001, 1111\} \subset \mathbb{F}_2^4$. The $\binom{6}{2} = 15$ unordered sums of distinct elements of $D_6$ realize all $15$ nonzero vectors of $\mathbb{F}_2^4$ (four of weight~$1$, six of weight~$2$, four of weight~$3$, and one of weight~$4$). Hence for every nonzero $d \in \mathbb{F}_2^4$, the intersection $D_6 \cap (D_6 + d)$ consists of the unique pair $\{a,b\} \subset D_6$ with $a + b = d$, so $|D_6 \cap (D_6 + d)| = 2$. Lemma~\ref{lem:main} with $n = 16 \ge 6+2$ gives a $32$-vertex graph in $\mathcal{C}_6$ that is not Hamilton-connected.
+\end{proof}
+
+\begin{theorem}\label{thm:quad}
+For every integer $r \ge 6$,
+\[
+n_{\mathrm{HC}}(r) \ge \frac{r^2 - 2r + 17}{4}.
+\]
+Moreover, if $r = 2(q+1)$ for a prime power $q \ge 2$, then $n_{\mathrm{HC}}(r) \ge r^2 - 2r + 5$, and asymptotically $n_{\mathrm{HC}}(r) \ge (1 - o(1))r^2$.
+\end{theorem}
+
+\begin{proof}
+Let $q$ be a prime power with $2(q+1) \le r$, and let $PG(2,q)$ be the projective plane of order $q$, which has $m = q^2+q+1$ points and $m$ lines, each incident to $q+1$ elements, with every two lines meeting in one point. Form a bipartite graph $B_0$ on parts $S, I$ of size $n = 2m$ by replacing each line (respectively, point) with two twin vertices and joining a line-twin to a point-twin whenever the line and point are incident. Then $B_0$ is $2(q+1)$-regular, and any two distinct vertices in $S$ share either $2(q+1) \ge 2$ neighbors (if twins) or at least $2$ neighbors (from the two twins of a shared point).
+
+When $r = 2(q+1)$, Lemma~\ref{lem:main} applies directly with $2n = 4(q^2+q+1) = r^2 - 2r + 4$, giving $n_{\mathrm{HC}}(r) \ge r^2 - 2r + 5$.
+
+For general $r\ge6$, let $q$ be the largest prime power with $q\le (r-2)/2$. Such a $q$ exists since $2\le (r-2)/2$. If $p$ is the largest power of $2$ at most $(r-2)/2$, then $p\le q$ and $(r-2)/2<2p\le2q$, hence $r\le4q+1$. Since $q\ge2$, it follows that $n=2(q^2+q+1)\ge r+2$. The bipartite complement of $B_0$ is $(n-2(q+1))$-regular. A positive-degree regular bipartite graph on equally sized parts has a perfect matching by Hall's condition: counting edges incident to a subset on one side shows its neighborhood is at least as large. Removing one matching keeps the graph regular, so the complement decomposes into perfect matchings (equivalently, by K\H{o}nig's edge-coloring theorem). Add $r-2(q+1)$ of these matchings. The resulting bipartite graph is $r$-regular and the original common neighbors survive.
+
+Lemma~\ref{lem:main} applies. As $r\le4q+1$,
+\[
+\frac{r^2-2r+17}{4}\le 4q^2+4 < 4(q^2+q+1)+1 \le n_{\mathrm{HC}}(r).
+\]
+The graph has order $4(q^2+q+1)\ge 8q+9\ge 2r+7$ for $q\ge2$, so it also contradicts Conjecture~1.14 at this $r$.
+
+By the prime number theorem, for each fixed $0<\varepsilon<1$ the interval $((1-\varepsilon)x,x]$ contains a prime for all sufficiently large $x$. Applying this to $x=(r-2)/2$ gives $q/(r/2)\to1$, hence $(2n+1)/r^2\to1$ and the stated asymptotic lower bound.
+\end{proof}
+
+\noindent\textbf{Remark.} Double-counting common-neighbor pairs in any bipartite graph satisfying the hypotheses of Lemma~\ref{lem:main} gives $n\binom{r}{2} \ge 2\binom{n}{2}$, so $2n \le r^2 - r + 2$. Hence Theorem~\ref{thm:quad} is asymptotically optimal among the balanced $r$-regular constructions with the pairwise common-neighbor condition of Lemma~\ref{lem:main}.
+
+\paragraph{The 20-vertex witness.}
+At $r=6$, take $n=10$ and index both parts by $\mathbb Z_{10}$. Join $s_i$ to $x_j$ when $j-i\in\{0,1,2,3,4,5\}$ modulo $10$. The cross graph is $6$-regular, and any two clique vertices have at least $6+6-10=2$ common neighbors. Lemma~\ref{lem:main} applies and $20\ge 2r+7$. This is the saved witness checked by the accompanying Lean certificate.
+
+\section*{Acknowledgments}
+I used AI tools for exploration, ideation, and manuscript preparation---without them I would have gotten nowhere on this problem. The three finite witnesses were checked in Python.
+
+\begin{thebibliography}{3}
+\bibitem{TDv1} T.~Tian and F.~Dong, \emph{Every $3$-connected $\{K_{1,4}, K_{1,4}+e\}$-free split graph of order at least $13$ is Hamilton-connected}, \href{https://arxiv.org/html/2603.12770v1\#S6}{arXiv:2603.12770v1} (March 2026).
+\bibitem{TDv2} T.~Tian and F.~Dong, \emph{Every $3$-connected $\{K_{1,4}, K_{1,4}+e\}$-free split graph of order at least $13$ is Hamilton-connected}, \href{https://arxiv.org/html/2603.12770v2\#S6}{arXiv:2603.12770v2} (November 2026).
+\bibitem{ZLS} J.~Zai, W.~Lv, and E.~Sabir, \emph{Spanning cyclability of split graphs}, \href{https://arxiv.org/html/2611.32794v1\#S1}{arXiv:2611.32794v1} (November 2026).
+\end{thebibliography}
+
+\end{document}

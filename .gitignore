@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
