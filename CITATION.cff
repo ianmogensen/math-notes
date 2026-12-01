@@ -11,7 +11,12 @@ references:
     title: "ChatGPT"
     authors:
       - name: "OpenAI"
-    version: "GPT-6.2 Sol" 
+    version: "GPT-6.2 Sol"
+  - type: software
+    title: "Claude"
+    authors:
+      - name: "Anthropic"
+    version: "Claude Opus 5.5"
 abstract: "Math solutions with AI assistance in discovery, drafting, and verification."
 repository-code: https://github.com/ianmogensen/math-notes
 license: MIT
