@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{A star counterexample to Schur-log-concavity of the weighted-bond chromatic symmetric function}
+\author{Ian Mogensen}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(F_d\) be the degree-\(d\) homogeneous component of the weighted-bond chromatic symmetric function \(\Psi_G\) of González D'León and Wachs. For the star \(G=K_{1,17}\) and \(d=8\), the coefficient of \(s_{(15,1)}\) in \(F_8^2-F_7F_9\) is \(-354{,}585{,}660\). This disproves their Conjecture 7.3 (arXiv:2608.08692v2), which states that \(\Psi_G\) is Schur-log-concave for every graph. We derive the value in closed form from the paper's \(e\)-expansion for stars.
+\end{abstract}
+
+\section*{Result}
+Let \(G=K_{1,17}\) be the star with centre \(0\) and leaves \(1,\dots,17\). Write \(F_d\) for the degree-\(d\) homogeneous component of \(\Psi_G\). In the Schur expansion of
+\[F_8^2-F_7F_9,\]
+the coefficient of \(s_{(15,1)}\) is \(-354{,}585{,}660\). This contradicts the conjecture of
+\href{https://arxiv.org/abs/2608.08692v2}{González D'León and Wachs (arXiv:2608.08692v2, Conjecture 7.3)}, which states that \(\Psi_G\) is Schur-log-concave for every graph \(G\). In other words, the conjecture asserts that \(F_d^2-F_{d-1}F_{d+1}\) is Schur-positive for all \(d\ge1\). The source reports that the conjecture was checked computationally for all connected graphs with at most \(7\) vertices. Our counterexample has \(18\) vertices. We are not aware of an earlier counterexample.
+
+\section*{Setup}
+We follow the source. For a graph \(G\), \(\Pi^\infty_G\) is the multiweighted bond poset. Its elements are partitions \(\pi\) of \(V(G)\) into blocks that induce connected subgraphs. Each block \(B\) carries a finitely supported weight vector of nonnegative integers with sum \(|B|-1\). The order is refinement, and the weight of a coarser block must dominate, coordinatewise, the sum of the weights of the blocks merged into it. The minimum \(\hat0\) is the partition into singletons with zero weights. Equation (7.1) of the source defines
+\[\Psi_G(\mathbf x)=\sum_{\boldsymbol\pi\in\Pi^\infty_G}\mu(\hat0,\boldsymbol\pi)\,\mathbf x^{w(\boldsymbol\pi)},\]
+where \(w(\boldsymbol\pi)\) is the sum of the block weights. Equivalently, \(\Psi_G=\sum_{\pi\in\Pi_G}M_{G|_\pi}\), where \(\Pi_G\) is the bond lattice and \(M_H\) is the top-degree Möbius generating function of \(H\). For a graph with \(n\) vertices and \(k\) components, \(M_H\) is homogeneous of degree \(n-k\). It is multiplicative over connected components, and \(M\) of a single vertex equals \(1\).
+
+We use two facts stated in the source.
+\begin{itemize}
+\item The \(e\)-expansion for stars (credited there to González D'León):
+\[(-1)^{m}M_{St_{m+1}}(\mathbf x)=\sum_{\sigma\in\mathfrak S_{m}}e_{\mathrm{co}(\mathrm{Des}(\sigma))}(\mathbf x),\]
+where \(\mathrm{co}(S)\) is the composition of \(m\) determined by \(S\subseteq[m-1]\).
+\item The specialization \(\Psi_G(t,0,0,\dots)=t^{|V|}\chi_G(1/t)\).
+\end{itemize}
+
+\section*{Reduction to two variables}
+Set \(x_1=x\), \(x_2=y\) and \(x_i=0\) for \(i\ge3\). This specialization is a ring homomorphism, so it commutes with forming \(F_d^2-F_{d-1}F_{d+1}\). It sends \(s_\lambda\) to \(0\) when \(\lambda\) has more than two parts. For \(0\le j\le d\),
+\[s_{(2d-j,j)}(x,y)=(xy)^j\sum_{i=0}^{2d-2j}x^{2d-2j-i}y^{i}.\]
+Thus the coefficient of \(x^{2d-j}y^j\) in \(s_{(2d-k,k)}(x,y)\) is \(1\) if \(k\le j\) and \(0\) otherwise, for \(j\le d\).
+
+Let \(D=F_d^2-F_{d-1}F_{d+1}=\sum_{\lambda\vdash 2d}c_\lambda s_\lambda\). Write \(p_j\) for the coefficient of \(x^{2d-j}y^j\) in \(D(x,y,0,\dots)\). Then \(p_j=\sum_{k\le j}c_{(2d-k,k)}\), and hence
+\[c_{(2d-j,j)}=p_j-p_{j-1}\qquad(0\le j\le d,\ p_{-1}=0).\]
+In particular, \(c_{(2d-1,1)}=p_1-p_0\).
+
+\section*{The homogeneous components for stars}
+Let \(G=K_{1,n}=St_{n+1}\). Every block that avoids the centre induces a connected subgraph and is therefore a singleton. A bond partition is therefore determined by the set \(S\) of leaves in the centre's block, and \(G|_\pi\) is \(St_{|S|+1}\) together with isolated vertices. Multiplicativity gives
+\[\Psi_{K_{1,n}}=\sum_{k=0}^{n}\binom nk M_{St_{k+1}},\qquad F_d=\binom nd M_{St_{d+1}}.\]
+Write \(F_k(x,y,0,\dots)=\sum_j f_{k,j}\,x^{k-j}y^j\). In two variables \(e_r=0\) for \(r\ge3\), \(e_1=x+y\) and \(e_2=xy\).
+
+Only the all-ones composition contributes to \(x^d\), and it comes only from the decreasing permutation. It contributes \(e_1^d\), whose coefficient of \(x^{d-1}y\) is \(d\).
+
+The terms of \(y\)-degree exactly one come from \(e_1^d\) and from \(e_2e_1^{d-2}\). The term \(e_2e_1^{d-2}\) appears when \(\mathrm{co}(\mathrm{Des}\,\sigma)\) has a single part \(2\) and all other parts equal to \(1\). This happens exactly when \(\sigma\) has one ascent. There are \(2^d-d-1\) such permutations (an Eulerian number), and each one contributes coefficient \(1\). Hence
+\[f_{d,0}=(-1)^d\binom nd,\qquad f_{d,1}=(-1)^d\binom nd(2^d-1).\]
+
+\paragraph{Cross-check from the Möbius function.}
+The element whose centre block has leaf set \(S\), \(|S|=a+b\), and two-variable weight \((a,b)\) has a simple lower interval. Below it lie the elements whose centre block has leaf set \(T\subseteq S\) and weight \((a',b')\) with \(a'+b'=|T|\), \(a'\le a\) and \(b'\le b\). All other vertices are singletons in these elements. For each \((a',b')\) there are \(\binom{a+b}{a'+b'}\) such elements, and their Möbius values depend only on \((a',b')\). Call this value \(m(a',b')\). Then
+\[\sum_{a'\le a,\ b'\le b}\binom{a+b}{a'+b'}m(a',b')=0\quad\text{for }(a,b)\ne(0,0).\]
+Binomial inversion gives \(m(d,0)=(-1)^d\). Using \(\sum_{k=1}^{d}\binom dk(-1)^k(2^k-1)=(-1)^d\), it also gives \(m(d-1,1)=(-1)^d(2^d-1)\). Both agree with the formulas above. The one-variable part \(\sum_k(-1)^k\binom nk t^k=(1-t)^n\) also agrees with \(t^{n+1}\chi_G(1/t)\) for \(\chi_G(t)=t(t-1)^n\).
+
+\section*{Proof}
+Take \(n=17\) and \(d=8\), and set
+\[A=\binom{17}{7}=19448,\qquad B=\binom{17}{8}=24310,\qquad C=\binom{17}{9}=24310.\]
+Collecting the coefficients of \(x^{16}\) and \(x^{15}y\) in \(D\) gives
+\[p_0=f_{8,0}^2-f_{7,0}f_{9,0}=B^2-AC,\]
+\[p_1=2f_{8,0}f_{8,1}-f_{7,0}f_{9,1}-f_{7,1}f_{9,0}=510B^2-638AC.\]
+In general,
+\[c_{(2d-1,1)}=2^{d-1}(4B^2-5AC)-3(B^2-AC),\]
+with \(A=\binom n{d-1}\), \(B=\binom nd\), \(C=\binom n{d+1}\). Here \(C=B\) and \(A/B=8/10=4/5\), so \(4B^2-5AC=B(4B-5A)=0\). Numerically,
+\[B^2=590{,}976{,}100,\qquad AC=472{,}780{,}880,\qquad p_0=B^2-AC=118{,}195{,}220,\]
+\[p_1=-236{,}390{,}440,\qquad c_{(15,1)}=p_1-p_0=-3\cdot118{,}195{,}220=-354{,}585{,}660<0.\]
+Therefore \(F_8^2-F_7F_9\) is not Schur-positive for \(G=K_{1,17}\), and Conjecture 7.3 fails.
+
+\paragraph{Remark.}
+For \(P_3\) at \(d=1\) the source's Example 7.4 gives \(3s_{1,1}+2s_2\). Direct computation gives \(3e_1^2-e_2=3s_2+2s_{1,1}\), so the two labels appear to be interchanged. Both coefficients are positive either way, so this does not affect that example or the present note.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}
