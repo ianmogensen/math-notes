@@ -11,7 +11,7 @@
 
 | Problem | Primary Source | Type | Verification Script |
 | --- | --- | --- | --- |
-| [Real-rooted Z-polynomials for an infinite two-block family of nested matroids, including non-paving cases](results/nested-matroid-z-2block/) | [SymCat, Nested Matroid Z Conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjNestedMatroidZ) | Partial Theorem | [verify.py](results/nested-matroid-z-2block/verify.py) checks the exact Z and KL identities in 20 cases. The paper proves real-rootedness for the whole family. |
+| [Real-rooted Z-polynomials of nested matroids: unbounded-rank families and 15 obstructions](results/nested-matroid-z/) | [SymCat, Nested Matroid Z Conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjNestedMatroidZ) | Partial Theorems *(full conjecture open)* | [verify.py](results/nested-matroid-z/verify.py) runs three exact verifiers (default under 30 s each; `--full` reruns the height-14 and rank-799 certificates). The written proofs cover two-block shapes `((2,b),(r-2,s))` and `((3,b),(r-3,s))`, boards with at most 14 nonempty rows, and single-column boards, all in unbounded rank. |
 
 ## Verification
 

@@ -16,4 +16,8 @@ jobs:
       - name: Run each result verifier
         shell: bash
         run: |
-          for d in results/*/; do (cd "$d" && python verify.py); done
+          set -e
+          for d in results/*/; do
+            if [ -f "$d/requirements.txt" ]; then python -m pip install -r "$d/requirements.txt"; fi
+            (cd "$d" && python verify.py)
+          done
