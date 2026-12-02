@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-02T00:20:47.773450+00:00",
+  "round": "runs/20261201T221504Z-50f19e82/round-02",
+  "status": "prose_proof_reviewed",
+  "target": {
+    "key": "arxiv:2607.07688:conj-gamma5-minus",
+    "title": "Finch's conjecture on the maximal inverse entry of 5×5 unimodular integer matrices: γ₅⁻(k) = k(4k−1)(4k²−2k+1) (2026)",
+    "source_url": "https://arxiv.org/abs/2607.07688v4",
+    "arxiv_id": "2607.07688v4",
+    "source_locator": "Unnumbered 'Conjecture' for γ₅⁻ stated after the 4×4 theorem in 'Small Matrices with Large Inverses: Unimodular 4×4 Cases' (Finch, v4 dated 17 Aug 2026). It sits next to the γ₅⁺ conjecture and the γ₆⁻ conjecture, before Addenda I–III.",
+    "statement": "Statement: for every integer k ≥ 2, γ₅⁻(k) = k(4k−1)(4k²−2k+1) = 16k⁴ − 12k³ + 6k² − k. Here γₙ⁻(k) is the maximum of ‖M⁻¹‖ over all n×n integer matrices M with det M = ±1 and ‖M‖ = k. The norm ‖·‖ is the maximum absolute entry. Because det M = ±1, ‖M⁻¹‖ is the largest absolute 4×4 minor of M."
+  },
+  "stages": [
+    "load_feed",
+    "scout",
+    "prepare",
+    "baseline_replay",
+    "research",
+    "search-replay",
+    "research-turn-02",
+    "referee"
+  ],
+  "models": {
+    "referee": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    },
+    "prepare": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    },
+    "research-turn-02": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    },
+    "research": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    },
+    "scout": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    "writer": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  "contributors": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Sol"
+  ],
+  "verification": {
+    "confirmed": true,
+    "witness_k_checked": [
+      2,
+      300
+    ],
+    "polynomial_identities": true,
+    "section1_exhaustive_k_max": 15,
+    "section2_exhaustive": {
+      "configurations": 49152,
+      "hadamard_configurations": 576,
+      "extremal_configurations": 192,
+      "distinct_det_polynomials": 64,
+      "k_range": [
+        2,
+        400
+      ]
+    },
+    "details": "det M_k = -1 and det A_k = 16k^4-12k^3+6k^2-k as polynomials; ||M_k|| = k and ||M_k^-1|| = F(k) for k = 2..300; all inequalities of the proof hold as polynomial identities with nonnegative shifted coefficients; exhaustive finite cross-checks passed"
+  },
+  "sha256": {
+    "paper.pdf": "81ae585cda9f5351e827e14e04fda1216abe3d3a86a6a6ee934f09afa582c9b9",
+    "paper.tex": "d7ebdbac829ce03643c93500495ae49454ff1b736e793d0394d6cdb72b358dcd",
+    "verify.py": "b121b571fb27e7de76fc396fda4dd0e0b7aa702849f5076ad4c46ce87ace7ed6",
+    "WITNESS.json": "e872c8bf15a506d3be54634f0186c765e8373a6649e85a35b2d89194598154e9",
+    "README.md": "1df6c1396f4037ff9f96f18f767b61b7b9f54591a577ebc5784154ffd0bdc656"
+  },
+  "review": "independent referee accepted; hand audit",
+  "doi": "10.5281/zenodo.24734257"
+}

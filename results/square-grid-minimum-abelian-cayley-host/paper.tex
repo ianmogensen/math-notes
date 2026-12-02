@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Minimum abelian Cayley hosts of square grids}
+\author{Ian Mogensen}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\eta(G)\) be the least order of a finite abelian group having a Cayley graph that contains \(G\) as an induced subgraph. We prove that \(\eta(P_r\square P_r)=r(r+2)\) for every \(r\ge3\), answering a question of Fokam Souop and Bitjoka, which was open for all \(r\ge5\). The key step is that, for \(r\ge4\), every induced embedding of the grid into a \(4\)-regular abelian Cayley graph is affine.
+\end{abstract}
+
+\section*{Result}
+
+For a finite graph \(G\), let \(\eta(G)\) be the least order of a finite abelian group \(\Gamma\) such that, for some connection set \(S\subseteq\Gamma\) with \(S=-S\) and \(0\notin S\), there is an injection \(f\colon V(G)\to\Gamma\) with \(f(u)-f(v)\in S\) exactly when \(uv\in E(G)\) (an induced embedding into \(\operatorname{Cay}(\Gamma,S)\)). Fokam Souop and Bitjoka show \(r^2+r\le\eta(P_r\square P_r)\le r(r+2)\) for \(r\ge3\), report equality with the upper bound for \(r=3,4\), and ask whether \(\eta(P_r\square P_r)=r(r+2)\) for all \(r\ge3\), noting that the question is open for every \(r\ge5\); see
+\href{https://arxiv.org/abs/2611.38607}{Fokam Souop--Bitjoka (arXiv:2611.38607v1, Section 9, Problem 6, and Proposition 4.4)}.
+
+\paragraph{Theorem.} \(\eta(P_r\square P_r)=r(r+2)\) for every \(r\ge3\).
+
+We are not aware of an earlier resolution for \(r\ge5\).
+
+\section*{Setup and the upper bound}
+
+Write \(G_r=P_r\square P_r\) with vertex set \(\{0,\dots,r-1\}^2\), and \(M=r(r+2)=(r+1)^2-1\). The upper bound is Proposition 4.4 of the source: in \(\mathbb Z/M\mathbb Z\) with \(S=\{\pm1,\pm(r+1)\}\), the labelling \((i,j)\mapsto i+(r+1)j\) is an induced embedding. (The labels are distinct integers in \([0,(r-1)(r+2)]\), so a difference congruent to an element of \(S\) is equal to it, and \(\Delta i+(r+1)\Delta j=\pm1\) or \(\pm(r+1)\) with \(|\Delta i|,|\Delta j|\le r-1\) forces a grid edge.)
+
+For the lower bound, suppose \(G_r\) embeds in \(\operatorname{Cay}(\Gamma,S)\), with \(N=|\Gamma|<M\) and \(d=|S|\). Let \(U\) be the image of the grid and \(W=\Gamma\setminus U\). We identify a grid vertex with its label. Common neighbours of two vertices of \(U\) that lie in \(U\) correspond exactly to common grid neighbours, by inducedness.
+
+\section*{Counting edges}
+
+The host is \(d\)-regular, \(G_r\) has \(2r(r-1)\) edges and contains vertices of degree four, so \(d\ge4\), and the number of host edges between \(U\) and \(W\) is \(dr^2-4r(r-1)\le d(N-r^2)\). Hence
+\[
+N\ge2r^2-\frac{4r(r-1)}{d}. \tag{1}
+\]
+For \(d=4\) this is the bound \(N\ge r^2+r\). For \(d\ge5\) the right side is at least \((6r^2+4r)/5\), which is at least \(M\) when \(r\ge6\). For \(r=4\), (1) gives \(N\ge23\) when \(d=5\) and \(N\ge24\) when \(d\ge6\); a \(5\)-regular graph has even order, so \(N\ge24=M\). For \(r=5\) and \(d\ge5\), the only possibility with \(N<35\) is \(N=34\), \(d=5\); then the \(125-80=45\) edges leaving \(U\) use the entire degree sum of the nine vertices of \(W\), so \(W\) is independent. For \(r=3\), (1) leaves \(N\in\{12,13,14\}\) with \(d=4\), and \(N=14\) with \(d\in\{5,6\}\).
+
+So it remains to exclude: degree four for \(r\ge4\); \((N,d)=(34,5)\) for \(r=5\); and the listed cases for \(r=3\).
+
+\section*{Degree four, \(r\ge4\)}
+
+\paragraph{Lemma 1.} If \(r\ge4\) and \(d=4\), then \(N\ge M\).
+
+\emph{Proof.} Call a grid vertex interior if it has grid degree four; the interior vertices form the grid \(\{1,\dots,r-2\}^2\), which is connected, and each interior vertex has an interior neighbour along each axis because \(r\ge4\). All four host neighbours of an interior vertex lie in \(U\) and are its grid neighbours.
+
+\emph{Steps.} Let \(x\) and \(x+s\) be adjacent interior vertices. For each \(t\in S\setminus\{s,-s\}\), the vertices \(x,x+s,x+s+t,x+t\) are distinct and form a \(4\)-cycle in \(U\), and different \(t\) give different cycles. In \(G_r\) the only \(4\)-cycles are unit squares, and an edge between interior vertices lies in exactly two of them. Hence \(s\ne-s\), \(|S\setminus\{\pm s\}|=2\), and the two cycles are the two unit squares through the edge. Applying this to a horizontal interior edge at \(x\) shows that the vertical edges at \(x\) use the two steps of \(S\setminus\{\pm s\}\), so the other horizontal edge at \(x\) uses \(-s\); applying it to a vertical interior edge, the vertical steps at \(x\) are also mutually inverse. The squares through \(x,x+s\) show that the vertical steps at \(x+s\) equal those at \(x\), and the inverse pairing shows the same for the horizontal steps. By connectivity there are \(a,b\) with \(S=\{\pm a,\pm b\}\) such that every interior vertex \((i,j)\) has label \(c+ia+jb\) and its right, left, up and down neighbours differ from it by \(a,-a,b,-b\). Every non-corner boundary vertex is adjacent to an interior vertex, so it too has label \(c+\phi(i,j)\), where \(\phi\colon\mathbb Z^2\to\Gamma\), \(\phi(i,j)=ia+jb\).
+
+\emph{Short kernel vectors.} Every nonzero vector of \(\ell^1\)-length at most three is a difference of two non-corner positions: up to symmetry, \((u,0)=(u,1)-(0,1)\) for \(u\le3\), \((1,1)=(1,2)-(0,1)\) and \((2,1)=(2,2)-(0,1)\). So \(\phi\) has no nonzero kernel vector of length at most three. If \(\phi(v)=0\) with \(|v|_1=4\), subtract a unit vector \(e\) in a nonzero coordinate of \(v\) (with the same sign); then \(v-e\) has length three, is a difference of non-corner positions \(p-p'\), and \(\phi(p)-\phi(p')=-\phi(e)\in S\), so the non-adjacent vertices \(p,p'\) would be adjacent in the host. Hence \(\ker\phi\) has no nonzero vector of length at most four.
+
+\emph{Corners.} Let \(p\) be a corner with inward unit vectors \(e,e'\). Its label is a common neighbour of \(c+\phi(p+e)\) and \(c+\phi(p+e')\), so it equals \(c+\phi(p+e+v)=c+\phi(p+e'+v')\) for signed unit vectors \(v,v'\). Then \(\phi(e+v-e'-v')=0\) with \(|e+v-e'-v'|_1\le4\), so \(e+v=e'+v'\), whose solutions give the points \(p\) and \(p+e+e'\). The latter is a non-corner vertex, so injectivity forces the label \(c+\phi(p)\). Thus \(f=c+\phi\) on the whole grid.
+
+\emph{The block \(\{0,\dots,r\}^2\).} Let \(v=(v_1,v_2)\ne0\) with \(|v_1|,|v_2|\le r\) and \(\phi(v)=0\). If both \(|v_i|\le r-1\), \(v\) is a difference of grid positions, contradicting injectivity. If exactly one \(|v_i|=r\), subtracting a unit vector in that coordinate gives a difference \(p-p'\) of grid positions at distance at least \(r-1\ge3\) with \(\phi(p)-\phi(p')\in S\), contradicting inducedness. So the only possible coincidences of \(\phi\) on the block are its two pairs of opposite corners, and \(N\ge(r+1)^2-2=M-1\). If \(N=M-1\), both coincidences occur, \(\phi\) maps the block onto \(\Gamma\), and \(\ker\phi\supseteq\langle(r,r),(r,-r)\rangle\), a lattice of index \(2r^2\). Then \(N\) divides \(2r^2\). But \(N=r^2+2r-1\) satisfies \(N<2r^2<2N\), a contradiction. \(\square\)
+
+\section*{Order 34 at \(r=5\)}
+
+\paragraph{Lemma 2.} \(G_5\) has no induced embedding in a \(5\)-regular Cayley graph on an abelian group of order \(34\).
+
+\emph{Proof.} An abelian group of order \(34=2\cdot17\) is cyclic, so \(\Gamma=\mathbb Z/34\mathbb Z\), whose only involution is \(h=17\). As \(|S|=5\) is odd, \(S=\{h,\pm a,\pm b\}\) with \(a,b\notin\{0,h\}\), \(a\ne\pm b\); in particular \(a,b\not\equiv0\pmod{17}\). Recall that \(W\) is independent and \(|W|=9\).
+
+Translate so that the centre \((2,2)\) has label \(0\). The interior vertices are \(\{1,2,3\}^2\); each has exactly one host neighbour in \(W\). The centre has one host neighbour \(s\in W\), and its four grid neighbours (the \emph{arms}) have labels \(A=S\setminus\{s\}\), which is an independent set. Two arms are \emph{opposite} if they are opposite across the centre; their only common neighbour in \(U\) is \(0\). Two perpendicular arms have exactly one other common neighbour in \(U\), the diagonal vertex between them. For host vertices \(u,v\), the common neighbours correspond to ordered representations \(v-u=\sigma_1+\sigma_2\) with \(\sigma_i\in S\), via \(w=u+\sigma_1\).
+
+\emph{Opposite arms.} Let \(x,y\in A\) be opposite with \(x+y\ne0\). Then \(x+y\) is a common neighbour of \(x\) and \(y\) other than \(0\), so \(x+y\in W\), and it is the unique \(W\)-neighbour of both. Suppose some other arm \(z\) satisfies \(z\ne-x,-y\). Then \(x+z\) and \(y+z\) are nonzero neighbours of \(x\) and of \(y\) different from \(x+y\), so they lie in \(U\); being common neighbours of perpendicular arms, they are the two diagonal vertices adjacent to the arm \(z\), whose only common grid neighbour is \(z\). But \(x+y+z\) is also a common host neighbour of them, it lies in \(U\) because it is adjacent to \(x+y\in W\) and \(W\) is independent, and it differs from \(z\). This contradicts inducedness. Hence the other two arms are \(-x\) and \(-y\).
+
+If \(s\ne h\), then \(h\in A\); let \(y\) be the arm opposite \(h\). Then \(h+y\ne0\), and the other two arms would have to be \(-h=h\) and \(-y\), which is impossible. So \(s=h\) and \(A=\{\pm a,\pm b\}\).
+
+\emph{Representations.} If \(2t\) (\(t\in A\)) has the unique representation \(t+t\), then \(t\) and \(-t\) have only the common neighbour \(0\), so they are opposite. We classify coincidences \(\sigma_1+\sigma_2=\sigma_3+\sigma_4\ne0\) between distinct unordered pairs from \(S\); such pairs share no summand. First, \(h\ne\pm a\pm b\): otherwise, after renaming signs, \(a-(-b)=h\in S\) and the arms \(a,-b\) would be adjacent. Pairs avoiding \(h\): two doubled pairs give \(4a=0\), \(4b=0\) or \(2(a\mp b)=0\), impossible (\(\mathbb Z/34\mathbb Z\) has no element of order four, and \(a\mp b=h\) is excluded); two mixed pairs give \(\{x,y\}\) and \(\{-x,-y\}\), so \(2(x+y)=0\) and \(x+y=h\), excluded; a doubled and a mixed pair give \(b=3a\) after renaming. A pair containing \(h\), say \(\{h,a\}\) after renaming, can coincide only with \(\{-a,-a\}\), giving \(h=-3a\), impossible modulo \(17\), or with \(\{-a,\pm b\}\) or \(\{\pm b,\pm b\}\), giving \(h=a+2b\) after renaming. So either all nonzero two-term sums have unique representations, or after renaming \(b=3a\) or \(h=a+2b\).
+
+\emph{Case \(b=3a\).} Modulo \(17\) the elements \(h,\pm a,\pm b\) are \(0,\pm a,\pm3a\), so \(2b\equiv6a\) is represented only as \(3a+3a\); hence \(b,-b\) are opposite, and therefore so are the remaining arms \(a,-a\). Their common neighbours are \(0\), \(2a\) and \(a-b=-2a\), with \(2a\ne-2a\). Both of the last two would lie in \(W\), but \(a\) has only one \(W\)-neighbour.
+
+\emph{Case \(h=a+2b\).} Modulo \(17\), \(a\equiv-2b\), and the elements of \(S\) are \(0,\pm b,\pm2b\), so \(2a\equiv-4b\) is represented only as \(a+a\); hence \(a,-a\) are opposite, and so are \(b,-b\). Their common neighbours are \(0\), \(b+a\) and \(b+h\) (from \(-2b=a+h\)), which are distinct and nonzero; both would lie in \(W\), a contradiction as before.
+
+\emph{Unique representations.} Then \(a,-a\) and \(b,-b\) are opposite pairs, so the arms \(a\) and \(b\) are perpendicular, say at \((3,2)\) and \((2,3)\). The diagonal \((3,3)\) has label \(a+b\), the only nonzero common neighbour of \(a\) and \(b\), and likewise the diagonal \((3,1)\) has label \(a-b\). The vertex \(a+h\) is adjacent to \(h\in W\), so it lies in \(U\); it is adjacent to the arm \(a\) and differs from \(0\), \(a+b\) and \(a-b\), so it is the vertex \((4,2)\). Similarly \(b+h\) is the vertex \((2,4)\). The vertex \((4,3)\) is a common grid neighbour of \((4,2)\) and \((3,3)\) other than \((3,2)\). By uniqueness of the representation of \((a+b)-(a+h)=b+h\), the only common host neighbours of \(a+h\) and \(a+b\) are \(a\) and \(a+b+h\), so \((4,3)\) has label \(a+b+h\). But \(a+b+h\) is adjacent to \(b+h\), that is, \((4,3)\) would be adjacent to \((2,4)\), which it is not. \(\square\)
+
+\section*{The case \(r=3\)}
+
+\paragraph{Lemma 3.} \(\eta(G_3)\ge15\).
+
+\emph{Proof.} By the counting section we must exclude \(N\in\{12,13,14\}\) with \(d=4\), and \(N=14\) with \(d\in\{5,6\}\). The abelian groups are \(\mathbb Z/12\), \(K=\mathbb Z/3\times(\mathbb Z/2)^2\), \(\mathbb Z/13\) and \(\mathbb Z/14\). For \(K\) encode \((z,v)\) as \(4z+v\), where \(v\in\{0,1,2,3\}\) is a binary vector and vector addition is XOR.
+
+Translate the centre to \(0\), and let \(x_0<x_1<x_2<x_3\) be the arm labels (in the integer encoding), an independent \(4\)-subset of \(S\). For \(y\notin S\cup\{0\}\) put \(m(y)=\sum_i2^i[\,y-x_i\in S\,]\). A corner is adjacent to exactly two arms, one on each axis, and to no other arm, so the four corners have four distinct two-bit masks; these are the four pairs of perpendicular arms, and the two unused two-bit masks are the two pairs of opposite arms, a complementary pair \(\{3,12\}\), \(\{5,10\}\) or \(\{6,9\}\). Automorphisms of \(\Gamma\) preserve all of this, so it suffices to treat one connection set in each automorphism class (multiplication by units for cyclic groups; independent sign changes of \(z\) and permutations of the three nonzero vectors for \(K\)).
+
+The table lists, for each class, the inverse-class representatives \(R\) of \(S\) (with \(S=R\cup-R\)) and the largest number of distinct two-bit masks over all independent arm \(4\)-subsets; a dash means there is no independent \(4\)-subset.
+\begin{center}
+\begin{tabular}{l|c|l|l}
+Group & \(d\) & \(R\) & Maxima\\\hline
+\(\mathbb Z/12\) & 4 & (1,2), (1,3), (1,4), (1,5), (2,3), (2,4), (3,4) & --, 3, --, 2, 5, --, --\\
+\(K\) & 4 & (4,5), (5,6), (1,2,4), (1,2,5), (1,2,7) & --, 2, --, 3, 5\\
+\(\mathbb Z/13\) & 4 & (1,2), (1,3), (1,5) & --, 2, 4\\
+\(\mathbb Z/14\) & 4 & (1,2), (1,3), (1,4), (1,6), (2,4) & --, 2, 4, 2, --\\
+\(\mathbb Z/14\) & 5 & (1,2,7), (1,3,7), (1,4,7), (1,6,7), (2,4,7) & --, 3, 2, --, --\\
+\(\mathbb Z/14\) & 6 & (1,2,3), (1,2,4), (1,2,5), (1,2,6), (1,3,4), (1,3,5), (1,4,6), (2,4,6) & --, --, 3, --, --, 0, 3, --
+\end{tabular}
+\end{center}
+Only four classes reach four masks, all of degree four, so there the arm set is \(S\). Their labels \(y\) with two-bit masks are:
+\begin{center}
+\begin{tabular}{l|l|l|l}
+Group & \(R\) & pairs \((y,m(y))\) & adjacent forced corners\\\hline
+\(\mathbb Z/12\) & (2,3) & (1,10), (5,3), (6,6), (7,12), (11,5) & 5 and 7\\
+\(K\) & (1,2,7) & (3,3), (5,6), (6,5), (9,10), (10,9) & 6 and 9\\
+\(\mathbb Z/13\) & (1,5) & (4,10), (6,3), (7,12), (9,5) & 6 and 7\\
+\(\mathbb Z/14\) & (1,4) & (3,10), (5,3), (9,12), (11,5) & 5 and 9
+\end{tabular}
+\end{center}
+In each row the missing masks determine which complementary pair is unused, each of the four required masks occurs at a unique label, and the two labels in the last column are among the forced corners and differ by an element of \(S\). Since the corners of \(G_3\) are pairwise non-adjacent, no embedding exists. \(\square\)
+
+\section*{Proof}
+
+The upper bound \(\eta(G_r)\le r(r+2)\) is the source's construction. Suppose \(G_r\) embeds in a Cayley graph of degree \(d\) on an abelian group of order \(N<r(r+2)\). For \(r=3\) this contradicts Lemma 3. For \(r\ge4\), the counting section forces \(d=4\), except for \((N,d)=(34,5)\) when \(r=5\); the first is excluded by Lemma 1 and the second by Lemma 2. Hence \(\eta(G_r)=r(r+2)\) for all \(r\ge3\). \(\blacksquare\)
+
+\section*{Remark}
+
+The proof of Lemma 1 shows more: for \(r\ge4\), every induced embedding of \(G_r\) into a \(4\)-regular abelian Cayley graph is affine, \(f(i,j)=c+ia+jb\) with \(S=\{\pm a,\pm b\}\). The values for \(r=3,4\) were previously reported by computation in the source; the argument above covers them as well.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}

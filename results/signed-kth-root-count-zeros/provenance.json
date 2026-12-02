@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-02T00:21:15.544502+00:00",
+  "round": "runs/20261201T221403Z-bb44a472/round-02",
+  "status": "rate_limited",
+  "target": {
+    "key": "arxiv:2611.38356:conj-1.4",
+    "title": "Zeros of the signed root count T_k(c): does T_k(c)=0 force c(c−1) | k? (Rivera, 2026)",
+    "source_url": "https://arxiv.org/abs/2611.38356",
+    "arxiv_id": "2611.38356v1",
+    "source_locator": "Conjecture 1.4. Context: Proposition 1.5 (verification for c≤40, Table 2), Theorem 1.2 (mod-p congruences), Corollary 1.3 (radical version), Lemma 2.6 and Proposition 2.3 (EGF).",
+    "statement": "For integers k≥1 and c≥0 let T_k(c)=Σ_{π∈S_c, π^k=1} sgn(π), with T_k(0)=1. Equivalently, Σ_c T_k(c) t^c/c! = exp(Σ_{g|k} (−1)^{g+1} t^g/g). Conjecture 1.4: if k is even, c≥2 and T_k(c)=0, then c(c−1) divides k. Motivation: for even k, a permutation σ that has kth roots and has c fixed points has equally many even and odd kth roots exactly when T_k(c)=0."
+  },
+  "stages": [
+    "load_feed",
+    "scout",
+    "prepare",
+    "baseline_replay",
+    "research",
+    "referee"
+  ],
+  "models": {
+    "prepare": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    },
+    "research": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    },
+    "scout": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    "writer": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  "contributors": [
+    "Claude Opus 5.5"
+  ],
+  "verification": {
+    "confirmed": true,
+    "brute_force_pairs": 96,
+    "source_values": 6,
+    "exhaustive": {
+      "c_range": [
+        2,
+        30
+      ],
+      "k_divisors_of_lcm": 7680,
+      "zeros_found": 40563,
+      "c_values_with_zeros": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "valuation_identities_checked": 255616
+    },
+    "factorization_checks": 30
+  },
+  "sha256": {
+    "paper.pdf": "79901d8602b90e975c69c05ffb17e75655b4e3d118dc69e720c04192e8612a96",
+    "paper.tex": "42a67f56f6628a99e48a98797e6bc8464a0d63515fae1a7c57c355729384dd88",
+    "verify.py": "d0c039606d481ab37ea3f5b7569525275fe4ab677195a5de28c4de4040a322bf",
+    "WITNESS.json": "3e9fa342fe2c8186779d667f41a5946804d14aafa885be847ee9a948bca5e85f",
+    "README.md": "f1b595fcd3d66f573ba1dc60b582ef47029a528193147b4675398735c16a838b"
+  },
+  "review": "referee stage rate-limited; hand audit",
+  "doi": "10.5281/zenodo.24734273"
+}
