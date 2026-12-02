@@ -5,3 +5,6 @@ __pycache__/
 *.aux
 *.log
 *.out
+.zenodo.json
+.publish/
+zenodo.json
