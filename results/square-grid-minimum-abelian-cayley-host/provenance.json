@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-12-02T00:21:12.030554+00:00",
+  "round": "runs/20261201T221604Z-2dca825b/round-01",
+  "status": "prose_proof_reviewed",
+  "target": {
+    "key": "arxiv:2611.38607:problem-6-square-grid-cayley-host",
+    "title": "Minimum abelian Cayley hosts of square grids (2026)",
+    "source_url": "https://arxiv.org/abs/2611.38607v1",
+    "arxiv_id": "2611.38607v1",
+    "source_locator": "§9, Problem 6, with Proposition 4.4 for the bounds",
+    "statement": "For every integer r ≥ 3, is the least order η(P_r □ P_r) of a finite abelian Cayley host of the r-by-r square grid equal to r(r+2)? Here P_r is the path on r vertices, □ is the Cartesian product, and the grid must occur as an induced subgraph."
+  },
+  "stages": [
+    "load_feed",
+    "scout",
+    "prepare",
+    "baseline_replay",
+    "research",
+    "referee"
+  ],
+  "models": {
+    "referee": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    "prepare": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    },
+    "research": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    },
+    "scout": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    },
+    "writer": {
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "returned_model": [
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  "contributors": [
+    "GPT-6.2 Sol",
+    "Claude Opus 5.5"
+  ],
+  "verification": {
+    "confirmed": true,
+    "host_checked_r": [
+      3,
+      25
+    ],
+    "counting_exceptions_r_le_200": {
+      "3": [
+        [
+          14,
+          5
+        ],
+        [
+          14,
+          6
+        ]
+      ],
+      "5": [
+        [
+          34,
+          5
+        ]
+      ]
+    },
+    "exhaustive": {
+      "3": {
+        "orders": [
+          12,
+          14
+        ],
+        "group_degree_cases": 6,
+        "connection_sets": 93
+      },
+      "4": {
+        "orders": [
+          20,
+          23
+        ],
+        "group_degree_cases": 5,
+        "connection_sets": 233
+      },
+      "5": {
+        "orders": [
+          30,
+          34
+        ],
+        "group_degree_cases": 12,
+        "connection_sets": 35331
+      },
+      "6": {
+        "orders": [
+          42,
+          47
+        ],
+        "group_degree_cases": 8,
+        "connection_sets": 1806
+      }
+    },
+    "r3_tables": true
+  },
+  "sha256": {
+    "paper.pdf": "6b8fe4c945c361e52bd215efa10f0b56f970a58fc617e4fc0b8a0ccb9f43ea31",
+    "paper.tex": "a5d06464612c299a1bed21dcdf75bacd3393ee3b4d4aad1c598b14d0b1a2921a",
+    "verify.py": "dd31a88dd7632ed20ab65e8e73e7d8365900a7de01b66097d130c3b8d978d43f",
+    "WITNESS.json": "dd0698adac0a441e5e3def13dfd9595c19d1364642726446814658338ae06f18",
+    "README.md": "e1e69ea4d2ced9803f065040ae86fe0552e47a0921c0ca5b27717f018b407199"
+  },
+  "review": "independent referee accepted; hand audit",
+  "doi": "10.5281/zenodo.24734265"
+}

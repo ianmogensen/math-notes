@@ -1,0 +1,18 @@
+{
+  "problem": "Rivera, arXiv:2611.38356v1, Conjecture 1.4: if c >= 2 and T_k(c) = 0 then c(c-1) | k",
+  "definition": "T_k(c) = sum of sgn(pi) over pi in S_c with pi^k = 1; T_k(0) = 1",
+  "source_values": [
+    {"k": 2, "c": 9, "T": 28},
+    {"k": 4, "c": 9, "T": 6832},
+    {"k": 6, "c": 9, "T": -1764},
+    {"k": 72, "c": 9, "T": 0},
+    {"k": 12, "c": 4, "T": 0},
+    {"k": 56, "c": 8, "T": 2688}
+  ],
+  "known_zero_rules": [
+    "T_k(2) = 0 for every even k",
+    "T_k(3) = 0 iff 6 | k"
+  ],
+  "exhaustive_c_max": 30,
+  "series_checks": {"k_values": [1, 2, 4, 6, 12, 24, 36, 45, 72, 360], "primes": [2, 3, 5], "degree": 60}
+}

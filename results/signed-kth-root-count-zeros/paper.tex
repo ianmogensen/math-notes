@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Zeros of the signed count of k-th roots of permutations}
+\author{Ian Mogensen}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(T_k(c)\) be the signed count of permutations \(\pi\in S_c\) with \(\pi^k=1\). For a prime \(p\) with \(p^f\) exactly dividing \(k\) and \(q=p^{f+1}\), we show that \(v_p(T_k(c))=v_p(c!)-(f+1)N-v_p(N!)\), where \(N=\lfloor c/q\rfloor\), whenever \(c\ge q\) and \(c\equiv0,1\pmod q\). Consequently \(T_k(c)=0\) with \(c\ge2\) implies \(c(c-1)\mid k\), which proves Rivera's Conjecture 1.4 for every \(k\).
+\end{abstract}
+
+\section*{Result}
+
+For integers \(k\ge1\) and \(c\ge0\) let
+\[
+T_k(c)=\sum_{\pi\in S_c,\ \pi^k=1}\operatorname{sgn}(\pi),\qquad T_k(0)=1 .
+\]
+Rivera conjectures that if \(k\) is even, \(c\ge2\) and \(T_k(c)=0\), then \(c(c-1)\mid k\), and proves it for \(c\le40\) and at the level of radicals; see
+\href{https://arxiv.org/abs/2611.38356}{Rivera (arXiv:2611.38356v1, Conjecture 1.4)}. We prove the conjecture for every \(k\ge1\), as a consequence of an exact formula for the \(p\)-adic valuation of \(T_k(c)\) on the relevant residue classes.
+
+\paragraph{Theorem.} Let \(p\) be a prime, \(f=v_p(k)\) and \(q=p^{f+1}\). If \(c\ge q\) and \(c\equiv0\) or \(1\pmod q\), then, with \(N=\lfloor c/q\rfloor\),
+\[
+v_p\bigl(T_k(c)\bigr)=v_p(c!)-(f+1)N-v_p(N!).
+\]
+In particular \(T_k(c)\ne0\).
+
+\paragraph{Corollary.} If \(c\ge2\) and \(T_k(c)=0\), then \(c(c-1)\mid k\). The parity of \(k\) is not needed.
+
+We are not aware of an earlier proof of Conjecture 1.4.
+
+\section*{Setup}
+
+A permutation satisfies \(\pi^k=1\) exactly when all its cycle lengths divide \(k\), and a \(g\)-cycle has sign \((-1)^{g+1}\). By the exponential formula,
+\[
+\sum_{c\ge0}T_k(c)\frac{t^c}{c!}=\exp A_k(t),\qquad A_k(t)=\sum_{g\mid k}(-1)^{g+1}\frac{t^g}{g}. \tag{1}
+\]
+Fix a prime \(p\). Let \(\mathbb Z_{(p)}\) be the ring of rationals with denominator prime to \(p\), and \(v_p\) the \(p\)-adic valuation on \(\mathbb Q\). All series lie in \(\mathbb Q[[t]]\), with the usual formal \(\exp\) and \(\log\). For \(\alpha\in\mathbb Q\) and \(X\in t\mathbb Q[[t]]\) put \((1+X)^\alpha=\exp(\alpha\log(1+X))=\sum_{n\ge0}\binom{\alpha}{n}X^n\).
+
+\section*{Lemmas}
+
+\paragraph{Lemma 1.} If \(G\in\mathbb Z_{(p)}[[t]]\), then \(G(t)^p\equiv G(t^p)\pmod p\) coefficientwise.
+
+\emph{Proof.} Modulo \(p\), and modulo any power of \(t\), this is the identity \((\sum a_it^i)^p=\sum a_i^pt^{ip}=\sum a_it^{ip}\) in \(\mathbb F_p[t]\). \(\square\)
+
+\paragraph{Lemma 2.} If \(Y\in t\mathbb Z_{(p)}[[t]]\), then \(\exp(pY)\in1+p\,\mathbb Z_{(p)}[[t]]\).
+
+\emph{Proof.} \(\exp(pY)=\sum_n(p^n/n!)Y^n\), and for \(n\ge1\), with \(s_p(n)\ge1\) the base-\(p\) digit sum,
+\(v_p(p^n/n!)=n-\frac{n-s_p(n)}{p-1}\ge n-\frac{n-1}{p-1}\ge1\). \(\square\)
+
+\paragraph{Lemma 3 (Dieudonn\'e--Dwork).} Let \(F\in1+t\mathbb Q[[t]]\) satisfy \(F(t^p)=F(t)^pH\) with \(H\in1+p\,\mathbb Z_{(p)}[[t]]\). Then \(F\in\mathbb Z_{(p)}[[t]]\).
+
+\emph{Proof.} Write \(F=\sum a_nt^n\), and suppose \(a_0,\dots,a_{n-1}\in\mathbb Z_{(p)}\) for some \(n\ge1\). Let \(G=\sum_{i<n}a_it^i\). Modulo \(t^{n+1}\) we have \(F(t^p)\equiv G(t^p)\), since \(pn\ge n+1\), and \(F(t)^p\equiv G^p+pa_nt^n\), since \(G(0)=1\) and \(2n\ge n+1\). As \(H(0)=1\), comparing coefficients of \(t^n\) gives
+\[
+pa_n=[t^n]\bigl(G(t^p)-G(t)^pH\bigr).
+\]
+The right side lies in \(\mathbb Z_{(p)}\), and modulo \(p\) it is \([t^n](G(t^p)-G(t)^p)\equiv0\) by Lemma 1 and \(H\equiv1\). So \(a_n\in\mathbb Z_{(p)}\). \(\square\)
+
+\paragraph{Lemma 4.} Let \(\alpha=\pm1/q\) with \(q=p^{f+1}\). Then \(v_p\binom{\alpha}{n}=-h(n)\) with \(h(n)=(f+1)n+v_p(n!)\), and \(h\) is strictly increasing.
+
+\emph{Proof.} \(\binom{\pm1/q}{n}=\prod_{i=0}^{n-1}(\pm1-iq)\big/\bigl(q^n\,n!\bigr)\), and each \(\pm1-iq\) is a \(p\)-adic unit. Also \(h(n+1)-h(n)=f+1+v_p(n+1)\ge1\). \(\square\)
+
+\section*{Factorization of the generating function}
+
+Write \(k=p^fm\) with \(p\nmid m\). Every divisor of \(k\) is uniquely \(g=p^jd\) with \(0\le j\le f\) and \(d\mid m\), and \(1/d\in\mathbb Z_{(p)}\).
+
+\paragraph{Case \(p\) odd.} Here \((-1)^{g+1}=(-1)^{d+1}\). Put \(B(u)=\sum_{d\mid m}(-1)^{d+1}u^d/d\in u\mathbb Z_{(p)}[u]\), whose coefficient of \(u\) is \(1\). Then \(A_k(t)=\sum_{j=0}^{f}B(t^{p^j})/p^j\). Define
+\[
+E(t)=\exp\Bigl(\sum_{j\ge0}\frac{B(t^{p^j})}{p^j}\Bigr),\qquad W=E,\qquad C(u)=E(u)^{-1/q}.
+\]
+With \(u=t^q\) we have
+\[
+\sum_{j\ge f+1}\frac{B(t^{p^j})}{p^j}=\frac1q\log E(u),\qquad\text{hence}\qquad \exp A_k(t)=W(t)\,C(t^q).
+\]
+Moreover \(\log\bigl(E(t^p)/E(t)^p\bigr)=-pB(t)\), so \(E(t^p)=E(t)^pH\) with \(H\in1+p\mathbb Z_{(p)}[[t]]\) by Lemma 2, and \(E\in\mathbb Z_{(p)}[[t]]\) by Lemma 3.
+
+\paragraph{Case \(p=2\).} Here \(m\) is odd, and \((-1)^{g+1}\) is \(1\) for \(j=0\) and \(-1\) for \(j\ge1\). Put \(B(u)=\sum_{d\mid m}u^d/d\in u\mathbb Z_{(2)}[u]\). Then \(A_k(t)=B(t)-\sum_{j=1}^{f}B(t^{2^j})/2^j\). Define
+\[
+W(t)=\exp\Bigl(B(t)-\sum_{j\ge1}\frac{B(t^{2^j})}{2^j}\Bigr),\qquad V(u)=\exp\Bigl(\sum_{i\ge0}\frac{B(u^{2^i})}{2^i}\Bigr),\qquad C(u)=V(u)^{1/q}.
+\]
+Since \(\sum_{j\ge f+1}B(t^{2^j})/2^j=\frac1q\log V(t^q)\), again \(\exp A_k(t)=W(t)\,C(t^q)\). Direct computation gives
+\[
+\log\frac{W(t^2)}{W(t)^2}=2\bigl(B(t^2)-B(t)\bigr),\qquad \log\frac{V(u^2)}{V(u)^2}=-2B(u),
+\]
+so \(W,V\in\mathbb Z_{(2)}[[t]]\) by Lemmas 2 and 3.
+
+\paragraph{Common properties.} In both cases \(W\in\mathbb Z_{(p)}[[t]]\) and \(W=1+t+O(t^2)\): only \(B(t)\) contributes to the coefficient of \(t\) in \(\log W\), and with coefficient \(1\). Also \(C=(1+X)^\alpha\) with \(\alpha=\mp1/q\), where \(X=E-1\) (\(p\) odd) or \(X=V-1\) (\(p=2\)) lies in \(u\mathbb Z_{(p)}[[u]]\) and \([u]X=1\).
+
+\section*{Valuations of the coefficients}
+
+\paragraph{Lemma 5.} \(v_p\bigl([u^n]C\bigr)=-h(n)\) for every \(n\ge0\).
+
+\emph{Proof.} \([u^n]C=\sum_{i=0}^{n}\binom{\alpha}{i}[u^n]X^i\). Each \([u^n]X^i\) is in \(\mathbb Z_{(p)}\), and \([u^n]X^n=([u]X)^n=1\). By Lemma 4 the term \(i=n\) has valuation \(-h(n)\), and every term with \(i<n\) has valuation at least \(-h(i)>-h(n)\). The ultrametric inequality finishes the proof. \(\square\)
+
+\section*{Proof}
+
+\paragraph{Theorem.} By the factorization,
+\[
+[t^c]\exp A_k=\sum_{n=0}^{N}[u^n]C\cdot[t^{c-nq}]W .
+\]
+For \(n=N\) we have \(c-Nq\in\{0,1\}\), so \([t^{c-Nq}]W=1\) and this term has valuation exactly \(-h(N)\) by Lemma 5. For \(n<N\) the factor \([t^{c-nq}]W\) lies in \(\mathbb Z_{(p)}\), so the term has valuation at least \(-h(n)>-h(N)\). Hence \(v_p([t^c]\exp A_k)=-h(N)\), and by (1), \(T_k(c)=c!\,[t^c]\exp A_k\) has valuation \(v_p(c!)-(f+1)N-v_p(N!)\). \(\square\)
+
+\paragraph{Corollary.} Let \(c\ge2\) with \(T_k(c)=0\), and let \(p^e\) exactly divide \(c(c-1)\), \(e\ge1\). As \(\gcd(c,c-1)=1\), \(p^e\) divides \(c\) or \(c-1\). Suppose \(p^e\nmid k\). Then \(f=v_p(k)\le e-1\), so \(q=p^{f+1}\) divides \(p^e\). If \(q\mid c\), then \(c\equiv0\pmod q\) and \(c\ge q\). If \(q\mid c-1\), then \(c\equiv1\pmod q\) and \(c-1\ge q\), since \(c-1\ge1\). Either way the Theorem gives \(T_k(c)\ne0\), a contradiction. Hence every prime power exactly dividing \(c(c-1)\) divides \(k\), that is, \(c(c-1)\mid k\). \(\blacksquare\)
+
+\section*{Remark}
+
+The Theorem agrees with the values listed in the source. For instance \(T_4(9)=6832=2^4\cdot427\) (here \(p=2\), \(q=8\), \(N=1\), predicted \(v_2=7-3-0=4\)) and \(T_6(9)=-1764=-2^2\cdot3^2\cdot7^2\) (here \(p=3\), \(q=9\), \(N=1\), predicted \(v_3=4-2-0=2\)). The zero \(T_{72}(9)=0\) is consistent with the Corollary, since \(72=9\cdot8\).
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}
