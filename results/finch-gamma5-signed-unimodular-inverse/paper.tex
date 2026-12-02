@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Signed 5-by-5 unimodular matrices with large inverses: a proof of Finch's conjecture}
+\author{Ian Mogensen}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\gamma_5^-(k)\) be the largest possible entry of \(M^{-1}\) over \(5\times5\) unimodular integer matrices \(M\) whose largest entry in absolute value is \(k\). We prove Finch's conjecture that \(\gamma_5^-(k)=k(4k-1)(4k^2-2k+1)\) for every \(k\ge2\). The upper bound combines a divisibility argument on \(3\times3\) minors with Hadamard and Fischer inequalities and an exact evaluation over Hadamard sign patterns; an explicit family attains it.
+\end{abstract}
+
+\section*{Result}
+
+For an integer matrix \(M\) write \(\|M\|\) for the largest absolute value of an entry. Finch defines
+\[
+\gamma_n^-(\alpha)=\max\{\|M^{-1}\| : M\in\mathbb Z^{n\times n}\ \text{unimodular},\ \|M\|=\alpha\}
+\]
+and, among several conjectures for orders five and six, states that \(\gamma_5^-(k)=k(4k-1)(4k^2-2k+1)\) for \(k\ge2\); see
+\href{https://arxiv.org/abs/2607.07688}{Finch (arXiv:2607.07688v4, Addendum I)}. We prove this.
+
+\paragraph{Theorem.} For every integer \(k\ge2\),
+\[
+\gamma_5^-(k)=F(k):=k(4k-1)(4k^2-2k+1)=16k^4-12k^3+6k^2-k .
+\]
+
+Throughout, \(k\ge2\) is fixed, and we write
+\[
+N_0=4k^2,\qquad N_1=4k^2-2k+1,\qquad N_2=4k^2-4k+4,
+\]
+so that \(F=k(4k-1)N_1\). We are not aware of an earlier resolution of this case of Finch's conjecture.
+
+\section*{Reduction to \(4\times4\) minors}
+
+Let \(M\) be a \(5\times5\) integer matrix with entries in \([-k,k]\) and \(\det M=\pm1\). Then \(M^{-1}=\pm\operatorname{adj}(M)\), and the entries of \(\operatorname{adj}(M)\) are, up to sign, the \(4\times4\) minors of \(M\). So \(\|M^{-1}\|\) is the largest \(|\det A|\) over the \(4\times4\) submatrices \(A\) of \(M\). Fix such an \(A\). Permuting rows and columns of \(M\) changes \(\det M\) only by a sign, so we may assume
+\[
+M=\begin{pmatrix}A&c\\ r^{\mathsf T}&d\end{pmatrix},\qquad \det M=d\det A-r^{\mathsf T}\operatorname{adj}(A)\,c .
+\]
+The second identity is a polynomial identity in the entries; for invertible \(A\) it is \(\det M=\det A\,(d-r^{\mathsf T}A^{-1}c)\).
+
+\paragraph{Lemma 1.} The \(3\times3\) minors of \(A\) have greatest common divisor \(1\).
+
+\emph{Proof.} Let \(g\) be that gcd (if all of them vanish, then \(\operatorname{adj}A=0\) and \(\det A=0\), so \(\det M=0\), which is impossible). Every entry of \(\operatorname{adj}A\) is divisible by \(g\), and so is \(\det A\), by cofactor expansion. By the bordering identity, \(g\mid\det M=\pm1\). \(\square\)
+
+\paragraph{Decomposition.} For each entry choose \(s_{ij}\in\{\pm1\}\) with \(a_{ij}=s_{ij}|a_{ij}|\) (take \(s_{ij}=1\) if \(a_{ij}=0\)), and put \(\delta_{ij}=k-|a_{ij}|\in\{0,\dots,k\}\) and \(E_{ij}=s_{ij}\delta_{ij}\). Then
+\[
+A=kS-E,\qquad S=(s_{ij})\in\{\pm1\}^{4\times4}.
+\]
+Let \(D=\sum_{i,j}\delta_{ij}\) be the total deficit and \(N_i=\sum_j a_{ij}^2=\sum_j (k-\delta_{ij})^2\) the squared length of row \(i\). Hadamard's inequality gives \((\det A)^2\le\prod_i N_i\).
+
+\paragraph{Lemma 2.} \(\operatorname{rank}E\ge3\). Consequently the nonzero entries of \(E\) occupy at least three rows and at least three columns.
+
+\emph{Proof.} If \(\operatorname{rank}E\le2\), every \(3\times3\) minor of \(E\) vanishes. Expanding a \(3\times3\) minor of \(A=kS-E\) by multilinearity in its rows, every term except \(\det(-E')\) contains a factor \(k\), and \(\det(-E')=0\). So \(k\) divides every \(3\times3\) minor of \(A\), contradicting Lemma 1 because \(k\ge2\). If the nonzero entries of \(E\) lay in at most two rows or at most two columns, its rank would be at most two. \(\square\)
+
+In particular \(D\ge3\). We show \(|\det A|\le F\) in the two cases \(D\ge4\) and \(D=3\).
+
+\section*{Total deficit at least four}
+
+\paragraph{Lemma 3.} If \(D\ge4\), then \(|\det A|<F\).
+
+\emph{Proof.} By Lemma 2, at least three rows of \(E\) are nonzero. Choose integers \(0\le\delta'_{ij}\le\delta_{ij}\) with \(\sum\delta'_{ij}=4\) whose support meets at least three rows: take one unit in a nonzero entry of each of three different rows, and one further unit wherever \(\delta-\delta'\) is still positive, which is possible because \(D\ge4\). Since \(0\le\delta'_{ij}\le\delta_{ij}\le k\), we have \((k-\delta'_{ij})^2\ge(k-\delta_{ij})^2\), hence \(N_i\le N_i':=\sum_j(k-\delta'_{ij})^2\).
+
+Up to order, the row totals of \(\delta'\) are \((2,1,1,0)\) or \((1,1,1,1)\). A row with total \(0\) has \(N'_i=4k^2=N_0\). A row with total \(1\) has \(N'_i=(k-1)^2+3k^2=N_1\). A row with total \(2\) has \(N'_i=(k-2)^2+3k^2=N_2\) or \(N'_i=2(k-1)^2+2k^2=N_2-2\). Therefore
+\[
+(\det A)^2\le\max\bigl(N_0N_2N_1^2,\ N_1^4\bigr).
+\]
+Now \(F^2-N_0N_2N_1^2=k^2N_1^2\bigl((4k-1)^2-4(4k^2-4k+4)\bigr)=k^2(8k-15)N_1^2>0\), and \(N_1^4<F^2\) because \(k(4k-1)-N_1=k-1>0\). \(\square\)
+
+\section*{Total deficit three}
+
+Let \(D=3\). By Lemma 2, \(E\) has exactly three nonzero entries, each \(\pm1\), at positions \((r_t,c_t)\), \(t=1,2,3\), with distinct rows and distinct columns, and \(E_{r_tc_t}=s_t:=s_{r_tc_t}\). One row is full, so the squared row lengths are \(N_0\) once and \(N_1\) three times. Write \(s_i\) and \(e_i\) for row \(i\) of \(S\) and of \(E\).
+
+\paragraph{(a) \(S\) is not a Hadamard matrix.} Then \(s_i\cdot s_j\ne0\) for some rows \(i\ne j\), and \(|s_i\cdot s_j|\ge2\), as it is an even sum of four signs. Since \(e_i\cdot e_j=0\) (distinct columns) and \(|s_i\cdot e_j|,|e_i\cdot s_j|\le1\),
+\[
+|a_i\cdot a_j|=|k^2\,s_i\cdot s_j-k(s_i\cdot e_j+e_i\cdot s_j)|\ge 2k^2-2k=:c .
+\]
+Fischer's inequality for the Gram matrix \(AA^{\mathsf T}\), followed by Hadamard's inequality on the complementary block, gives \((\det A)^2\le(N_iN_j-c^2)\prod_{l\ne i,j}N_l\). If the pair contains the full row this is \((N_0N_1-c^2)N_1^2\); otherwise it is \((N_1^2-c^2)N_0N_1\), which is smaller by \(c^2N_1(N_0-N_1)\ge0\). Finally \(N_0N_1-c^2=12k^4\) and \(k^2(4k-1)^2-12k^4=k^2(4k^2-8k+1)>0\), so \((\det A)^2\le k^2(4k-1)^2N_1^2=F^2\).
+
+\paragraph{(b) \(S\) is a Hadamard matrix, \(SS^{\mathsf T}=4I\).} Then \(A=S(kI-N)\) with \(N=S^{\mathsf T}E/4\), and \(\det S=\pm16\). Let \(e_r\) be the sum of the principal \(r\times r\) minors of \(N\), so that \(\det(kI-N)=k^4-e_1k^3+e_2k^2-e_3k+e_4\).
+\begin{itemize}
+\item \(e_4=\det N=0\), since \(E\) has a zero row.
+\item \(e_1=\operatorname{tr}N=\tfrac14\sum_{i,j}s_{ij}E_{ij}=\tfrac14\sum\delta_{ij}=\tfrac34\).
+\item By Cauchy--Binet, \(e_r=4^{-r}\sum_{I,J}\det S[J,I]\det E[J,I]\) over \(r\)-sets of rows \(J\) and columns \(I\). Only \(J\subseteq\{r_t\}\) with \(I\) the matching columns contribute. For a pair \(\{a,b\}\), ordered consistently, the contribution is \((s_as_b-S_{r_ac_b}S_{r_bc_a})s_as_b=1-\pi_{ab}\), where \(\pi_{ab}=s_as_bS_{r_ac_b}S_{r_bc_a}\) is the product of the four entries of \(S\) in rows \(r_a,r_b\) and columns \(c_a,c_b\). With \(m=\#\{\{a,b\}:\pi_{ab}=-1\}\) this gives \(16e_2=2m\).
+\item Similarly \(64e_3=\det T'\), where \(T'=\operatorname{diag}(s_1,s_2,s_3)\,S[\{r_t\},\{c_t\}]\) has unit diagonal and \(T'_{ab}T'_{ba}=\pi_{ab}\). Writing \(P=T'_{12}T'_{23}T'_{31}=\pm1\), the other cyclic product is \(T'_{13}T'_{32}T'_{21}=\pi_{12}\pi_{13}\pi_{23}P\), so
+\[
+\det T'=1-\textstyle\sum\pi_{ab}+P\,(1+\prod\pi_{ab})=2m-2+P\bigl(1+(-1)^m\bigr).
+\]
+\end{itemize}
+Hence \(|\det A|=16k^4-12k^3+2mk^2-\tfrac14(\det T')\,k\), and:
+\begin{center}
+\begin{tabular}{c|c|l}
+\(m\) & \(\det T'\) & \(|\det A|\)\\\hline
+0 & \(0\) or \(-4\) & \(16k^4-12k^3\) or \(16k^4-12k^3+k\)\\
+1 & \(0\) & \(16k^4-12k^3+2k^2\)\\
+2 & \(0\) or \(4\) & \(16k^4-12k^3+4k^2\) or \(16k^4-12k^3+4k^2-k\)\\
+3 & \(4\) & \(16k^4-12k^3+6k^2-k=F\)
+\end{tabular}
+\end{center}
+All of these are at most \(F\), with equality only for \(m=3\).
+
+\section*{The extremal matrices}
+
+Let \(H_4\) be the Hadamard matrix with rows \((1,1,1,1)\), \((1,-1,1,-1)\), \((1,1,-1,-1)\), \((1,-1,-1,1)\); then \(\det H_4=16\). Put
+\[
+A_k=\begin{pmatrix}k&k-1&k&k\\ k-1&-k&k&-k\\ k&k&-(k-1)&-k\\ k&-k&-k&k\end{pmatrix},\qquad
+M_k=\begin{pmatrix}k&k-1&k&k&-1\\ k-1&-k&k&-k&-1\\ k&k&-(k-1)&-k&-1\\ k&-k&-k&k&-1\\ 0&0&1&1&0\end{pmatrix}.
+\]
+Here \(A_k=kH_4-E\) with unit deficits at \((1,2)\), \((2,1)\), \((3,3)\), and each of the three pairs has \(\pi=-1\), so \(m=3\) and \(\det T'=4\). By (b), \(\det(kI-N)=k^4-\tfrac34k^3+\tfrac38k^2-\tfrac1{16}k=F/16\), so \(\det A_k=F(k)\). Equivalently, \(\det A_k=k\bigl((2k-1)^3+(2k)^3\bigr)\).
+
+To compute \(\det M_k\), subtract the first row from rows \(2\)--\(4\); the last column then becomes \((-1,0,0,0,0)^{\mathsf T}\), and expanding along it gives \(\det M_k=-\det B\) with
+\[
+B=\begin{pmatrix}-1&1-2k&0&-2k\\0&1&1-2k&-2k\\0&1-2k&-2k&0\\0&0&1&1\end{pmatrix},\qquad
+\det B=-\det\begin{pmatrix}1&1-2k&-2k\\1-2k&-2k&0\\0&1&1\end{pmatrix}.
+\]
+The last determinant is \(-2k-(1-2k)^2-2k(1-2k)=-1\). So \(\det B=1\) and \(\det M_k=-1\).
+
+\section*{Proof}
+
+Let \(M\) be unimodular with \(\|M\|=k\ge2\). Every \(4\times4\) minor \(A\) of \(M\) has total deficit \(D\ge3\) by Lemma 2. If \(D\ge4\), Lemma 3 gives \(|\det A|<F\); if \(D=3\), cases (a) and (b) give \(|\det A|\le F\). Hence \(\|M^{-1}\|\le F(k)\), so \(\gamma_5^-(k)\le F(k)\).
+
+Conversely, \(M_k\) is unimodular, its entries lie in \(\{0,\pm1,\pm(k-1),\pm k\}\), so \(\|M_k\|=k\), and \((M_k^{-1})_{55}=\det A_k/\det M_k=-F(k)\). Hence \(\gamma_5^-(k)\ge F(k)\). \(\blacksquare\)
+
+\section*{Remark}
+
+The hypothesis \(k\ge2\) is used only in Lemma 2. For \(k=1\) the formula would give \(F(1)=9\), while Finch records \(\gamma_5^-(1)=10\). The proof also shows that a \(4\times4\) minor attains \(F(k)\) only when its sign pattern is a Hadamard matrix with three unit deficits in distinct rows and columns, all three of whose pairs have \(\pi_{ab}=-1\).
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}

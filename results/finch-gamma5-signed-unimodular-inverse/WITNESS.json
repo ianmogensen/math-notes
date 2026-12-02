@@ -1,0 +1,18 @@
+{
+  "problem": "Finch, arXiv:2607.07688v4, Addendum I: gamma_5^-(k) = k(4k-1)(4k^2-2k+1) for k >= 2",
+  "k_min": 2,
+  "F_coefficients": [0, -1, 6, -12, 16],
+  "entry_encoding": "each matrix entry is [c0, c1], meaning the integer c0 + c1*k",
+  "M_k": [
+    [[0, 1], [-1, 1], [0, 1], [0, 1], [-1, 0]],
+    [[-1, 1], [0, -1], [0, 1], [0, -1], [-1, 0]],
+    [[0, 1], [0, 1], [1, -1], [0, -1], [-1, 0]],
+    [[0, 1], [0, -1], [0, -1], [0, 1], [-1, 0]],
+    [[0, 0], [0, 0], [1, 0], [1, 0], [0, 0]]
+  ],
+  "det_M_k": -1,
+  "A_k_rows": [0, 1, 2, 3],
+  "A_k_cols": [0, 1, 2, 3],
+  "inverse_entry": [4, 4],
+  "inverse_entry_value": "-F(k)"
+}
