@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Four-colorings of near-triangulations in which every vertex sees \(\min\{\deg v,3\}\) colors}
+\author{Ian Mogensen}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A near-triangulation is a plane graph whose bounded faces are triangles. We prove that every near-triangulation \(G\) has a map \(c\colon V(G)\to\{1,2,3,4\}\), not necessarily proper, such that each vertex \(v\) sees at least \(\min\{\deg v,3\}\) colors on its neighbours. This proves Conjecture~1 of Francis, Illickan, Jose and Rajendraprasad (arXiv:2205.06464), which Kwon, Park and Sano proved for triangulations (arXiv:2611.00572). The proof reduces to near-triangulations whose boundary alternates between vertices of degree at least four and vertices of degree two or three, and then applies the Four Color Theorem to an auxiliary planar graph obtained by replacing selected edges with diagonals.
+\end{abstract}
+
+\section*{Result}
+
+A \emph{near-triangulation} is a finite simple graph embedded in the plane so that every bounded face is bounded by a triangle; the outer face is unrestricted. For a vertex \(v\) we write \(N(v)\) for its set of neighbours and \(\deg v=|N(v)|\). A \emph{coloring} is any map \(c\colon V(G)\to\{1,2,3,4\}\); it need not be proper. A vertex \(v\) is \emph{satisfied} by \(c\) if \(|c(N(v))|\ge\min\{\deg v,3\}\), and \(c\) is \emph{good} if every vertex is satisfied.
+
+\href{https://arxiv.org/abs/2205.06464}{Francis, Illickan, Jose and Rajendraprasad (arXiv:2205.06464, Section~3, Conjecture~1)} conjectured that every near-triangulation has a good coloring. \href{https://arxiv.org/abs/2611.00572}{Kwon, Park and Sano (arXiv:2611.00572, Conjecture~1.4 and Theorem~1.5)} restated the conjecture and proved it for planar triangulations, by choosing edges, replacing each by the opposite diagonal of its two faces and applying the Four Color Theorem. We extend their method to all near-triangulations.
+
+\paragraph{Theorem.} Every near-triangulation has a good coloring.
+
+The proof uses the Four Color Theorem. We are not aware of an earlier proof of the conjecture beyond the case of triangulations.
+
+\section*{Setup}
+
+All bounded faces of a near-triangulation are listed counterclockwise. If \((v,x,y)\) is a bounded face listed in this way we write \(y=\sigma_v(x)\); thus \(\sigma_v(x)\) is the neighbour of \(v\) that follows \(x\) counterclockwise around \(v\) across a bounded face. We use three standard facts.
+\begin{itemize}
+\item If \(G\) is \(2\)-connected with at least three vertices, its outer face is bounded by a cycle \(C\), the \emph{boundary}. An edge of \(C\) lies on exactly one bounded face, every other edge on exactly two.
+\item In that case a vertex not on \(C\) has degree at least \(3\), since its incident faces are bounded triangles forming a wheel around it.
+\item By Euler's formula a plane graph with \(n\) vertices, \(m\) edges and \(k\) components has exactly \(m-n+k\) bounded faces.
+\end{itemize}
+
+\section*{Choosing the edges to replace}
+
+\paragraph{Lemma 1.} Let \(H\) be a plane multigraph without loops and \(S\subseteq V(H)\). Suppose every \(u\in S\) has at least three distinct neighbours, no parallel incident edges, and only triangular incident faces. Let \(F\subseteq E(H)\) be a set of edges such that
+\begin{enumerate}
+\item[(a)] every edge of \(F\) has an end in \(S\), and every edge with both ends in \(S\) is in \(F\);
+\item[(b)] if \(u\in S\) is incident with an edge not in \(F\), then \(u\) has an edge of \(F\) to a vertex outside \(S\).
+\end{enumerate}
+Then there is \(N\subseteq F\) such that every vertex of \(S\) is an end of an edge of \(N\), and no triangular face of \(H\) contains two edges of \(N\).
+
+\paragraph{Proof.} For \(u\in S\) the faces at \(u\) form a wheel, and each edge \(ux\) lies on exactly two faces \(uxy\) and \(uxz\) with \(y\ne z\). By (b), every \(u\in S\) has an edge in \(F\).
+
+Let \(M\) be a maximum matching of the graph \((V(H),F)\). If \(u\in S\) is unmatched and \(ux\in F\), then \(x\) is matched, by maximality; write \(m(x)\) for its partner. Call an unmatched \(u\in S\) \emph{trapped} if for every \(ux\in F\), with faces \(uxy\) and \(uxz\), we have \(m(x)\in\{y,z\}\). Among the maximum matchings choose \(M\) with the fewest trapped vertices, and suppose some \(u\) is trapped.
+
+\emph{Case 1: \(u\) has an edge \(uq\in F\) with \(q\notin S\).} Let \(p=m(q)\). Since \(u\) is trapped, \(p\) is a third vertex of a face at \(uq\), so \(up\) is an edge. As \(pq\in F\) and \(q\notin S\), (a) gives \(p\in S\), so \(up\in F\). Replace \(pq\) by \(up\).
+
+\emph{Case 2: otherwise.} By (b) all edges at \(u\) are in \(F\), and all neighbours of \(u\) are in \(S\). As \(u\) is trapped, each neighbour is matched to one of its two neighbours in the cyclic order around \(u\). So the neighbours are paired consecutively, their number is even and at least \(4\), and we may label them \(x_1,\dots,x_{2k}\) in cyclic order with \(x_1x_2,x_3x_4\in M\). Let \(w\) be the third vertex of the face at \(x_2x_3\) other than \(ux_2x_3\). Reading the labels backwards, so that \(x_3,x_2,x_1,x_4\) take the roles of \(x_2,x_3,x_4,x_1\), keeps \(x_2x_3\) and \(w\) and replaces \(x_4\) by \(x_1\). Since \(x_1\ne x_4\), we may assume \(w\ne x_4\). Replace \(x_1x_2\) by \(ux_1\). Now \(x_2\) is unmatched, but it is not trapped: \(x_2x_3\in F\), and \(m(x_3)=x_4\) is neither \(u\) nor \(w\).
+
+In both cases the exchange has the form \(pq\mapsto up\) with \(up,uq\in F\), and gives a maximum matching \(M'\) in which \(u\) is matched and \(q\) is either outside \(S\) or not trapped. Let \(u'\ne u\) be a vertex of \(S\) unmatched in \(M\). An edge \(u'q\in F\) would join two unmatched vertices of \(M'\). An edge \(u'p\in F\) would give the augmenting path \(u'pqu\) for \(M\), and an edge \(u'u\in F\) would join two unmatched vertices of \(M\). So no edge of \(F\) joins \(u'\) to \(u\), \(p\) or \(q\), and the partners of all neighbours of \(u'\) along \(F\) are unchanged. Hence \(u'\) is trapped in \(M'\) only if it was trapped in \(M\), and \(M'\) has fewer trapped vertices than \(M\), a contradiction. So no vertex is trapped.
+
+Now choose \(N\) with \(M\subseteq N\subseteq F\), no triangular face containing two edges of \(N\), and as many vertices of \(S\) covered as possible; \(N=M\) qualifies, since the edges of a triangle pairwise meet. Suppose \(u\in S\) is not covered. Then \(u\) is unmatched and not trapped, so some \(ux\in F\) with faces \(uxy,uxz\) has \(m(x)\notin\{y,z\}\). Add \(ux\) to \(N\) and remove \(xy\) and \(xz\) if present. No edge of \(N\) meets \(u\), so the faces \(uxy\) and \(uxz\) now contain only the edge \(ux\) of \(N\), and no other face gains an edge. The removed edges are not in \(M\). The vertex \(x\) is covered by \(M\), and if \(y\in S\) then \(uy\in F\) by (a), so \(y\) is matched since \(u\) is not; likewise for \(z\). So the new set covers more vertices of \(S\), a contradiction. \(\square\)
+
+\paragraph{Lemma 2 (diagonal replacement).} Let \(H\) be a plane multigraph without loops and \(N\subseteq E(H)\). Suppose each \(ux\in N\) lies on two triangular faces \(uxy\) and \(uxz\) with \(y\ne z\), and no triangular face contains two edges of \(N\). Delete every edge of \(N\) and, for each \(ux\in N\), draw an edge \(yz\) inside the union of the two faces at \(ux\). The result \(H^*\) is a plane multigraph without loops. In every proper coloring of \(H^*\), for each \(ux\in N\) the vertices \(x,y,z\) receive three distinct colors, and so do \(u,y,z\).
+
+\paragraph{Proof.} Distinct edges of \(N\) use disjoint pairs of faces, so the new edges can be drawn without crossings. The edges \(xy,xz,uy,uz\) lie on faces containing the edge \(ux\) of \(N\), so they are not in \(N\) and remain in \(H^*\), together with the new edge \(yz\). \(\square\)
+
+\paragraph{Triangulations.} Let \(G\) be a triangulation with at least four vertices, with its outer face also counted as a triangular face. Lemma~1 with \(S=V(G)\) and \(F=E(G)\) gives \(N\). Color \(G^*\) properly with four colors by the Four Color Theorem. Every vertex \(u\) is an end of some \(ux\in N\), and its neighbours \(x,y,z\) get three distinct colors by Lemma~2. So the coloring is good. This is the case proved by Kwon, Park and Sano.
+
+\section*{Reductions}
+
+We prove the Theorem by induction on \(|V(G)|+|E(G)|\). If \(|V(G)|\le2\), every vertex has degree at most \(1\) and any coloring is good.
+
+\paragraph{Pieces.} In each of the following splittings of \(G\) into two pieces, each piece is a near-triangulation in the inherited embedding. Every bounded face of \(G\) is bounded by a triangle lying in one piece, and it is a bounded face of that piece. By Euler's formula the number of bounded faces is additive over the splitting (the counts \(m-n+k\) add), so these are all the bounded faces of the pieces.
+
+\paragraph{Disconnected \(G\).} Color each component by induction.
+
+\paragraph{A bridge \(uv\).} Let \(G_u\ni u\) and \(G_v\ni v\) be the components of \(G-uv\), and color each by induction. Permute colors in \(G_u\) so that \(c(u)=1\). If \(u\) has at most two neighbours in \(G_u\), they show at most two colors, so some color in \(\{2,3,4\}\) is absent from them, and a further permutation fixing \(1\) makes \(2\) absent. Treat \(G_v\) in the same way with \(c(v)=2\) and, if needed, \(1\) absent from the neighbours of \(v\) in \(G_v\). Then \(u\) and \(v\) are satisfied, because the edge \(uv\) adds a new color whenever one is needed, and all other vertices keep their neighbourhoods.
+
+\paragraph{A cut vertex \(v\), no bridge.} Let \(K\) be a component of \(G-v\), let \(G_1=G[K\cup\{v\}]\) and \(G_2=G-K\), and color both by induction with \(c(v)\) the same in both. Each side gives \(v\) at least two neighbours, since a single edge from \(v\) to a side would be a bridge, so each side shows at least two colors at \(v\). If either side shows three, \(v\) is satisfied. Otherwise the sides show two-element sets \(S_1,S_2\). The permutations fixing \(c(v)\) move any two-element set to at least two different sets, so after such a permutation of the colors of \(G_2\) we have \(S_1\ne S_2\) and \(|S_1\cup S_2|\ge3\).
+
+From now on \(G\) is \(2\)-connected, with boundary cycle \(C\). If \(|C|=3\), then \(G\) is a triangle, which we color \(1,2,3\), or a triangulation with at least four vertices, treated above. So let \(|C|\ge4\). A boundary vertex is \emph{high} if its degree is at least \(4\) and \emph{low} otherwise; low vertices have degree \(2\) or \(3\). We traverse \(C\) with the bounded region on the left, and write \(v^-\) and \(v^+\) for the predecessor and successor of a boundary vertex \(v\).
+
+\paragraph{Two adjacent high vertices.} If \(vw\in E(C)\) with \(v,w\) high, delete \(vw\). Its bounded face merges with the outer face, so \(G-vw\) is a near-triangulation. A good coloring of \(G-vw\) is good for \(G\), because \(v\) and \(w\) still have degree at least \(3\) in \(G-vw\) and all other degrees are unchanged.
+
+\paragraph{Two adjacent low vertices.} Let \(w=v^+\) with \(v,w\) low. They do not both have degree \(2\): the face at \(vw\) would then contain \(v^-=w^+\), and \(C\) would be a triangle.
+
+\emph{Both of degree \(3\).} Let \(a=v^-\), \(b=w^+\) and let \((v,w,z)\) be the face at \(vw\). The faces at \(v\) are \((a,v,z)\) and \((v,w,z)\), and those at \(w\) are \((v,w,z)\) and \((w,b,z)\). So \(N(v)=\{a,w,z\}\) and \(N(w)=\{v,b,z\}\), the vertices \(a,b,z\) are distinct (as \(|C|\ge4\) and \(\deg v=\deg w=3\)), \(az,bz\in E(G)\), and \(z\) is the only common neighbour of \(v\) and \(w\). Contract \(vw\) to a vertex \(s\) and delete one of the two resulting edges \(sz\). The result \(G'\) is a near-triangulation with faces \((a,s,z)\), \((s,b,z)\) in place of the three faces at \(v,w\). Here \(N(s)=\{a,b,z\}\), the degrees of \(a\) and \(b\) are unchanged, and \(\deg_{G'}z=\deg_Gz-1\ge3\). Take a good coloring of \(G'\). As \(s\) sees three colors, we may assume \(c(a)=1\), \(c(b)=2\), \(c(z)=3\). Keep all colors except at \(s\), and color \(v,w\) as follows; \(v\) is satisfied when \(c(w)\notin\{1,3\}\), and \(w\) when \(c(v)\notin\{2,3\}\).
+\begin{itemize}
+\item \(c(s)=1\): put \(c(v)=1\). Then \(a\) and \(z\) see everything they saw before. Let \(X\) be the set of colors on \(N(b)\setminus\{w\}\); it contains \(3\) from \(z\). If \(b\) needs a color beyond \(X\), then \(|X|\le2\), so one of \(2,4\) is outside \(X\), and we give it to \(w\). Otherwise give \(w\) color \(2\) or \(4\).
+\item \(c(s)=2\): symmetric, with \(c(w)=2\) and \(c(v)\in\{1,4\}\).
+\item \(c(s)=3\): put \(c(v)=c(w)=4\). The color \(3\) that \(a\) and \(b\) saw at \(s\) is still present at \(z\), and \(z\) sees \(1,2,4\).
+\item \(c(s)=4\): put \(c(v)=c(w)=4\); every neighbour of \(s\) keeps its colors.
+\end{itemize}
+In every case all vertices are satisfied (the threshold at \(z\) is \(3\) in both graphs).
+
+\emph{One of degree \(2\), one of degree \(3\).} By reflection let \(\deg v=2\), \(\deg w=3\), \(a=v^-\) and \(b=w^+\). The faces at \(v,w\) are \((a,v,w)\) and \((w,b,a)\), so \(N(v)=\{a,w\}\), \(N(w)=\{v,a,b\}\), \(ab\in E(G)\), \(a\ne b\), and \(a\) is the only common neighbour. Contract \(vw\) to \(s\) and delete one of the two edges \(sa\); the result \(G'\) is a near-triangulation with the face \((s,b,a)\), \(N(s)=\{a,b\}\), \(\deg_{G'}a=\deg_Ga-1\) and \(\deg_{G'}b=\deg_Gb\). In a good coloring of \(G'\) the vertex \(s\) forces \(c(a)\ne c(b)\); say \(c(a)=1\), \(c(b)=2\). Here \(v\) is satisfied when \(c(w)\ne1\), and \(w\) when \(c(v)\notin\{1,2\}\).
+\begin{itemize}
+\item \(c(s)\in\{3,4\}\): put \(c(w)=c(s)\) and give \(v\) the other color of \(\{3,4\}\). Then \(b\) is unchanged, and \(a\) sees its old colors and also \(c(v)\). If \(\deg_{G'}a\ge3\) this suffices. Otherwise \(N_{G'}(a)=\{s,b\}\) and \(a\) now sees \(c(s),2,c(v)\), three colors.
+\item \(c(s)=2\): put \(c(w)=2\), \(c(v)=3\). Then \(b\) is unchanged and \(a\) sees all its old colors. Since \(s\) and \(b\) have the same color, the old coloring could satisfy \(a\) only if \(\deg_{G'}a\ge3\), so the threshold at \(a\) is \(3\) in both graphs.
+\item \(c(s)=1\): put \(c(v)=3\), \(c(w)=4\). Then \(a\) sees \(2,3,4\), and \(b\) still sees \(1\) at \(a\).
+\end{itemize}
+
+\paragraph{The alternating case.} It remains to treat a \(2\)-connected \(G\) with \(|C|\ge4\) in which every edge of \(C\) joins a high vertex to a low one. The low vertices are pairwise non-adjacent. A vertex of degree \(2\) on \(C\) has no chord. If two low vertices \(j,j'\) of degree \(3\) were joined by a chord, the faces at \(j\) would be \((j^-,j,j')\) and \((j,j^+,j')\). Then \(N(j')=\{j,j^-,j^+\}\), so \(j^-,j^+\) are the boundary neighbours of \(j'\), \(C=j^-jj^+j'\), and \(G\) would be \(K_4\) minus an edge, whose boundary vertices are all low.
+
+For a low vertex \(\ell\) put \(A_\ell=\ell^-\) and \(B_\ell=\ell^+\); both are high. If \(\deg\ell=2\), the face at \(\ell\) is \((A_\ell,\ell,B_\ell)\). If \(\deg\ell=3\), the faces at \(\ell\) are \((A_\ell,\ell,T_\ell)\) and \((\ell,B_\ell,T_\ell)\), and we call \(T_\ell\) the \emph{apex} of \(\ell\). The neighbours of \(\ell\) are \(A_\ell,B_\ell\) and, if \(\deg\ell=3\), its apex, which is not low. Let \(\Theta\) be the set of apexes. Every vertex of \(G\) is low, high, an apex, or in the set \(R_0\) of interior vertices with no low neighbour.
+
+\section*{The core}
+
+\paragraph{The core \(H\).} Delete every low vertex. For \(\deg\ell=2\) the edge \(A_\ell B_\ell\) of \(G\) becomes an outer edge. For \(\deg\ell=3\) replace the two faces at \(\ell\) by one triangular face \((A_\ell,B_\ell,T_\ell)\), using a new edge \(A_\ell B_\ell\) drawn inside them, even if \(A_\ell B_\ell\) is already a chord. The faces involved at different low vertices are distinct. So \(H\) is a plane multigraph without loops whose bounded faces are triangles, whose outer face is bounded by the cycle of high vertices, and whose parallel edges join two high vertices. A vertex of \(R_0\) has the same neighbours and the same incident faces in \(G\) and in \(H\).
+
+\paragraph{The pair \(T_A,D_A\).} Let \(A\) be high and \(\ell=A^+\). Its neighbours in counterclockwise order across its bounded faces are \(\ell,\sigma_A(\ell),\sigma_A^2(\ell),\dots,A^-\), at least four of them. Put \(T_A=\sigma_A(\ell)\), which is \(T_\ell\) if \(\deg\ell=3\) and \(B_\ell\) if \(\deg\ell=2\), and let \(x=\sigma_A(T_A)\ne A^-\). A low neighbour of \(A\) other than \(A^\pm\) has degree \(3\) and apex \(A\); its faces at \(A\) are \((A,j^-,j)\) and \((A,j,j^+)\). If \(x\) is not low, put \(D_A=x\), so \((A,T_A,D_A)\) is a face of \(G\) and of \(H\). If \(x=j\) is low, then \(T_A=j^-\); put \(D_A=j^+\), so \((A,T_A,D_A)\) is the face of \(H\) made from \(j\). In both cases \(T_A,D_A\in N_G(A)\), and \(T_AD_A\in E(H)\).
+
+\paragraph{Protected edges.} The following edges of \(H\) are \emph{protected}: (i) for every low \(\ell\), the outer edge \(A_\ell B_\ell\) of \(H\); (ii) for every low \(\ell\) of degree \(3\), the edges \(A_\ell T_\ell\) and \(B_\ell T_\ell\); (iii) for every high \(A\), the edge \(T_AD_A\). Edges of types (i) and (ii) join two vertices outside \(R_0\), and so does \(AT_A\) for every high \(A\) (it is of type (i) or (ii)). In (iii) we have \(T_A\notin R_0\). So the protected edges at \(d\in R_0\) are the edges \(T_Ad\) with \(D_A=d\), and then \((A,T_A,d)\) is a face of \(G\).
+
+\paragraph{Exceptional vertices.} Call \(d\in R_0\) \emph{exceptional} if it is incident with a protected edge and every edge from \(d\) to a vertex outside \(R_0\) is protected.
+
+\paragraph{Lemma 3.} Let \(d\) be exceptional. Then every neighbour \(X\) of \(d\) is high and satisfies \(D_X=d\) and \(T_X=\sigma_d(X)\).
+
+\paragraph{Proof.} If \(D_A=d\), the face \((A,T_A,d)\) gives \(T_A=\sigma_d(A)\). Pick a protected edge \(T_Ad\). Since \(A\) is high and \(d\) is exceptional, \(Ad\) is protected, so \(A=T_{A'}\) for a high \(A'\) with \(D_{A'}=d\), and \(A=\sigma_d(A')\). Repeating this backwards around \(d\) reaches every neighbour. \(\square\)
+
+Consequently every face at an exceptional vertex \(d\) consists of \(d\) and two high vertices, and contains no other vertex of \(R_0\).
+
+\paragraph{The selected edges.} For each exceptional \(d\) choose a neighbour \(t\), let \(A\) and \(V\) be the neighbours with \(\sigma_d(A)=t\) and \(\sigma_d(t)=V\), and select \(dt\); its faces are \((d,A,t)\) and \((d,t,V)\), and \(A\ne V\). Let \(R\) be the set of non-exceptional vertices of \(R_0\), and let \(F\) be the set of unprotected edges of \(H\) incident with \(R\). We check the hypotheses of Lemma~1 for \(S=R\). Vertices of \(R\) have at least three distinct neighbours, triangular faces and no parallel edges. Every protected edge at a vertex of \(R\) leaves \(R_0\), so edges inside \(R\) are in \(F\). If \(u\in R\) has a protected edge, then since \(u\) is not exceptional it has an unprotected edge to a vertex outside \(R_0\), and this edge is in \(F\). Lemma~1 gives \(N_R\subseteq F\), and we let \(N\) consist of \(N_R\) and the edges selected at exceptional vertices. Faces at edges of \(N_R\) contain a vertex of \(R\), and faces at exceptional selections do not, so no face contains two edges of \(N\). Apply Lemma~2 to \(H\) and \(N\), and let \(c\) be a proper coloring of \(H^*\) with four colors, by the Four Color Theorem.
+
+All protected edges remain in \(H^*\) except the selected edges \(dt=T_Ad\) at exceptional vertices. For \(v\in V(H)\) let \(\kappa(v)\) be the set of colors on \(N_G(v)\cap V(H)\).
+
+\begin{enumerate}
+\item[(C1)] \emph{Every \(v\in R_0\) has \(|\kappa(v)|\ge3\).} The vertex \(v\) is an end of an edge of \(N\), and Lemma~2 gives three distinct colors on three of its neighbours in \(G\).
+\item[(C2)] \emph{For every low \(\ell\), \(c(A_\ell)\ne c(B_\ell)\), and if \(\deg\ell=3\), then \(c(T_\ell)\notin\{c(A_\ell),c(B_\ell)\}\).} The edges of types (i) and (ii) remain.
+\item[(C3)] \emph{Every high \(A\) has \(|\kappa(A)|\ge2\).} If \(T_AD_A\) remains, \(T_A\) and \(D_A\) give two colors. Otherwise \(D_A=d\) is exceptional and \(T_A=t\) was selected. Let \(U\) be the neighbour of \(d\) with \(\sigma_d(U)=A\). By Lemma~3 the edge \(Ud=T_{U'}D_{U'}\) is protected (for the neighbour \(U'\) with \(\sigma_d(U')=U\)), and it is not \(dt\) since \(d\) has at least three neighbours. So \(c(U)\ne c(d)\), and \(U,d\in N_G(A)\) by the face \((d,U,A)\).
+\item[(C4)] \emph{If \(\deg\ell=3\), \(A=A_\ell\), and \(T_AD_A\) was selected at the exceptional vertex \(d=D_A\), then \(|\kappa(T_\ell)|\ge3\).} Here \(T_\ell=T_A=t\), and the faces \((d,A,t)\), \((d,t,V)\) show \(A,V,d\in N_G(t)\). The edge \(AV\) of \(H^*\) gives \(c(A)\ne c(V)\). By Lemma~3 the edges \(Ad\) and \(Vd\) are protected of type (iii), and neither is \(dt\), so \(c(d)\notin\{c(A),c(V)\}\).
+\end{enumerate}
+
+\section*{Proof}
+
+We complete the induction step in the alternating case by coloring the low vertices; the colors on \(H\) are kept. A low vertex \(\ell\) is satisfied by (C2) whatever its own color is. For each low vertex \(\ell\), with \(A=A_\ell\) and \(B=B_\ell\), let
+\[
+X_\ell=\begin{cases}\{c(A),c(B)\}&\text{if }\deg\ell=3\text{ and }|\kappa(T_\ell)|=2,\\ \emptyset&\text{otherwise,}\end{cases}\qquad
+Y_\ell=\begin{cases}\kappa(A)&\text{if }|\kappa(A)|=2\text{ and }A\notin\Theta,\\ \emptyset&\text{otherwise.}\end{cases}
+\]
+
+\paragraph{Claim.} \(|X_\ell\cup Y_\ell|\le3\).
+
+Suppose not. Then \(X_\ell\) and \(Y_\ell\) are disjoint two-element sets, \(\deg\ell=3\), \(T:=T_\ell=T_A\), \(|\kappa(T)|=2\), \(|\kappa(A)|=2\) and \(A\notin\Theta\). By (C4), \(T_AD_A\) was not selected, so it remains and \(c(T)\ne c(D_A)\). By (C3) and \(|\kappa(A)|=2\) we get \(\kappa(A)=\{c(T),c(D_A)\}\). This set is disjoint from \(\{c(A),c(B)\}\), and \(c(T)\notin\{c(A),c(B)\}\) by (C2), so \(c(D_A)\) is the fourth color. If \(D_A\in N_G(T)\), then \(\kappa(T)\supseteq\{c(A),c(B),c(D_A)\}\), contradicting \(|\kappa(T)|=2\). Otherwise \(D_A\) was defined through a low vertex \(j=\sigma_A(T_A)\) with apex \(A\), so \(A\in\Theta\), again a contradiction. This proves the Claim.
+
+Give each low vertex \(\ell\) a color \(c(\ell)\notin X_\ell\cup Y_\ell\). We check that every vertex of \(G\) is satisfied.
+\begin{itemize}
+\item Vertices of \(R_0\) have degree at least \(3\) and are satisfied by (C1).
+\item Low vertices are satisfied by (C2).
+\item Let \(T\in\Theta\); it has degree at least \(3\). If \(|\kappa(T)|\ge3\) it is satisfied. Otherwise, for any low \(\ell\) with apex \(T\), (C2) gives \(\kappa(T)=\{c(A_\ell),c(B_\ell)\}=X_\ell\), so \(c(\ell)\) is a third color at \(T\).
+\item Let \(A\) be high and not in \(\Theta\), and \(\ell=A^+\). If \(|\kappa(A)|\ge3\) it is satisfied. Otherwise \(Y_\ell=\kappa(A)\), and \(c(\ell)\) is a third color at \(A\). High vertices in \(\Theta\) were treated in the previous item.
+\end{itemize}
+This completes the induction step in the alternating case, and the proof of the Theorem. \(\blacksquare\)
+
+\section*{Remark}
+
+If \(G\) has minimum degree at least \(3\), every vertex sees at least three of the four colors of a good coloring. So for each of the three ways to split \(\{1,2,3,4\}\) into two pairs, the two corresponding unions of color classes are disjoint total dominating sets. This is the connection with total domination studied by Francis, Illickan, Jose and Rajendraprasad.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}

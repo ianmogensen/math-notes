@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-02T03:30:00+00:00",
+  "run": "runs/20261202T012505Z-7b5b59db/round-01",
+  "check": "written proof, checked by hand",
+  "target": {
+    "key": "arxiv:2205.06464:conj-1-near-triangulation-weak-dynamic",
+    "title": "Four-color weak dynamic coloring of near-triangulations",
+    "source_url": "https://arxiv.org/abs/2205.06464",
+    "arxiv_id": "2205.06464v1",
+    "source_locator": "Section 3, Conjecture 1. Restated as Conjecture 1.4 of arXiv:2611.00572, which proves the triangulation case (Theorem 1.5).",
+    "statement": "Every near-triangulation G has a map c: V(G) -> {1,2,3,4}, not necessarily proper, such that every vertex v sees at least min{deg v, 3} colors on its neighbours."
+  },
+  "models": {
+    "scout": "gpt-6.2-sol",
+    "prepare": "gpt-6.2-sol",
+    "research": "gpt-6.2-sol",
+    "proof check, paper and verifier": "claude-opus-5-5"
+  },
+  "contributors": [
+    "GPT-6.2 Sol",
+    "Claude Opus 5.5"
+  ],
+  "verification": {
+    "confirmed": true,
+    "matching_self_tests": 300,
+    "triangulations_by_order": {
+      "4": 1,
+      "5": 1,
+      "6": 2,
+      "7": 5,
+      "8": 14,
+      "9": 50,
+      "10": 233,
+      "11": 1249
+    },
+    "exhaustive": {
+      "triangulations_up_to_order": 11,
+      "triangulations_checked": 1555,
+      "vertex_deleted_triangulations_checked": 16687,
+      "one_further_boundary_deletion_checked": 28032
+    },
+    "random": {
+      "instances": 1000,
+      "orders": [
+        7,
+        59
+      ]
+    },
+    "steps_exercised": {
+      "alternating": 28491,
+      "base_case": 10071,
+      "bridge": 10022,
+      "contract_2_3": 31600,
+      "contract_3_2": 14605,
+      "contract_3_3": 46660,
+      "cut_vertex": 14557,
+      "delete_high_high_edge": 72716,
+      "disconnected": 260,
+      "exceptional_vertex": 247,
+      "lemma_exchange_inside": 760,
+      "lemma_exchange_outside": 188,
+      "lemma_extension_steps": 4037,
+      "low_with_two_duties": 18377,
+      "pair_edge_replaced": 247,
+      "triangle": 15041,
+      "triangulation": 18620
+    },
+    "seconds": 62.2
+  },
+  "sha256": {
+    "paper.pdf": "8056607684be70dfe53f85132c38d7e341825543792dbb9bd02a1dbfe45b28b7",
+    "paper.tex": "e5fc0d644c829b9cec7f61a26597c2d9259fd0dd073729d19038fe4836b5c748",
+    "verify.py": "b1f788e4f88bacc1baf924caf9968a3b15f61fb19a696d2a1e696468edfaebde",
+    "README.md": "9bf3b82662ae443b9dd23a529d64e82a7aba25c6167f3e74fa166a909d8b3fde"
+  },
+  "doi": "10.5281/zenodo.24736813"
+}
