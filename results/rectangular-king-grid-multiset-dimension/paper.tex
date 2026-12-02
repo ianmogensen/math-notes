@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Three landmarks never resolve a rectangular king grid}
+\author{Ian Mogensen}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers \(m,n\ge5\) we prove that the multiset dimension of the king grid \(P_m\boxtimes P_n\) is at least four: for every set of three vertices there are two distinct vertices whose multisets of distances to the set agree. Allikvere (arXiv:2607.28813) proved this for squares, where it gives \(\operatorname{mdim}(P_n\boxtimes P_n)=4\), and suggested that the lower bound extends to all rectangles with both sides at least five. The proof for non-square rectangles uses four boundary inequalities, a midpoint construction that produces pairs of vertices exchanged by a point reflection, and a case analysis according to which short sides of the rectangle carry landmarks. For squares we recall Allikvere's argument.
+\end{abstract}
+
+\section*{Result}
+
+For a connected graph \(G\) and \(S=\{s_1,\dots,s_k\}\subseteq V(G)\), the \emph{multiset representation} of a vertex \(x\) is the multiset \(\{\!\{d(x,s_1),\dots,d(x,s_k)\}\!\}\) of its distances to the landmarks \(s_i\). The set \(S\) is \emph{multiset resolving} if distinct vertices have distinct multiset representations, and the \emph{multiset dimension} \(\operatorname{mdim}(G)\) is the smallest size of a multiset resolving set, or \(\infty\) if there is none.
+
+The king grid \(P_m\boxtimes P_n\) is the strong product of two paths. \href{https://arxiv.org/abs/2607.28813}{Allikvere (arXiv:2607.28813, Theorem~1.2 and Section~12)} proved \(\operatorname{mdim}(P_n\boxtimes P_n)=4\) for \(n\ge5\), answering a question of Hakanen and Yero, and observed that the lower bound plausibly extends to all rectangles with \(\min(m,n)\ge5\). The classification of rectangular king grids is Problem~1 of the survey of Farhan, Klav\v{z}ar, Kuziak and Yero (arXiv:2607.10311).
+
+\paragraph{Theorem.} For all integers \(m,n\ge5\), \(\operatorname{mdim}(P_m\boxtimes P_n)\ge4\).
+
+The new part is the case \(m\ne n\); for \(m=n\) we follow Allikvere's argument. We are not aware of an earlier proof of the theorem for non-square rectangles.
+
+\section*{Setup}
+
+Write the board as \([0,W]\times[0,H]\) on integer coordinates, with \(W\ge H\ge4\), so that \(\{W+1,H+1\}=\{m,n\}\). The distance in the king grid is \(d((x,y),(a,b))=\max(|x-a|,|y-b|)\). A \emph{collision} for a set \(S\) of landmarks is a pair of distinct board vertices whose multisets of distances to \(S\) agree. Sets with at most two landmarks always have a collision: for \(S=\emptyset\) any two vertices; for \(S=\{A\}\) two neighbours of \(A\), which exist on every board; for \(S=\{A,C\}\) the landmarks themselves, both with multiset \(\{\!\{0,d(A,C)\}\!\}\). So the theorem says that every set of three distinct landmarks has a collision.
+
+Put \(u=x+y\) and \(v=x-y\). For two vertices,
+\[
+2d=|\Delta u|+|\Delta v|,
+\]
+since \(|\alpha+\beta|+|\alpha-\beta|=2\max(|\alpha|,|\beta|)\). For a set of three landmarks we write \(u_-,u_+\) for the minimum and maximum of \(u\) over the landmarks, and \(v_-,v_+\) likewise.
+
+\section*{Boundary inequalities}
+
+\paragraph{Lemma 1.} If a set \(S\) of three landmarks has no pair of distinct vertices with equal \emph{ordered} distances to the landmarks, then
+\begin{equation}\label{eq:bd}
+u_-+v_-\le0,\qquad u_++v_+\ge2W,\qquad u_--v_+\le0,\qquad u_+-v_-\ge2H.
+\end{equation}
+
+\paragraph{Proof.} Consider the side \(x=0\). A landmark \((a,b)\) has equal distances to \((0,y)\) and \((0,y+1)\) exactly when \(b-a\le y\le b+a-1\). The intersection of these integer intervals over the three landmarks is \([-v_-,u_--1]\). Suppose \(u_-+v_->0\). Then this interval is nonempty. Moreover \(u_-=0\) would mean that \((0,0)\) is a landmark, and \(v_-=-H\) would mean that \((0,H)\) is a landmark; either gives \(u_-+v_-\le0\). Hence \(u_--1\ge0\) and \(-v_-\le H-1\), so the interval meets \([0,H-1]\), and for \(y\) in the intersection the vertices \((0,y)\) and \((0,y+1)\) have equal ordered distances. The other three inequalities follow by the same calculation on the sides \(x=W\), \(y=0\) and \(y=H\). \(\square\)
+
+\section*{The midpoint construction}
+
+Let \(A,C\) be two landmarks and \(B\) the third, and put \(T=A+C\). For a coordinate \(i\in\{x,y\}\) set
+\[
+R_i=\min(T_i,2L_i-T_i),\qquad E_i=2B_i-T_i,\qquad D_i=|E_i|,
+\]
+where \((L_x,L_y)=(W,H)\). Note that \(D_i\equiv T_i\equiv R_i\pmod 2\).
+
+\paragraph{Lemma 2.} Let \(h\) be a nonzero integer vector with \(|h_i|\le R_i\), \(h_i\equiv T_i\pmod2\) and \(\max_i|E_i+h_i|=\max_i|E_i-h_i|\). Then \((T+h)/2\) and \((T-h)/2\) form a collision. Such an \(h\) exists in each of the following cases, where \(\{i,j\}=\{x,y\}\).
+\begin{enumerate}
+\item[(M1)] \(D_x=D_y=0\) and some \(R_i>0\); or \(D_x=D_y>0\) and both \(R_i>0\).
+\item[(M2)] \(D_i>D_j\), \(T_i\) is even and \(R_j>0\).
+\item[(M3)] \(D_i>D_j\), \(T_i\) is odd and \(R_j\ge D_i-D_j+1\).
+\end{enumerate}
+
+\paragraph{Proof.} The conditions on \(h\) make \((T\pm h)/2\) distinct board vertices. The point reflection \(p\mapsto T-p\) preserves distances, exchanges the two vertices and exchanges \(A\) and \(C\), so the distances to \(A\) and \(C\) are exchanged. Twice the distances to \(B\) are \(\max_i|E_i-h_i|\) and \(\max_i|E_i+h_i|\), which agree.
+
+(M1) If \(D_x=D_y=0\), take \(h_i=2\) in a coordinate with \(R_i>0\) (then \(T_i\) and \(R_i\) are even, so \(R_i\ge2\)) and \(0\) in the other; both maxima are \(2\). If \(D_x=D_y=D>0\), let \(\mu\) be \(1\) if \(D\) is odd and \(2\) if \(D\) is even; then \(\mu\le D\) and \(\mu\le R_x,R_y\) by parity. Take \(|h_x|=|h_y|=\mu\), with \(h_x\) aligned with \(E_x\) and \(h_y\) opposed to \(E_y\). Both maxima equal \(D+\mu\).
+
+(M2) Set \(h_i=0\) and let \(h_j\) have the smallest positive magnitude of the parity of \(T_j\). By parity this magnitude is at most \(D_i-D_j\) and at most \(R_j\). Both maxima equal \(D_i\).
+
+(M3) Give \(h_i\) magnitude \(1\) aligned with \(E_i\) (here \(E_i\) is odd, and \(R_i\ge1\)), and \(h_j\) magnitude \(D_i-D_j+1\) opposed to \(E_j\) (either sign if \(E_j=0\)); this magnitude has the parity of \(T_j\). Then \(\max_i|E_i-h_i|=\max(D_i-1,D_i+1)\) and \(\max_i|E_i+h_i|=\max(D_i+1,|2D_j-D_i-1|)\), and both equal \(D_i+1\). \(\square\)
+
+\section*{Strict rectangles}
+
+\paragraph{Proposition 3.} If \(W>H\ge4\), every set of three landmarks has a collision.
+
+\paragraph{Proof.} By Lemma~1 we may assume \eqref{eq:bd}. We distinguish cases by which of the short sides \(x=0\) and \(x=W\) contain landmarks.
+
+\emph{Neither side contains a landmark.} The first two inequalities of \eqref{eq:bd} give \((u_+-u_-)+(v_+-v_-)\ge2W\). Each range is at most \(W+H<2W\), so both ranges are positive. Assign each of the four extrema to a landmark attaining it. Some landmark receives a \(u\)-extremum and a \(v\)-extremum. By \eqref{eq:bd}, attaining both minima forces \(x=0\) and attaining both maxima forces \(x=W\), which are excluded; attaining \(u_-,v_+\) forces \(y=0\), and attaining \(u_+,v_-\) forces \(y=H\). Reflecting in the horizontal midline if needed, a landmark \(A=(a,0)\) attains \(u_-\) and \(v_+\), and \(0<a<W\). A landmark \(B\) attaining \(v_-\) has \(v_B\le-a\), and a landmark \(C\) attaining \(u_+\) has \(u_C\ge2W-a\). They differ from \(A\), and from each other, since \(B=C\) would give \(2y_C=u_C-v_C\ge2W>2H\). From \(x_B>0\) and \(x_C<W\) we get \(u_B\ge a+2\) and \(v_C\le a-2\). Together with \(v_B\le-a\le a-2\) and \(u_C\ge2W-a\ge a+2\), this shows that \((a-1,1)\) and \((a,1)\) collide. Both are at distance \(1\) from \(A\). Their \((u,v)\) coordinates are \((a,a-2)\) and \((a+1,a-1)\), so for each of \(B\) and \(C\) the changes in \(|\Delta u|\) and \(|\Delta v|\) are \(-1\) and \(+1\) and cancel.
+
+\emph{Exactly one side contains a landmark.} Reflect so that it is \(x=W\). The landmarks attaining \(u_-\) and \(v_-\) are distinct, since a common one would lie on \(x=0\). Let \(p\le q\) be their horizontal coordinates and \(\alpha\le\beta\) their vertical coordinates, each pair listed in increasing order. The inequality \(u_-+v_-\le0\) gives \(D=\beta-\alpha\ge p+q\ge2\). Hence both landmarks have \(x\le H-1<W\), and the third landmark lies on \(x=W\). Set
+\[
+r=\left\lfloor\frac{D-1}{2}\right\rfloor,\qquad X=\left\lfloor\frac{p+q}{2}\right\rfloor,
+\]
+and consider the distinct vertices \((X,\alpha+r)\) and \((X,\beta-r)\). The horizontal distances from \(X\) to \(p\) and \(q\) are at most \(\lceil(q-p)/2\rceil\le r\), using \(D\ge p+q\) and \(p\ge1\). So the distances to the first two landmarks equal the vertical differences, which are \(r,D-r\) and \(D-r,r\): they are exchanged. Both heights lie in \([r,H-r]\), so their vertical distances to the third landmark are at most \(H-r\). Since \(X\le\lfloor D/2\rfloor\le r+1\) and \(W\ge H+1\), we have \(W-X\ge H-r\), so both distances to the third landmark equal \(W-X\).
+
+\emph{Both sides contain landmarks.} Label the landmarks \(A=(0,a)\), \(C=(W,c)\) and \(B=(b,d)\). Reflecting in the vertical midline and relabelling if needed, \(b\le W/2\).
+
+\smallskip\noindent\emph{Case \(W\ge2H\).} Suppose first that no two landmarks lie together on \(y=0\) or together on \(y=H\). Then every pair has vertical coordinate sum strictly between \(0\) and \(2H\), so its midpoint construction has \(R_y>0\) and \(D_y\le2H-1\). If \(W\) is even, use the pair \(A,C\): it has \(T_x=W\) even and \(R_x=W\). If \(D_x\ge D_y\), (M1) or (M2) applies. If \(D_y>D_x\), (M2) applies when \(T_y\) is even, and (M3) applies when \(T_y\) is odd because \(W\ge D_y+1\). If \(W\) is odd, one of the pairs \(A,B\) and \(B,C\) has even horizontal sum. For that pair \(D_x\) equals \(2W-b\) or \(W+b\), both at least \(W>D_y\), so (M2) applies.
+
+Otherwise, reflect so that two landmarks lie on \(y=0\). A landmark \((b_0,0)\) distinguishes \((x,0)\) from \((x,1)\) only in its own column \(x=b_0\). A landmark \((b,d)\) distinguishes them exactly when \(|x-b|<\max(d,|d-1|)\le H\), that is, on at most \(2H-1\) columns. If some column is not covered, its two vertices have equal ordered distances. The \(W+1\ge2H+1\) columns can only all be covered if \(W=2H\) and the third landmark covers \(2H-1\) columns, all on the board. Then that landmark lies on \(y=H\) with column between \(H-1\) and \(H+1\), hence not on a short side. So the two landmarks on \(y=0\) are \((0,0)\) and \((2H,0)\), and covering the columns \(1,\dots,2H-1\) forces the third landmark to be \((H,H)\). Then \((H-1,0)\) and \((H+1,0)\) collide: their distances to \((0,0)\) and \((2H,0)\) are exchanged, and both are at distance \(H\) from \((H,H)\).
+
+\smallskip\noindent\emph{Case \(H<W<2H\).} Put
+\[
+t=a+c,\qquad s=\left\lfloor\frac{W-1}{2}\right\rfloor,\qquad e=W-2s\in\{1,2\}.
+\]
+The vertices \((s,z)\) and \((W-s,z)\) collide whenever
+\begin{equation}\label{eq:sym}
+z\in I=[0,H]\cap[a-s,a+s]\cap[c-s,c+s]\quad\text{and}\quad |z-d|\ge W-s-b.
+\end{equation}
+Indeed, the interval condition makes the distances to \(A\) and \(C\) equal to the horizontal distances \(s,W-s\) and \(W-s,s\), which are exchanged. Since \(b\le W/2\), the larger horizontal distance from the two vertices to \(B\) is \(W-s-b\), so the second condition makes both distances to \(B\) equal to \(|z-d|\).
+
+First let \(t=0\) or \(t=2H\); by reflection \(a=c=0\). The midpoint construction for \(A,C\) has \(T=(W,0)\), \(R_x=W\), \(D_x=W-2b\), \(D_y=2d\), and gives a collision by (M2) if \(2d>W-2b\). Otherwise \(b+d\le W/2\). Then \(u_+=W\) and \(v_-=-\max(0,d-b)\), so \eqref{eq:bd} requires \(d-b\ge2H-W>0\). For the pairs \(A,B\) and \(B,C\), the horizontal differences \(D_x\) are \(2W-b\) and \(W+b\), both larger than the vertical difference \(D_y=d\), and both pairs have vertical room \(R_y=\min(d,2H-d)>0\). If \(b\) or \(W+b\) is even, (M2) applies to the corresponding pair. If both are odd, \(W\) is even, so \(d-b\ge2H-W\ge2\). Take \(X=\lfloor b/2\rfloor\) and \(r=\lfloor(d-1)/2\rfloor\). The vertices \((X,r)\) and \((X,d-r)\) exchange their distances to \(A\) and \(B\), because their horizontal distances to these landmarks are at most \(\lceil b/2\rceil\le r\). They have equal distance \(W-X\) to \(C=(W,0)\), because \(W-X\ge d\).
+
+Now let \(0<t<2H\). For the pair \(A,C\) the midpoint construction has \(D_x=W-2b\), \(D_y=|2d-t|\) and both rooms positive. If \(D_x=D_y\), (M1) applies.
+
+Suppose \(D_y>D_x\) and the construction fails. Then \(t\) is odd and \(W=R_x\le D_y-D_x\), so \(D_y\ge2(W-b)\). Reflect in the horizontal midline so that \(t-2d\ge2(W-b)\). Let \(k=|a-c|\) and \(a_0=\min(a,c)\). We have \(k\le2s\): otherwise \(k\le H<W\) forces \(W\) even and \(k=H=W-1\), so \(t=H\) and \(D_y\le H<W\), a contradiction. Hence \(I\) is nonempty, with upper endpoint \(z=\min(H,a_0+s)\). From \(t\le2H\) and \(t=2a_0+k\), the bound on \(t-2d\) gives
+\[
+H-d\ge W-b,\qquad a_0-d+b\ge W-k/2\ge e.
+\]
+These imply \(z-d\ge W-s-b\), so \eqref{eq:sym} gives a collision.
+
+Finally suppose \(D_x>D_y\) and the construction fails. Then (M2) fails, so \(W\) is odd and \(W=2s+1\). Reflect in the horizontal midline so that \(t\le H\); then \(R_y=t\). Since (M3) fails, \(t+|2d-t|\le W-2b\). The left side equals \(2\max(d,t-d)\), so
+\begin{equation}\label{eq:three}
+b+d\le s,\qquad b+t-d\le s.
+\end{equation}
+In particular \(s\le H-1\) and \(d<H\). If \(b\) is even, the pair \(A,B\) has even horizontal sum and \(D_x=2W-b\), while by \eqref{eq:three}
+\[
+D_y=|2c-a-d|\le\max(2t-d,\,t+d)\le3(s-b)<2W-b.
+\]
+So (M2) gives a collision unless its vertical room \(\min(a+d,2H-a-d)\) vanishes, which requires \(a=d=0\). If \(b\) is odd, the pair \(B,C\) has even horizontal sum, \(D_x=W+b\) and \(R_x=W-b>0\). If its vertical room is positive, the construction applies: by (M2) if \(D_x>D_y\), by (M1) if \(D_x=D_y\), and if \(D_y>D_x\) by (M2) or by (M3), using \(D_y\le2H\) and \(2H-(W+b)+1\le W-b\). So the only remaining case for odd \(b\) is \(c=d=0\).
+
+In both remaining cases \(d=0\) and one of \(a,c\) is zero, and \(1\le b\le s\) by distinctness of the landmarks and \eqref{eq:three}. Also \(a,c\le t\le s-b\). Put \(z=s+1-b\). Then \(z,a,c\in[0,s]\subseteq[0,H]\), so \(z\in I\), and \(z-d=s+1-b=W-s-b\). This is \eqref{eq:sym}. \(\square\)
+
+\section*{Squares}
+
+\paragraph{Proposition 4 (Allikvere).} If \(W=H\ge4\), every set of three landmarks has a collision.
+
+\paragraph{Proof.} We follow \href{https://arxiv.org/abs/2607.28813}{Allikvere (arXiv:2607.28813, Sections~6--10)}. In this section use the centred rotated coordinates \(u=x+y-W\) and \(v=x-y\). The board becomes \(\{|u|+|v|\le W,\ u+v\equiv W\pmod2\}\), twice the distance is still \(|\Delta u|+|\Delta v|\), and independent sign changes of \(u\) and \(v\) and the interchange of \(u\) and \(v\) are symmetries of the board. By Lemma~1 we may assume
+\begin{equation}\label{eq:bdsq}
+u_-+v_-\le-W,\qquad u_++v_+\ge W,\qquad u_--v_+\le-W,\qquad u_+-v_-\ge W.
+\end{equation}
+
+\emph{Antipodal landmarks.} Suppose two landmarks are antipodal, \(P\) and \(-P\). If the third landmark is \((0,0)\), then \(P\) and \(-P\) themselves collide. Otherwise let the third landmark be \((r,t)\ne(0,0)\) and take the vertices \((t,-r)\) and \((-t,r)\). They lie on the board and are distinct. They are antipodal, so their distances to \(P\) and \(-P\) are exchanged, and twice their distances to \((r,t)\) both equal \(|t-r|+|r+t|\).
+
+\emph{Distinct rotated coordinates.} Suppose the three \(u\) coordinates are distinct and the three \(v\) coordinates are distinct, and order the landmarks so that \(u_1<u_2<u_3\). Reversing the \(u\) order or the \(v\) order reduces the six possible orders of the \(v_i\) to \(v_1<v_2<v_3\) and \(v_3<v_1<v_2\).
+
+If \(v_1<v_2<v_3\), then \eqref{eq:bdsq} and \(|u|+|v|\le W\) give \(u_1+v_1=-W\) and \(u_3+v_3=W\), and the two remaining inequalities give \(v_1+v_3=0\). So landmarks \(1\) and \(3\) are antipodal.
+
+If \(v_3<v_1<v_2\), then \eqref{eq:bdsq} forces \(u_3-v_3=W\). Put \(r=u_3\), so landmark \(3\) is \((r,W)\) in the original coordinates. Here \(r\ge1\), since \(r=0\) would force \(v_2=W\) by \eqref{eq:bdsq} and then \(u_2=0\). If \(u_2\le r-2\), the original vertices \((r-1,W-1)\) and \((r,W-1)\), with rotated coordinates \((r-2,v_3)\) and \((r-1,v_3+1)\), are both at distance \(1\) from landmark \(3\), and for the other two landmarks the changes in \(|\Delta u|\) and \(|\Delta v|\) cancel. So we may assume \(u_2=r-1\). Then \(r<W\), since \(r=W\) would give \(v_3=0\) and \(v_2\ge2\), which is incompatible with \(u_2=W-1\). If \(v_1\ge v_3+2\), the original vertices \((r+1,W-1)\) and \((r,W-1)\), with rotated coordinates \((r,v_3+2)\) and \((r-1,v_3+1)\), collide in the same way. So \(v_1=v_3+1\).
+
+Put \(a=W-r-1\) and \(L=W-a=r+1\). Then \(v_3=-a-1\), \(v_1=-a\) and \(u_2=L-2\). Inequalities \eqref{eq:bdsq} and membership in the board give \(-L\le u_1\le-L+1\) and \(a+1\le v_2\le a+2\), and parity gives \(u_1=-L\) and \(v_2=a+2\). In the original coordinates the landmarks are \((0,a)\), \((W,L-2)\) and \((L-1,W)\), and the vertices \((L-2,W)\) and \((L,W)\) both have ordered distances \((L,a+2,1)\).
+
+\emph{A repeated rotated coordinate.} Interchanging \(u\) and \(v\) if necessary, some \(v\) coordinate repeats. If all three \(v\) coordinates equal \(t\), then \eqref{eq:bdsq} gives \(u_-\le-W-|t|\) and \(u_+\ge W+|t|\). Membership forces \(t=0\), \(u_-=-W\) and \(u_+=W\), so two landmarks are antipodal. Otherwise write the landmarks as \((r_1,t)\), \((r_2,t)\), \((r_3,s)\) with \(r_1<r_2\) and, after a sign change, \(s>t\).
+
+If \(r_3\) lies outside \([r_1,r_2]\), assume \(r_3>r_2\) by symmetry. The first two inequalities of \eqref{eq:bdsq} and membership give \(r_1+t=-W\) and \(r_3+s=W\), and the other two give \(t+s=0\). So the first and third landmarks are antipodal.
+
+If \(r_1\le r_3\le r_2\), then \eqref{eq:bdsq} and membership give \(r_1+t=-W\) and \(r_2-t=W\). Thus \(t=-a\) with \(0\le a<W\); put \(L=W-a>0\). The other inequalities give \(s\ge a\). In the original coordinates the landmarks are
+\[
+A=(0,a),\qquad C=(L,W),\qquad B=(b,c)\quad\text{with } b-c\ge a.
+\]
+If \(b\le L\) and \(c\ge a\), the vertices \((b,a)\) and \((0,c)\) have ordered distances \((b,c-a,L)\) and \((c-a,b,L)\) to \(A,B,C\), and they are distinct because \(B\ne A\).
+
+Otherwise we may assume \(c<a\) and \(b+c\le W\). Indeed, if \(b+c>W\), the reflection \((x,y)\mapsto(W-y,W-x)\) exchanges \(A\) and \(C\) and sends \(B\) to \((W-c,W-b)\), which preserves \(b-c\). In this case \(b>L\): either \(c<a\) and \(b>W-c>L\), or \(c\ge a\) and then \(b>L\) because we are not in the previous case. So the image of \(B\) has second coordinate below \(a\) and coordinate sum below \(W\). If \(b+c\le W\) from the start, then \(c<a\), since \(c\ge a\) would require \(b>L=W-a\) and hence \(b+c>W\).
+
+Set \(\delta=a-c>0\) and \(k=b-L\). Then \(k\le\delta\) because \(b+c\le W\), and \(k\ge\delta-L\) because \(b\ge a+c\ge\delta\). The following table gives two vertices and their ordered distances to \(A,B,C\); each entry is a maximum of absolute coordinate differences.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lllll}
+Condition & First vertex & Second vertex & First distances & Second distances\\
+\hline
+\(\delta\le L,\ b<L\) & \((b,W)\) & \((L,c)\) & \((L,L+\delta,L-b)\) & \((L,L-b,L+\delta)\)\\
+\(\delta\le L,\ b=L\) & \(B\) & \(C\) & \((L,0,L+\delta)\) & \((L,L+\delta,0)\)\\
+\(\delta\le L,\ b>L\) & \((L-\delta,W)\) & \((k,c)\) & \((L,L+\delta,\delta)\) & \((\delta,L,L+\delta)\)\\
+\(\delta>L,\ k\le2L\) & \((k,c+L)\) & \((k,a)\) & \((k,L,\delta)\) & \((k,\delta,L)\)\\
+\(\delta>L,\ k>2L\) & \((2L+k-\delta,c)\) & \((\delta,W)\) & \((\delta,\delta-L,L+\delta)\) & \((\delta,L+\delta,\delta-L)\)
+\end{tabular}
+\end{center}
+In the first three rows the new horizontal coordinates satisfy \(L-\delta\ge0\) and \(0<k\le\delta\le L\). In the fourth row \(0<k\le b\) and \(c+L<a\). In the last row \(L\le2L+k-\delta\le2L<\delta\le W\). So all vertices lie on the board. The two vertices in each row are distinct: in rows one, two, three and five their heights differ because \(c<a\le W\), and in row four because \(\delta>L\). The rows exhaust all cases, and in each row the two triples agree up to order. \(\square\)
+
+\section*{Proof}
+
+Let \(m,n\ge5\) and write the board as \([0,W]\times[0,H]\) with \(W\ge H\ge4\). Sets of at most two landmarks have a collision, as noted in the Setup. Every set of three landmarks has a collision by Proposition~3 if \(W>H\) and by Proposition~4 if \(W=H\). Hence no set of at most three vertices is multiset resolving, and \(\operatorname{mdim}(P_m\boxtimes P_n)\ge4\). \(\square\)
+
+\section*{Remark}
+
+Allikvere's computations (arXiv:2607.28813, Section~19) show that the value \(4\) is attained only near the diagonal and that the parameter grows away from it, so the theorem gives the exact value only for some rectangles; for squares with \(n\ge5\) it is Allikvere's theorem \(\operatorname{mdim}(P_n\boxtimes P_n)=4\). The hypothesis \(\min(m,n)\ge5\) cannot simply be dropped: \(\operatorname{mdim}(P_4\boxtimes P_4)=6\), and on boards of height three the value is linear in the width.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}
