@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\TR}{TR}
+\DeclareMathOperator{\R}{R}
+\title{Six-edge graphs on more than five vertices have no target Ramsey gap}
+\author{Ian Mogensen}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Ramsey chain with target \(G\), where \(G\) has \(m\) edges, is a sequence of pairwise edge-disjoint monochromatic subgraphs \(G_1,\dots,G_m\) of a two-coloured complete graph with \(e(G_i)=i\), each \(G_i\) a subgraph of \(G_{i+1}\), and \(G_m\cong G\). The target Ramsey number \(\TR(G)\) is the least \(n\) for which every red--blue colouring of \(K_n\) contains one. Yoshida (arXiv:2612.02508) proved that the bowtie is the unique graph with five vertices and six edges satisfying \(\TR(G)>\R(G)\), and left open whether six-edge graphs on more than five vertices can have a gap. We prove that every isolate-free graph with six edges and at least six vertices satisfies \(\TR(G)=\R(G)\). So the bowtie is the only isolate-free six-edge graph with \(\TR(G)>\R(G)\). The proof is computer-assisted. Lower bounds on \(\R(G)\) from two-block colourings reduce the problem to a host of known size. Small hosts are searched exhaustively. For larger hosts, Tur\'an-type bounds for small forests and a finite unavoidability check extend a reserved monochromatic copy of \(G\) to a chain.
+\end{abstract}
+
+\section*{Result}
+
+All graphs are finite and simple. A graph is \emph{isolate-free} if it has no vertex of degree zero. Following Chartrand and Zhang, as stated by Yoshida (arXiv:2612.02508, Definition~1.1), a \emph{Ramsey chain with target \(G\)}, where \(G\) is isolate-free with \(m=e(G)\) edges, in a red--blue coloured \(K_n\) is a sequence \(G_1,\dots,G_m\) of pairwise edge-disjoint monochromatic subgraphs with
+\[
+e(G_i)=i\ (1\le i\le m),\qquad G_i\ \text{isomorphic to a subgraph of}\ G_{i+1}\ (1\le i<m),\qquad G_m\cong G.
+\]
+The links may share vertices and their colours are independent. The \emph{target Ramsey number} \(\TR(G)\) is the least \(n\) such that every red--blue colouring of \(K_n\) contains a Ramsey chain with target \(G\), and \(\R(G)\) is the ordinary Ramsey number. Since the last link is a monochromatic copy of \(G\), always \(\TR(G)\ge\R(G)\).
+
+\href{https://arxiv.org/abs/2612.02508}{Yoshida (arXiv:2612.02508, Theorem~1.2)} proved that the bowtie \(B\) (two triangles sharing a vertex) has \(\R(B)=9\) and \(\TR(B)=10\), that every isolate-free \(G\) with \(v(G)\le4\) or \(e(G)\le5\) has \(\TR(G)=\R(G)\), and that among isolate-free graphs with five vertices and six edges the bowtie is the only one with \(\TR(G)>\R(G)\). He noted that this leaves open whether there are six-edge counterexamples on more than five vertices. We settle this.
+
+\paragraph{Theorem.} Every isolate-free graph \(G\) with \(e(G)=6\) and \(v(G)\ge6\) satisfies \(\TR(G)=\R(G)\). Consequently the bowtie is, up to isomorphism, the only isolate-free graph with six edges and \(\TR(G)>\R(G)\).
+
+The second sentence follows from the first and Yoshida's theorem, since a six-edge isolate-free graph has at least four vertices. The proof of the first sentence uses a finite computation, described with the proof below.
+
+\section*{Targets and notation}
+
+There are 62 isolate-free graphs with six edges and at least six vertices: 15, 20, 15, 7, 3, 1 and 1 of them on 6, 7, \dots, 12 vertices. They may be disconnected. We call them \emph{targets}. Write \(P_j\) for the path on \(j\) vertices, \(K_{1,j}\) for the star with \(j\) edges, \(T\) for the tree obtained from \(K_{1,3}\) by subdividing one edge, and \(kH\) and \(H+H'\) for disjoint unions. Write \(N=\binom n2\), and put
+\[
+p(n)=6\lfloor n/4\rfloor+\binom{n\bmod4}{2},\qquad M_k(n)=\max\Bigl\{\binom{2k-1}{2},\,(k-1)n-\binom k2\Bigr\}.
+\]
+For a graph \(H\) with \(e(H)=i\), an \emph{edge subgraph} of \(H\) is the graph formed by a set of its edges, with isolated vertices discarded.
+
+\section*{Reduction to one host size}
+
+\paragraph{Lemma 1.} Let \(G\) be a target and let \(v(G)\le n\le\R(G)\). Suppose every red--blue colouring of \(K_n\) that contains a monochromatic copy of \(G\) contains a Ramsey chain with target \(G\). Then \(\TR(G)=\R(G)\).
+
+\paragraph{Proof.} Colour \(K_{\R(G)}\). It contains a monochromatic copy of \(G\). Choose an \(n\)-set of vertices containing the vertices of this copy. The colouring restricted to that \(n\)-set contains a monochromatic copy of \(G\), so it contains a chain. Hence \(\TR(G)\le\R(G)\). \(\square\)
+
+We apply Lemma 1 with an explicit lower bound \(n\) for \(\R(G)\). The bounds come from three kinds of colourings.
+
+\emph{Two-block colourings.} Split the vertices of \(K_{n-1}\) into blocks \(A\) and \(B\), and either colour the edges inside \(A\) red and all other edges blue, or colour the edges inside \(A\) and inside \(B\) red and the edges between them blue. In each case the colour of an edge depends only on its type: inside \(A\), between, or inside \(B\). For an injective map of \(V(G)\) into the vertices, let \(S\) be the set of vertices of \(G\) sent into \(A\). The image is monochromatic exactly when the edge types used by \(G\) under the split \(S\cup(V(G)\setminus S)\) all have the same colour, and every split with \(|S|\le|A|\) and \(|V(G)\setminus S|\le|B|\) is realised by some map. So the colouring has no monochromatic \(G\) exactly when no partition \(V(G)=S\cup S'\) with \(|S|\le|A|\), \(|S'|\le|B|\) has this property. When it has none, \(\R(G)\ge n\). The verifier takes for each target the largest such \(n\) with \(n\le17\). (The trivial bound \(\R(G)\ge v(G)\) is the case \(A\) empty.)
+
+\emph{The four-cycle with two leaves at opposite vertices.} Colour \(K_7\) red on the edges of a \(K_{3,3}\) and blue elsewhere. The target is bipartite with parts of sizes \(2\) and \(4\), so it is not red. The blue graph is two \(K_4\)'s sharing one vertex. A blue four-cycle lies in one of the \(K_4\)'s, and only the shared vertex has blue neighbours outside its \(K_4\). So the two leaves cannot hang from opposite vertices of a blue four-cycle, and \(\R(G)\ge8\).
+
+\emph{Two disjoint triangles.} Split \(K_9\) into blocks \(A\) and \(B\) of sizes \(4\) and \(5\). Colour red the edges between the blocks and the edges of one triangle \(xyz\) inside \(A\), and blue everything else. The red graph minus the triangle is bipartite, so every red triangle uses an edge of \(xyz\) and hence two of \(x,y,z\). So two disjoint red triangles would need four of these three vertices. The blue graph is a star \(K_{1,3}\) on \(A\) together with a \(K_5\) on \(B\), so every blue triangle lies in \(B\), and two disjoint ones would need six vertices. Hence \(\R(2K_3)\ge10\).
+
+With these bounds, one target has \(n=7\), five have \(n=8\) and the other 56 have \(9\le n\le17\).
+
+\section*{Small hosts}
+
+For the six targets with \(n\le8\) we check the hypothesis of Lemma 1 directly. We list the red graphs on \(n\) vertices up to isomorphism, 1044 for \(n=7\) and 12346 for \(n=8\). The list is built by adding a vertex with every possible red neighbourhood to each graph on \(n-1\) vertices and reducing to a canonical form. It is complete because deleting a vertex from a graph on \(n\) vertices gives a graph on \(n-1\) vertices. For each red graph whose colouring contains a monochromatic \(G\), the verifier finds six pairwise edge-disjoint monochromatic subgraphs \(G_1,\dots,G_6\), each \(G_i\) a copy of an edge subgraph of \(G\) on \(i\) edges, and checks the conditions of a chain directly: the sizes, edge-disjointness, monochromaticity, \(G_6\cong G\), and that each \(G_i\) is isomorphic to a subgraph of \(G_{i+1}\). In total 62{,}773 colourings are covered.
+
+\section*{Large hosts}
+
+Let \(G\) be one of the 56 targets with \(n\ge9\). Fix a colouring of \(K_n\) and a monochromatic copy \(G_6\) of \(G\) in it. We build \(G_5,\dots,G_1\) in the remaining \(N-6\) edges. At each step, the remaining edges contain at least half of their number in one colour. So after removing \(G_6\) there are at least \(\lfloor(N-5)/2\rfloor\) edges of one colour, after removing \(G_6,G_5\) at least \(\lfloor(N-10)/2\rfloor\), after removing \(G_6,G_5,G_4\) at least \(\lfloor(N-14)/2\rfloor\), and after removing \(G_6,\dots,G_3\) at least \(\lfloor(N-17)/2\rfloor\). We use the following upper bounds on the number of edges of a graph on \(n\) vertices with no subgraph isomorphic to \(H\).
+
+\paragraph{Lemma 2.} Let \(n\ge9\). A graph on \(n\) vertices with more edges than the bound below contains \(H\).
+\begin{center}
+\begin{tabular}{ll}
+\(H\) & bound\\\hline
+\(P_3\), \(2K_2\) & \(n-1\)\\
+\(P_4\), \(K_{1,3}\), \(P_3+K_2\) & \(n\)\\
+\(P_5\), \(T\) & \(p(n)\)\\
+\(K_{1,4}\) & \(\lfloor 3n/2\rfloor\)\\
+\(K_{1,3}+K_2\) & \(\max(n,10)\)\\
+\(2P_3\) & \(\max\{p(n),\,10+\lfloor(n-5)/2\rfloor,\,n-1+\lfloor(n-1)/2\rfloor\}\)\\
+\(P_3+2K_2\) & \(\max(15,2n-3)\)\\
+\(kK_2\) & \(M_k(n)\)\\
+any tree with six vertices & \(2n\)\\
+\(K_{1,4}+K_2\) & \(\max(n-1,16,\lfloor3n/2\rfloor)\)\\
+\(P_3+3K_2\) & \(\max(28,M_4(n))\)
+\end{tabular}
+\end{center}
+
+\paragraph{Proof.} The bound for \(kK_2\) is the Erd\H{o}s--Gallai theorem on matchings. The bound \(\lfloor3n/2\rfloor\) for \(K_{1,4}\) holds because the maximum degree is at most \(3\). For the rest, let \(F\) be a graph on \(n\) vertices without \(H\), and let \(\nu\) be the size of a maximum matching \(\mathcal M\) and \(\Delta\) the maximum degree.
+
+\emph{\(P_3\), \(2K_2\).} A \(P_3\)-free graph is a matching. A graph without two disjoint edges is a star or a triangle.
+
+\emph{\(P_4\), \(K_{1,3}\), \(P_3+K_2\).} The components of a \(P_4\)-free graph are stars and triangles, and a \(K_{1,3}\)-free graph has \(\Delta\le2\). Both have at most \(n\) edges. If \(F\) contains a path \(abcd\) but no \(P_3+K_2\), every edge lies inside \(\{a,b,c,d\}\): an edge \(xy\) outside it gives \(xy\) and \(abc\), and an edge from an outside vertex \(x\) to \(a\), \(b\), \(c\) or \(d\) gives \(xab\) and \(cd\), \(xba\) and \(cd\), \(xcd\) and \(ab\), or \(xdc\) and \(ab\). So \(F\) has at most \(6\le n\) edges.
+
+\emph{\(P_5\) and \(T\).} Let \(C\) be a component of \(F\) with \(s\) vertices. If \(F\) has no \(P_5\) and \(s\ge5\), then \(C\) has no cycle of length at least five, and no four-cycle, since a vertex of \(C\) outside a four-cycle and adjacent to it gives a \(P_5\). Two triangles sharing an edge contain a four-cycle, and two triangles sharing a vertex, or joined by a path, contain a \(P_5\). So \(C\) has at most one cycle and at most \(s\) edges. If \(F\) has no \(T\) and \(C\) has a vertex \(v\) of degree \(3\), then \(C\) lies in the closed neighbourhood of \(v\), since a vertex at distance two from \(v\) gives a \(T\); so \(s\le4\). If \(v\) has degree at least \(4\), an edge between two neighbours of \(v\), or from a neighbour to a further vertex, gives a \(T\), so \(C\) is a star. Otherwise \(\Delta(C)\le2\). In each case \(C\) has at most \(s\) edges when \(s\ge5\), and at most \(\binom s2\) edges when \(s\le4\). Since \(p(s)\ge\binom s2\) for \(s\le4\), \(p(s)\ge s\) for \(s\ge5\), and \(p\) is superadditive (write \(s=4q+r\) and compare remainders), \(F\) has at most \(p(n)\) edges.
+
+\emph{\(K_{1,3}+K_2\).} Let \(v\) have degree \(\Delta\). An edge \(xy\) avoiding \(v\) gives \(K_{1,3}+K_2\) whenever \(v\) has three neighbours outside \(\{x,y\}\). If \(\Delta\ge5\), every edge meets \(v\), giving at most \(n-1\) edges. If \(\Delta=4\), every edge avoiding \(v\) has both ends in \(N(v)\), giving at most \(4+6=10\). If \(\Delta=3\), every edge avoiding \(v\) meets \(N(v)\), whose vertices have at most two further edges each, giving at most \(9\). If \(\Delta\le2\) there are at most \(n\) edges.
+
+\emph{\(2P_3\).} If \(F\) has no \(P_5\), use the bound \(p(n)\). Otherwise fix a path \(abcde\). Vertices outside it span a matching, since an outside \(P_3\) is disjoint from \(abc\). An outside vertex \(x\) adjacent to \(a\), \(b\), \(d\) or \(e\) gives the disjoint pairs \(xab,cde\), \(xba,cde\), \(xde,abc\) or \(xed,abc\), so it can be adjacent only to \(c\). If no outside vertex is adjacent to \(c\), there are at most \(10+\lfloor(n-5)/2\rfloor\) edges. If some \(x\) is, the pairs \(xcb\) and \(xcd\) rule out the chords \(ad\), \(ae\), \(be\), and the chord \(bd\) cannot appear together with \(ac\) (pairs \(acx\), \(bde\)) or with \(ce\) (pairs \(ecx\), \(abd\)). So \(\{a,b,c,d,e\}\) spans at most six edges, and there are at most \(6+(n-5)+\lfloor(n-5)/2\rfloor=n-1+\lfloor(n-1)/2\rfloor\) edges.
+
+\emph{\(P_3+2K_2\) and \(P_3+3K_2\).} Let \(H=P_3+jK_2\) with \(j\in\{2,3\}\). Every edge outside \(\mathcal M\) meets \(\mathcal M\), and it meets at most two of its edges. If \(\nu\ge j+2\), such an edge forms a \(P_3\) with one matching edge it meets, and \(j\) further matching edges are disjoint from it; so \(F=\mathcal M\) has at most \(n/2\) edges. If \(\nu=j+1\), an edge from a matched to an unmatched vertex forms a \(P_3\) with one matching edge, and the other \(j\) matching edges complete \(H\). So all edges lie on the \(2j+2\) matched vertices, giving at most \(\binom{2j+2}2\), that is \(15\) or \(28\). If \(\nu\le j\), use \(M_{j+1}(n)\). Since \(M_3(n)=\max(10,2n-3)\), this gives the two bounds.
+
+\emph{\(K_{1,4}+K_2\).} As for \(K_{1,3}+K_2\): if \(\Delta\ge6\) every edge meets \(v\); if \(\Delta=5\) every edge avoiding \(v\) lies in \(N(v)\), giving at most \(15\); if \(\Delta=4\) every edge avoiding \(v\) meets \(N(v)\), giving at most \(4+12=16\); if \(\Delta\le3\) there are at most \(\lfloor3n/2\rfloor\) edges.
+
+\emph{Trees with six vertices.} Suppose \(F\) has more than \(2n\) edges. Deleting a vertex of degree at most two lowers the number of edges by at most twice the drop in the number of vertices. So repeatedly deleting such vertices leaves a nonempty graph with minimum degree at least three and more than twice as many edges as vertices. One of its components, \(C\), has the same two properties. So \(C\) has a vertex \(v\) of degree at least five, and \(C\) has at least six vertices.
+
+There are six trees with six vertices: \(P_6\), \(K_{1,5}\), the spiders with legs \((2,1,1,1)\), \((3,1,1)\) and \((2,2,1)\), and the double star with two leaves at each centre. For \(P_6\), take a longest path \(v_1\cdots v_s\) in \(C\) and suppose \(s\le5\). All neighbours of \(v_1\) and \(v_s\) are on the path. Among the \(s-1\le4\) indices \(i\), at least three have \(v_1v_{i+1}\) an edge and at least three have \(v_iv_s\) an edge, so some \(i\) has both. Then \(v_1v_{i+1}\cdots v_sv_i\cdots v_1\) is a cycle through all \(s\) vertices, and an edge from it to the rest of \(C\) gives a longer path, a contradiction. For the others we build from \(v\), using that every vertex has degree at least three and \(v\) at least five. For \(K_{1,5}\), take five neighbours of \(v\). For the spider \((2,1,1,1)\), take a neighbour \(x\) of \(v\), a neighbour \(x'\ne v\) of \(x\), and three neighbours of \(v\) outside \(\{x,x'\}\). For \((3,1,1)\), take a path \(vxx'x''\) and two neighbours of \(v\) outside it. For the double star, take a neighbour \(x\) of \(v\), two neighbours of \(x\) other than \(v\), and two neighbours of \(v\) outside these. For \((2,2,1)\), take a path \(vxx'\). If a neighbour \(y\notin\{x,x'\}\) of \(v\) has a neighbour \(z\notin\{v,x,x'\}\), use the legs \(vxx'\) and \(vyz\). Otherwise each of the at least three neighbours of \(v\) outside \(\{x,x'\}\) is adjacent to both \(x\) and \(x'\), and two of them, \(y\) and \(y'\), give the legs \(vyx\) and \(vy'x'\). In both cases a further neighbour of \(v\) gives the leg of length one. \(\square\)
+
+\paragraph{Qualifying subgraphs.} Call a five-edge edge subgraph \(F\) of \(G\) \emph{qualifying} if it has a four-edge edge subgraph \(Q\) such that \(Q\) is one of \(P_5\), \(T\), \(K_{1,4}\), \(K_{1,3}+K_2\), \(2P_3\), \(P_3+2K_2\), \(4K_2\), the bound for \(Q\) in Lemma 2 is less than \(\lfloor(N-10)/2\rfloor\), and, if \(Q=4K_2\), also \(M_3(n)<\lfloor(N-14)/2\rfloor\).
+
+\paragraph{Lemma 3.} Let \(n\ge9\). If the edges of \(K_n\) outside \(G_6\) contain a monochromatic copy \(G_5\) of a qualifying \(F\), the chain can be completed.
+
+\paragraph{Proof.} After removing \(G_6\) and \(G_5\), one colour has more than the Lemma~2 bound for \(Q\), so it contains a copy \(G_4\) of \(Q\), which is a subgraph of \(F\). If \(Q=4K_2\), the remaining edges after removing \(G_4\) contain a monochromatic \(3K_2\), by the second condition. Otherwise \(Q\) has an edge subgraph \(P_4\), \(K_{1,3}\) or \(P_3+K_2\). Indeed \(Q\) contains a \(P_3\), and some edge of \(Q\) has an end outside it. For \(n\ge9\) we have \(\lfloor(N-14)/2\rfloor>n\), so the remaining edges contain that graph in one colour, and that is \(G_3\). Every graph with three edges contains \(P_3\) or \(2K_2\), and \(\lfloor(N-17)/2\rfloor>n-1\), so \(G_2\) exists. At least \(N-20\ge16\) edges remain for \(G_1\). \(\square\)
+
+So it suffices that the edges of \(K_n\) outside \(G_6\) contain a monochromatic copy of some qualifying \(F\). For 20 of the 56 targets this follows from Lemma 2 alone: \(G\) has a qualifying \(F\) that is a tree with six vertices, \(K_{1,4}+K_2\), \(P_3+3K_2\) or \(5K_2\), whose bound is less than \(\lfloor(N-5)/2\rfloor\).
+
+\paragraph{The local check.} For the other 36 targets, fix the copy \(G_6\) on the vertices \(0,\dots,v(G)-1\), and choose a set \(W\) of \(k\) vertices, where \(9\le k\le n\). The verifier forms every placement of every qualifying \(F\) into the edges inside \(W\) that are not edges of \(G_6\). It then shows that every red--blue colouring of these edges makes some placement monochromatic. Each placement gives two clauses on the edge colours: some edge of it is red, and some edge of it is blue. A depth-first search with unit propagation shows the conjunction is unsatisfiable. Exchanging the colours is a symmetry, so the first edge may be taken to be red. A copy found inside \(W\) is also a copy in \(K_n\) outside \(G_6\). Since any monochromatic copy of \(G\) is the image of the fixed one under a permutation of the vertices, this proves the claim for every colouring.
+
+The verifier chooses \(W\) by repeatedly deleting a vertex that meets the most edges of \(G_6\) inside the current set, and tries \(k=9,10,\dots\) until the check succeeds. It succeeds with \(k=9\) for 34 targets and with \(k=10\) for one, three disjoint \(P_3\)'s in a host of order \(11\). The last target, \(C_4+2K_2\) with \(n=11\), needs all 11 vertices and 229{,}056 placements.
+
+\paragraph{Proof of the Theorem.} For each of the 62 targets, the integer \(n\) above satisfies \(v(G)\le n\le\R(G)\). For \(n\le8\) the hypothesis of Lemma~1 holds by the exhaustive search. For \(n\ge9\), the density bound or the local check gives a monochromatic qualifying \(F\) outside any monochromatic copy of \(G\), and Lemma~3 completes the chain. So Lemma~1 gives \(\TR(G)=\R(G)\). \(\square\)
+
+\paragraph{Remark.} The finite computations take about six minutes in Python. The verifier also checks the search tools: the satisfiability search against exhaustive enumeration on small random instances, a second, independent search on each of the 36 local instances, and the placement routine against brute force. As a control it confirms that the two-block colouring of \(K_9\) with blocks of sizes five and four has no chain with the bowtie as target, as Yoshida showed.
+
+\paragraph{References.}
+P.~Erd\H{o}s and T.~Gallai, On maximal paths and circuits of graphs, Acta Math.\ Acad.\ Sci.\ Hungar.\ 10 (1959) 337--356.
+N.~Yoshida, Smallest counterexamples for target Ramsey numbers, \href{https://arxiv.org/abs/2612.02508}{arXiv:2612.02508}.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}

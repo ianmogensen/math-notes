@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{A 20-vertex tree counterexample to Conjecture 3.3 of arXiv:2612.02839 on vertex-weighted burning}
+\author{Ian Mogensen}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abdoli Masinan, Ataiy, Mehrabiun and Rahmani conjectured that every connected vertex-weighted graph of order \(n\) with maximum delay \(w_{\max}\) satisfies \(b_w(G)\le\lceil\sqrt{n\,w_{\max}}\rceil\). We give a tree on \(20\) vertices with every delay equal to \(5\) whose vertex-weighted burning number is \(11\), while \(\lceil\sqrt{20\cdot5}\rceil=10\). The lower bound is a short counting argument, and the upper bound is an explicit schedule.
+\end{abstract}
+
+\section*{Result}
+
+In \href{https://arxiv.org/abs/2612.02839v1}{Abdoli Masinan, Ataiy, Mehrabiun and Rahmani (arXiv:2612.02839v1, Conjecture 3.3)} it is conjectured that every connected vertex-weighted graph \(G\) of order \(n\) satisfies
+\[
+b_w(G)\le\left\lceil\sqrt{n\,w_{\max}}\right\rceil .
+\]
+The authors prove this for graphs with a Hamiltonian path, prove \(b_w(G)<2\sqrt{n\,w_{\max}}\) in general, and prove \(b_w(G)\le(1+o(1))\sqrt{n\,w_{\max}}\) when \(w_{\max}=o(n)\). We show that the conjecture fails for a tree with \(n=20\) and uniform delay \(5\).
+
+\paragraph{Theorem.}
+Let \(T\) be the tree defined below, with \(w(v)=5\) for every vertex \(v\). Then \(n=20\), \(w_{\max}=5\), and
+\[
+b_w(T)=11>10=\left\lceil\sqrt{20\cdot 5}\right\rceil .
+\]
+Hence Conjecture 3.3 of the source is false. We are not aware of an earlier counterexample.
+
+\section*{Setup}
+
+We use the definitions of the source. Each vertex \(v\) has a positive integer delay \(w(v)\). Rounds are numbered \(1,2,\dots\). In each round at most one vertex that is inactive at the start of the round may be selected as a source, and it is activated immediately. A vertex first activated in round \(t\) activates all of its still inactive neighbours in round \(t+w(v)\). The process is complete when every vertex is active, and \(b_w(G)\) is the least completion round over all legal schedules.
+
+Suppose every vertex has the same delay \(q\). If a vertex \(v\) is active by round \(B\), follow the neighbours whose transmissions first activated each vertex back from \(v\) to a source \(x\) selected in some round \(i\). Each step of this chain takes exactly \(q\) rounds, so \(i+q\,d(x,v)\le B\), where \(d\) is the ordinary graph distance. Consequently, if a schedule completes by round \(B\) and \(x_i\) denotes the source of round \(i\) (an arbitrary vertex if no source is chosen), then
+\[
+V(G)=\bigcup_{i=1}^{B} N^{\lfloor (B-i)/q\rfloor}[x_i],
+\]
+where \(N^{r}[x]\) is the set of vertices at distance at most \(r\) from \(x\). This is the uniform-delay case of the covering characterization in Section 2 of the source.
+
+For \(q=5\) and \(B=10\), we have \(\lfloor(10-i)/5\rfloor=1\) for \(1\le i\le5\) and \(=0\) for \(6\le i\le10\). So \(b_w(G)\le10\) would give vertices \(x_1,\dots,x_{10}\), not necessarily distinct, with
+\[
+V(G)=N[x_1]\cup\dots\cup N[x_5]\cup\{x_6,\dots,x_{10}\}. \tag{\(*\)}
+\]
+Call the indices \(1,\dots,5\) \emph{large} and the indices \(6,\dots,10\) \emph{small}.
+
+\section*{Counterexample}
+
+Let \(h_0h_1h_2h_3\) be a path, which we call the hubs. For each \(i\in\{0,1,2,3\}\) and \(j\in\{0,1\}\), attach a pendant path \(h_i\,a_{ij}\,t_{ij}\) of length two to \(h_i\). The resulting tree \(T\) has \(4\) hubs, \(8\) middle vertices \(a_{ij}\) and \(8\) tips \(t_{ij}\). So \(n=20\), and every vertex gets delay \(5\). The closed neighbourhoods that matter are
+\[
+N[t_{ij}]=\{a_{ij},t_{ij}\},\qquad
+N[a_{ij}]=\{h_i,a_{ij},t_{ij}\},\qquad
+N[h_i]\cap\{a_{kl}\}=\{a_{i0},a_{i1}\}.
+\]
+Here \(\lceil\sqrt{n\,w_{\max}}\rceil=\lceil\sqrt{100}\rceil=10\). The tree \(T\) has no Hamiltonian path, because it has eight leaves. This is consistent with the Hamiltonian-path case proved in the source.
+
+\section*{Proof}
+
+\paragraph{Lower bound \(b_w(T)\ge11\).}
+Suppose \(b_w(T)\le10\), and take \(x_1,\dots,x_{10}\) as in \((*)\). A tip \(t_{ij}\) lies in \(N[x]\) only if \(x\in\{a_{ij},t_{ij}\}\), and it equals \(x\) only if \(x=t_{ij}\). For each of the eight tips, choose one index \(\sigma(ij)\) whose set in \((*)\) contains \(t_{ij}\). Then \(x_{\sigma(ij)}\in\{a_{ij},t_{ij}\}\). These eight two-element sets are pairwise disjoint, so \(\sigma\) is injective. Let \(I\) be its image, with \(|I|=8\), and let \(J\) be the set of the remaining indices, with \(|J|=2\). Let \(p\) be the number of large indices in \(I\) and \(r\) the number in \(J\), so \(p+r=5\).
+
+We count how many of the eight middle vertices each index can cover.
+\begin{itemize}
+\item A small index \(k=\sigma(ij)\in I\) covers only \(t_{ij}\), so \(x_k=t_{ij}\). It covers no middle vertex.
+\item A large index \(k=\sigma(ij)\in I\) has \(x_k\in\{a_{ij},t_{ij}\}\). By the displayed neighbourhoods, \(N[x_k]\) contains exactly one middle vertex, namely \(a_{ij}\).
+\item A large index in \(J\) covers at most two middle vertices, since every closed neighbourhood in \(T\) contains at most two of them. A small index in \(J\) covers at most one.
+\end{itemize}
+Therefore the sets in \((*)\) cover at most
+\[
+p+2r+(2-r)=p+r+2=7<8
+\]
+middle vertices. This contradicts \((*)\), so \(b_w(T)\ge11\).
+
+\paragraph{Upper bound \(b_w(T)\le11\).}
+Select the sources
+\[
+h_1,\ a_{30},\ a_{31},\ a_{00},\ a_{01},\ a_{20},\ t_{21}
+\]
+in rounds \(1,\dots,7\), and select no source in rounds \(8\)--\(11\). With delay \(5\), the first activation rounds are as follows.
+\begin{itemize}
+\item \(h_1\) is activated in round 1. It transmits in round 6 and activates \(h_0,h_2,a_{10},a_{11}\).
+\item \(a_{30}\) is activated in round 2. It activates \(h_3\) and \(t_{30}\) in round 7.
+\item \(a_{31}\) is activated in round 3 and activates \(t_{31}\) in round 8.
+\item \(a_{00}\) is activated in round 4 and activates \(t_{00}\) in round 9.
+\item \(a_{01}\) is activated in round 5 and activates \(t_{01}\) in round 10.
+\item \(a_{20}\) is selected in round 6. It is inactive at the start of that round, because its neighbours \(h_2\) and \(t_{20}\) are not active before round 6. It activates \(t_{20}\) in round 11.
+\item \(t_{21}\) is selected in round 7. Its only neighbour \(a_{21}\) is still inactive.
+\item In round 11, \(h_2\) (activated in round 6) activates \(a_{21}\), and \(a_{10},a_{11}\) activate \(t_{10},t_{11}\).
+\end{itemize}
+Every selected source is inactive at the start of its round, so the schedule is legal. All \(20\) vertices are active by round \(11\). Hence \(b_w(T)\le 11\).
+
+Combining the two bounds gives \(b_w(T)=11>10=\lceil\sqrt{n\,w_{\max}}\rceil\). This proves the theorem. \(\square\)
+
+\section*{Remarks}
+
+The source shows that a counterexample to Conjecture 3.3 yields one that is a tree with uniform delay \(W<n\). The tree above already has this form. The counterexample does not affect the bounds \(b_w(G)<2\sqrt{n\,w_{\max}}\) and \(b_w(G)\le(1+o(1))\sqrt{n\,w_{\max}}\) for \(w_{\max}=o(n)\) proved in the source. It also does not bear on the unweighted case \(w\equiv1\), which is the burning number conjecture of Bonato, Janssen and Roshanbin, or on the weighted-spider question raised in the source.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}

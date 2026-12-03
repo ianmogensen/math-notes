@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{The facet \(F\)-triangle of unary-binary arbors}
+\author{Ian Mogensen}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chapoton attached to every unary-binary arbor \(t\) a gentle quiver with relations \(G_t\) and a graded poset \(P_t\) of lattice points, and conjectured that the simplicial complex \(SC_t\) of support \(\tau\)-tilting objects of \(G_t\) has a facet whose \(F\)-triangle equals the \(F\)-triangle associated with the transmuted \(M\)-triangle of \(P_t\) (arXiv:2503.04247, Conjecture~5.3). He checked this by computer for \(n\le8\). We prove it for every unary-binary arbor. Using the non-kissing description of \(SC_t\) due to Palu, Pilaud and Plamondon, we describe all walks of the blossoming quiver of \(G_t\), give an explicit facet \(C\), and construct a bijection between the faces of \(SC_t\) and pairs consisting of a point of \(P_t\) and subsets of explicit sets. As a consequence the number of support \(\tau\)-tilting objects of \(G_t\) equals \(|P_t|\), which is Conjecture~5.2 of the same paper.
+\end{abstract}
+
+\section*{Result}
+
+An \emph{arbor} is a rooted tree whose vertices are labelled by disjoint nonempty sets. It is \emph{unary-binary} if every vertex has one element and at most two children; we then identify the label set with the vertex set \(V\), \(|V|=n\). Write \(r\) for the root, \(D(v)\) for the set of descendants of \(v\) (including \(v\)) and \(m_v=|D(v)|\). Following \href{https://arxiv.org/abs/2503.04247}{Chapoton (arXiv:2503.04247, Section~1)}, \(P_t\) is the set of points \(a\in\mathbb{Z}_{\ge0}^V\) with
+\[
+\sum_{u\in D(v)}a_u\le m_v\qquad\text{for every }v\in V,
+\]
+ordered componentwise and graded by the height \(h(a)=\sum_u a_u\). Let \(s(a)\) be the number of nonzero coordinates of \(a\).
+
+The quiver \(G_t\) (Chapoton, Section~5) is obtained from a planar embedding of \(t\). Its vertices are those of \(t\) and its arrows are the edges of \(t\), oriented as follows. If \(v\) has two children, let \(\alpha_v\) and \(\beta_v\) be the edges from \(v\) to its first and second child; \(\alpha_v\) points towards \(v\) and \(\beta_v\) points away from \(v\), and \(\alpha_v\beta_v=0\) is a relation. All other edges are oriented arbitrarily. This is a gentle quiver with relations, and \(SC_t\) is the simplicial complex dual to its support \(\tau\)-tilting polytope.
+
+For a pure spherical complex \(SC\) with a facet \(C\), the \(F\)-triangle is
+\[
+F(X,Y)=\sum_{\sigma\in SC}X^{|\sigma\setminus C|}Y^{|\sigma\cap C|}.
+\]
+Chapoton defines the transmuted \(M\)-triangle \(\overline M_t\) of \(P_t\) and the associated \(F\)-triangle by
+\begin{equation}\label{eq:conv}
+\begin{gathered}
+\overline M_t(X,Y)=\sum_{a\in P_t}\bigl(Y(X-1)\bigr)^{s(a)}(1-Y)^{h(a)-s(a)},\\
+F(X,Y)=\overline M_t\Bigl(\frac{Y}{Y-X},\frac{Y-X}{1+Y}\Bigr)(1+Y)^n
+\end{gathered}
+\end{equation}
+(Chapoton, equations~(16), (26) and (56)). The first expression is \(K_t\bigl(Y(X-1)/(1-Y),1-Y\bigr)\) with \(K_t(X,Y)=\sum_aX^{s(a)}Y^{h(a)}\).
+
+\paragraph{Conjecture (Chapoton, Conjecture~5.3).} For every unary-binary arbor \(t\), the complex \(SC_t\) has a facet \(C\) such that the \(F\)-triangle of \((SC_t,C)\) equals the \(F\)-triangle associated with \(\overline M_t\).
+
+\paragraph{Theorem.} Let \(t\) be a unary-binary arbor with \(n\) vertices, with any planar embedding and any orientation of the free edges. The facet \(C\) of \(SC_t\) defined below satisfies
+\begin{equation}\label{eq:main}
+\sum_{\sigma\in SC_t}X^{|\sigma\setminus C|}Y^{|\sigma\cap C|}=\sum_{a\in P_t}X^{s(a)}(1+X)^{h(a)-s(a)}(1+Y)^{n-h(a)}.
+\end{equation}
+This is the \(F\)-triangle associated with \(\overline M_t\), so Conjecture~5.3 holds. In particular \(SC_t\) has exactly \(|P_t|\) facets.
+
+Substituting \(U=Y/(Y-X)\) and \(V=(Y-X)/(1+Y)\) into \eqref{eq:conv} gives \(V(U-1)=X/(1+Y)\) and \(1-V=(1+X)/(1+Y)\), so the right-hand side of \eqref{eq:main} is indeed \(\overline M_t(U,V)(1+Y)^n\). The last statement follows from the terms of total degree \(n\): each \(a\) contributes exactly one monomial \(X^{h(a)}Y^{n-h(a)}\). Since the facets of \(SC_t\) are the support \(\tau\)-tilting objects of \(G_t\), this is Conjecture~5.2 of the source for unary-binary arbors. We are not aware of an earlier proof of either statement.
+
+\section*{The non-kissing complex}
+
+We use the description of \(SC_t\) by \href{https://arxiv.org/abs/1707.07574}{Palu, Pilaud and Plamondon (arXiv:1707.07574, Theorem~II.46)}: for a gentle bound quiver, the support \(\tau\)-tilting complex is isomorphic to the reduced non-kissing complex. We recall what is needed.
+
+The \emph{blossoming quiver} adds new vertices (blossoms) and arrows so that every original vertex has two incoming and two outgoing arrows, and extends the relations so that at each original vertex every incoming arrow forms a relation with exactly one outgoing arrow, without new relations between original arrows. A \emph{walk} is a maximal string of the blossoming quiver, taken up to reversal: a path from a blossom to a blossom which at each original vertex passes between two distinct arrows, and does not pass directly from an incoming arrow to the outgoing arrow forming a relation with it. A walk is \emph{straight} if all its arrows point the same way along it, and \emph{bending} otherwise. Two walks \emph{kiss} if they have a common factor \(\sigma\) (a path of original vertices, possibly a single vertex) such that both arrows of one walk adjacent to \(\sigma\) point towards \(\sigma\) and both arrows of the other walk adjacent to \(\sigma\) point away from \(\sigma\). The reduced non-kissing complex has the bending walks as vertices and the sets of pairwise non-kissing bending walks as faces. (In our quivers walks are simple paths in a tree, so no walk kisses itself.)
+
+\section*{Setup: the blossoming quiver of \(G_t\)}
+
+At an original vertex \(v\), give an incident arrow the sign \(+\) if it points away from \(v\) and \(-\) if it points towards \(v\). Each vertex \(v\) has four \emph{positions}:
+\begin{itemize}
+\item the parent position \(p_v\): the edge to the parent if \(v\ne r\), and a new incoming blossom arrow if \(v=r\);
+\item a blossom arrow \(b_v\) whose sign is opposite to that of \(p_v\);
+\item two child positions, one of each sign. The edges to the children of \(v\) occupy the child positions of their signs (for a vertex with two children these are \(\alpha_v\), of sign \(-\), and \(\beta_v\), of sign \(+\)), and every vacant child position is filled by a blossom arrow.
+\end{itemize}
+The relations at \(v\) are the pair \(\{p_v,b_v\}\) and the pair of child positions. Each pair consists of an incoming and an outgoing arrow. Among original arrows the only relations are \(\alpha_v\beta_v\), so this is the blossoming quiver of \(G_t\). So a walk may pass through \(v\) between any two of its positions except \(p_v\) and \(b_v\), or the two child positions.
+
+For \(v\in V\) let \(L_v\) be the set of blossoms filling vacant child positions at vertices of \(D(v)\). There are \(2m_v\) child positions in \(D(v)\) and \(m_v-1\) of them are occupied by edges, so \(|L_v|=m_v+1\). Order \(L_v\) recursively, listing the blossoms below the child position of sign \(-\) before those below the child position of sign \(+\); the order on \(L_v\) is the restriction of the order on \(L_r\).
+
+\paragraph{Lemma 1.} Every walk has a unique highest vertex \(v\) (closest to \(r\)). Either it starts with \(b_v\), or \(v=r\) and it starts with \(p_r\). In both cases it then descends, entering each lower vertex \(u\) through \(p_u\) and leaving through a child position, until it leaves through a blossom in \(L_v\). Conversely, every such descent is a walk. Write \(w(v,e)\) for the walk from \(b_v\) to \(e\in L_v\) and \(c_e\) for the walk from \(p_r\) to \(e\in L_r\).
+
+\paragraph{Proof.} The blossoming quiver is a tree, so a walk is a simple path. At its highest vertex \(v\) it does not use \(p_v\) unless \(v=r\), it does not use both child positions, and it does not use both \(p_r\) and \(b_r\); so it uses \(b_v\) (or \(p_r\)) and one child position. At every other vertex \(u\) on the walk it enters through \(p_u\), and \(\{p_u,b_u\}\) is forbidden, so it leaves through a child position. The converse is clear. \(\square\)
+
+Let \(\epsilon_v\) be the sign of \(b_v\) at \(v\). Let \(\prec_v\) be the order on \(L_v\) if \(\epsilon_v=+\), and the reverse order if \(\epsilon_v=-\).
+
+\paragraph{Lemma 2.} Among the walks \(w(v,e)\), \(e\in L_v\), exactly one is straight, namely the one ending at the first element of \(\prec_v\). Among the walks \(c_e\) exactly one is straight; call its endpoint \(e_*\).
+
+\paragraph{Proof.} Entering \(v\) through \(b_v\), a straight walk must leave through the child position of sign \(-\epsilon_v\). At the next vertex the arrow just used has the opposite sign, so the walk must again leave through the child position of sign \(-\epsilon_v\). So a straight walk always uses child positions of sign \(-\epsilon_v\), and there is exactly one such descent. If \(\epsilon_v=+\) it always takes the \(-\) position and ends at the first element of the order; if \(\epsilon_v=-\) it ends at the last. The same argument applies to \(p_r\). \(\square\)
+
+\section*{Which walks kiss}
+
+We say that a walk \(c_e\) starts \emph{higher} than every walk \(w(v,f)\), and that \(w(u,e)\) starts higher than \(w(v,f)\) if \(u\) is a strict ancestor of \(v\).
+
+\paragraph{Lemma 3.} Let \(\omega\) be a walk starting higher than \(w(v,f)\), with endpoint \(e\). Then \(\omega\) and \(w(v,f)\) kiss if and only if \(e\in B(v,f)=\{e\in L_v: e\prec_v f\}\). Two walks with the same start never kiss, and two walks whose highest vertices are incomparable never kiss.
+
+\paragraph{Proof.} Two simple paths in a tree meet in a path. If a common factor \(\sigma\) is not the whole common path, then on one side the two walks continue along the same arrow, which points towards \(\sigma\) for both or away from \(\sigma\) for both, so \(\sigma\) gives no kiss. Hence only the maximal common path of original vertices can give a kiss, and only if the walks use different arrows at both of its ends. This already shows that walks with the same start, and walks with disjoint vertex sets, do not kiss; walks with incomparable highest vertices lie in disjoint subtrees.
+
+The walk \(w(v,f)\) lies in \(D(v)\), and \(\omega\) meets \(D(v)\) only if it descends through \(v\), that is, only if \(e\in L_v\). Then the common path starts at \(v\), where \(w(v,f)\) uses \(b_v\) and \(\omega\) uses \(p_v\); these have opposite signs, so exactly one of them points towards \(v\). If \(e=f\) both walks end at the same blossom, and there is no kiss. If \(e\ne f\), the common path ends at the vertex \(u\) where the two descents separate, and there the walks use the two child positions, which again have opposite signs. So the walks kiss if and only if \(w(v,f)\) points towards the common path at both ends or away from it at both ends. At \(v\), \(b_v\) points towards \(v\) exactly when \(\epsilon_v=-\). At \(u\), \(w(v,f)\) leaves through the child position of sign \(+\) exactly when \(f\) comes after \(e\) in the order on \(L_v\), and this arrow points towards \(u\) exactly when its sign is \(-\). So the walks kiss if and only if \(f\) comes after \(e\) and \(\epsilon_v=+\), or \(f\) comes before \(e\) and \(\epsilon_v=-\); that is, if and only if \(e\prec_v f\). \(\square\)
+
+By Lemma~2, \(B(v,f)\) is empty exactly when \(w(v,f)\) is straight. Since straight walks kiss nothing, \(e_*\) lies in no set \(B(v,f)\), and the first element of \(\prec_v\) lies in no set \(B(u,g)\) with \(u\) a strict descendant of \(v\).
+
+\section*{The facet}
+
+Let \(C=\{c_e: e\in L_r\setminus\{e_*\}\}\). It consists of \(|L_r|-1=n\) bending walks, which are pairwise compatible by Lemma~3. Every other bending walk is some \(w(v,f)\) with \(B(v,f)\ne\emptyset\) and \(e_*\notin B(v,f)\), so it kisses \(c_e\) for any \(e\in B(v,f)\). Hence \(C\) is a maximal face, that is, a facet of \(SC_t\).
+
+\section*{Proof}
+
+A face \(\sigma\) of \(SC_t\) is a set of bending walks \(w(v,f)\) together with a set of walks in \(C\), pairwise compatible. By Lemma~3 the compatibility conditions are: a walk \(w(v,g)\) or \(c_g\) is compatible with a chosen walk \(w(u,f)\) starting lower if and only if \(g\notin B(u,f)\); all other pairs are compatible.
+
+We choose the walks \(w(v,\cdot)\) vertex by vertex, from the leaves of \(t\) upwards. Suppose the walks at the strict descendants of \(v\) are chosen, and let \(\Phi_v\subseteq L_v\) be the union of the sets \(B(u,f)\) over the chosen walks \(w(u,f)\) with \(u\) a strict descendant of \(v\); put \(H_v=|\Phi_v|\). The walks \(w(v,g)\) compatible with these choices are those with \(g\in L_v\setminus\Phi_v\). List these \(m_v+1-H_v\) endpoints in the order \(\prec_v\) and index them \(0,1,\dots,m_v-H_v\). Index \(0\) is the first element of \(\prec_v\), which is never in \(\Phi_v\), and gives the straight walk; positive indices give bending walks, which are pairwise compatible. Let \(a_v\) be the largest selected index, or \(0\) if none is selected. The sets \(B(v,g)\) are nested initial segments of \(\prec_v\), so the selected walks at \(v\) forbid, beyond \(\Phi_v\), exactly the \(a_v\) available endpoints of index less than \(a_v\).
+
+Leaf sets of distinct children are disjoint, so by induction \(H_v=\sum_{u\in D(v)\setminus\{v\}}a_u\). The condition \(0\le a_v\le m_v-H_v\) is the inequality \(\sum_{u\in D(v)}a_u\le m_v\). Hence the vectors \(a\) that arise are exactly the points of \(P_t\), and the choice of selected indices only matters through \(a\). For fixed \(a\), the walks at \(v\) are the index \(a_v\) together with an arbitrary subset of \(\{1,\dots,a_v-1\}\) when \(a_v>0\), and nothing when \(a_v=0\). Their generating polynomial by number of walks is \(X(1+X)^{a_v-1}\) or \(1\), and the product over \(v\) is \(X^{s(a)}(1+X)^{h(a)-s(a)}\). Every set of walks outside \(C\) arises exactly once, by reading off the selected indices from the leaves upwards.
+
+Finally, the chosen walks forbid exactly \(h(a)=\sum_ua_u\) endpoints of \(L_r\), all different from \(e_*\). The walks \(c_e\in C\) with \(e\) not forbidden, \(n-h(a)\) of them, can be added independently. This gives the factor \((1+Y)^{n-h(a)}\), and summing over \(a\in P_t\) proves \eqref{eq:main}. \(\square\)
+
+\section*{Remark}
+
+The facet \(C\) depends only on the choice of the root blossom \(p_r\), and the formula \eqref{eq:main} does not depend on the planar embedding of \(t\) or on the orientation of the free edges.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}
