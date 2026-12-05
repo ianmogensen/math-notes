@@ -33,7 +33,7 @@ cd results/<slug> && python verify.py
 
 ~~~bibtex
 @misc{mogensen2026mathnotes,
-  author = {{Ian (Silas) Mogensen} and {GPT-6.2 Sol} and {GPT-6.2 Astra} and {Claude Opus 5.5} and {Claude Sonnet 5.5}},
+  author = {{Ian Mogensen} and {GPT-6.2 Sol} and {GPT-6.2 Astra} and {Claude Opus 5.5} and {Claude Sonnet 5.5}},
   title  = {Solved Problems},
   year   = {2026},
   url    = {https://github.com/ianmogensen/math-notes}
