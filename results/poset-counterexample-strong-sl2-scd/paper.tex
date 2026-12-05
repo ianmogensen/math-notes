@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Disproof of Conjecture 1.2 of arXiv:2610.24148}
+\author{Ian Mogensen}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~1.2 of Harman, Rosas, Troutman, and Wu (arXiv:2610.24148), which asserts that a finite ranked poset admits a strong $\mathfrak{sl}_2$-action if and only if it admits a symmetric chain decomposition (SCD). We exhibit a connected $18$-element ranked poset with rank vector $[1,3,5,5,3,1]$ and $36$ cover relations that carries an explicit rational strong $\mathfrak{sl}_2$-action, yet admits neither an SCD nor a fractional SCD.
+\end{abstract}
+
+\section*{Result}
+
+\paragraph{Theorem.}
+There exists a finite connected ranked poset $P$ of size $18$ with rank vector $[1,3,5,5,3,1]$ that admits a strong $\mathfrak{sl}_2$-action (with rational coefficients) in the sense of \href{https://arxiv.org/abs/2610.24148}{Harman, Rosas, Troutman, and Wu (arXiv:2610.24148, Definition~1.1)}, yet admits no fractional symmetric chain decomposition and hence no symmetric chain decomposition. This disproves \href{https://arxiv.org/abs/2610.24148}{Harman, Rosas, Troutman, and Wu (arXiv:2610.24148, Conjecture~1.2)}.
+
+\medskip
+We are not aware of an earlier counterexample.
+
+\section*{Setup}
+
+Following \href{https://arxiv.org/abs/2610.24148}{Harman, Rosas, Troutman, and Wu (arXiv:2610.24148, Section~2)}, a finite \emph{ranked poset} $(P,\preceq)$ is equipped with a rank function $\omega : P \to \mathbb{Z}$ such that $a \succeq b \Rightarrow \omega(a) \ge \omega(b)$, $a \gtrdot b \Rightarrow \omega(a) = \omega(b)+2$, and all ranks have the same parity. Write $P_k = \{x \in P : \omega(x) = k\}$.
+
+A \emph{strong $\mathfrak{sl}_2$-action} on $P$ consists of linear operators $E, F, H$ on $\mathbb{C}P$ satisfying:
+\begin{enumerate}
+\item $Hx = \omega(x)x$ for every $x \in P$;
+\item $Ex = \sum_{y \gtrdot x} e_{x,y} y$ for complex scalars $e_{x,y}$;
+\item $Fx = \sum_{y \lessdot x} f_{y,x} y$ for complex scalars $f_{y,x}$;
+\item $EF - FE = H$, $HE - EH = 2E$, and $HF - FH = -2F$.
+\end{enumerate}
+
+Let $C(P)$ denote the set of saturated symmetric chains in $P$, meaning saturated chains whose maximum and minimum elements have opposite ranks $k$ and $-k$. A \emph{symmetric chain decomposition (SCD)} is a partition of $P$ into chains from $C(P)$. More generally, a \emph{fractional SCD} is a function $\tau : C(P) \to \mathbb{R}_{\ge 0}$ such that $\sum_{c \in C(P),\, x \in c} \tau(c) = 1$ for every $x \in P$.
+
+\section*{Counterexample}
+
+Let $P = \{0, 1, \dots, 17\}$ with rank partition
+\[
+P_{-5} = \{0\},\quad
+P_{-3} = \{1,2,3\},\quad
+P_{-1} = \{4,5,6,7,8\},\quad
+P_{+1} = \{9,10,11,12,13\},\quad
+P_{+3} = \{14,15,16\},\quad
+P_{+5} = \{17\},
+\]
+so $P$ has rank vector $[1,3,5,5,3,1]$. Define the partial order $\preceq$ as the reflexive-transitive closure of the $36$ relations $u \lessdot v$ listed in Table~1. Because every listed edge $(u,v)$ increases $\omega$ by exactly $2$, no listed edge can be obtained as a composition of two or more edges, so Table~1 is the exact set of cover relations (the Hasse diagram) of $P$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrr|rrrr}
+\hline
+$u \lessdot v$ & $e_{u,v}$ & $f_{u,v}$ & & $u \lessdot v$ & $e_{u,v}$ & $f_{u,v}$ & \\
+\hline
+$(0,1)$ & $1$ & $8$ & & $(7,10)$ & $1$ & $9/11$ & \\
+$(0,2)$ & $1$ & $-3$ & & $(7,11)$ & $-63/11$ & $175/36$ & \\
+$(1,4)$ & $1$ & $55/9$ & & $(7,12)$ & $-2/11$ & $5/4$ & \\
+$(1,5)$ & $1$ & $8/9$ & & $(7,13)$ & $1$ & $-27/4$ & \\
+$(1,6)$ & $1$ & $-3/2$ & & $(8,9)$ & $12$ & $-64/27$ & \\
+$(1,7)$ & $1$ & $-8$ & & $(8,11)$ & $81/10$ & $110/27$ & \\
+$(1,8)$ & $1$ & $27/2$ & & $(8,13)$ & $-3/2$ & $-6$ & \\
+$(2,6)$ & $-1$ & $-4$ & & $(9,15)$ & $-4/9$ & $45/4$ & \\
+$(2,8)$ & $-1/3$ & $12$ & & $(10,14)$ & $-81/55$ & $-11/3$ & \\
+$(3,4)$ & $1$ & $3$ & & $(10,15)$ & $-36/55$ & $27/4$ & \\
+$(3,6)$ & $-55/27$ & $3/2$ & & $(10,16)$ & $-36/55$ & $16/9$ & \\
+$(3,8)$ & $-55/81$ & $-9/2$ & & $(11,14)$ & $1$ & $-12/5$ & \\
+$(4,11)$ & $1$ & $10/9$ & & $(11,15)$ & $1$ & $2187/220$ & \\
+$(4,12)$ & $1$ & $9$ & & $(11,16)$ & $1$ & $144/55$ & \\
+$(5,9)$ & $1$ & $-3$ & & $(12,15)$ & $-1$ & $-27/22$ & \\
+$(5,11)$ & $4/5$ & $55/9$ & & $(12,16)$ & $9/2$ & $16/11$ & \\
+$(6,9)$ & $1/2$ & $8/9$ & & $(13,15)$ & $-1$ & $-5/4$ & \\
+$(7,9)$ & $-9$ & $-3$ & & $(16,17)$ & $1$ & $5$ & \\
+\hline
+\end{tabular}
+\caption{The $36$ cover relations $u \lessdot v$ of $P$ and the rational coefficients $e_{u,v}$ (for $E$) and $f_{u,v}$ (for $F$).}
+\end{table}
+
+\section*{Proof}
+
+\paragraph{Connectedness and strong $\mathfrak{sl}_2$-action.}
+The Hasse diagram is connected: $0$ connects to $1$ and $2$; $1$ connects to all five elements of $P_{-1}$; $4 \in P_{-1}$ connects to $3$; $7 \in P_{-1}$ connects to all five elements of $P_{+1}$; $11 \in P_{+1}$ connects to all three elements of $P_{+3}$; and $16 \in P_{+3}$ connects to $17$.
+
+Define $H$, $E$, and $F$ on $\mathbb{C}P$ by $Hx = \omega(x)x$, $Eu = \sum_{u \lessdot v} e_{u,v} v$, and $Fv = \sum_{u \lessdot v} f_{u,v} u$ using the rational entries in Table~1 (every cover relation carries nonzero coefficients). Because $E$ raises $\omega$ by $2$ and $F$ lowers $\omega$ by $2$, the relations $HE - EH = 2E$ and $HF - FH = -2F$ hold identically. Direct rational matrix multiplication confirms $(EF - FE)_{x,y} = \omega(x)\delta_{x,y}$ for every pair $x,y \in P$ in the same rank:
+\begin{itemize}
+\item On $P_{-5} = \{0\}$: $-(FE)_{0,0} = -(1\cdot 8 + 1\cdot (-3)) = -5 = \omega(0)$.
+\item On $P_{+5} = \{17\}$: $(EF)_{17,17} = 1\cdot 5 = 5 = \omega(17)$.
+\item On $P_{-3} = \{1,2,3\}$: $(EF)_{1,1} = 8$, $(EF)_{1,2} = -3$, $(EF)_{2,1} = 8$, $(EF)_{2,2} = -3$, and row/column $3$ of $EF$ is $0$; meanwhile
+\[
+FE\big|_{P_{-3}} = \begin{pmatrix} 11 & -3 & 0 \\ 8 & 0 & 0 \\ 0 & 0 & 3 \end{pmatrix},
+\]
+so $(EF - FE)|_{P_{-3}} = -3I_3$.
+\item On $P_{+3} = \{14,15,16\}$: $FE|_{P_{+3}}$ has a single nonzero entry $(FE)_{16,16} = 5$, and direct multiplication gives $EF|_{P_{+3}} = \operatorname{diag}(3,3,8)$, so $(EF - FE)|_{P_{+3}} = 3I_3$.
+\item On $P_{-1}$ and $P_{+1}$: direct rational evaluation of the $5\times 5$ blocks gives $(EF - FE)|_{P_{-1}} = -I_5$ and $(EF - FE)|_{P_{+1}} = I_5$.
+\end{itemize}
+Hence $(E,F,H)$ is a strong $\mathfrak{sl}_2$-action on $P$.
+
+\paragraph{Nonexistence of a fractional SCD (and hence of an SCD).}
+Partition $P$ into two disjoint subsets $A$ and $B$:
+\[
+A = \{0,\, 2,3,\, 5,6,\, 10,12,13,\, 14,\, 17\}, \qquad
+B = \{1,\, 4,7,8,\, 9,11,\, 15,16\},
+\]
+so that $|A| = 10$ and $|B| = 8$. We claim that every symmetric saturated chain $c \in C(P)$ satisfies
+\[
+|c \cap A| \le |c \cap B|.
+\]
+First observe from Table~1 that $5$ is covered only by $\{9,11\} \subset B$ and $6$ is covered only by $\{9\} \subset B$. Thus there is no cover relation from $A \cap P_{-1} = \{5,6\}$ to $A \cap P_{+1} = \{10,12,13\}$. Every chain $c \in C(P)$ meets $P_{-1}$ and $P_{+1}$ in a cover pair $(x_{-1},x_{+1})$, so at most one of $x_{-1}, x_{+1}$ lies in $A$. We check the three possible chain lengths:
+\begin{enumerate}
+\item \emph{Length $2$ ($P_{-1} \to P_{+1}$).} Since at most one element of $(x_{-1},x_{+1})$ lies in $A$, we have $|c \cap A| \le 1 \le |c \cap B|$.
+\item \emph{Length $4$ ($P_{-3} \to P_{-1} \to P_{+1} \to P_{+3}$).} Suppose for contradiction that $|c \cap A| \ge 3$. Because at most one of $(x_{-1},x_{+1})$ lies in $A$, both endpoints must lie in $A$, forcing $x_{-3} \in \{2,3\}$ and $x_{+3} = 14$, together with exactly one of $x_{-1},x_{+1}$ in $A$. By Table~1, $14$ covers only $\{10,11\}$.
+\begin{itemize}
+\item If $x_{+1} = 10 \in A$, then $10$ covers only $7 \in B$, and $7$ covers only $1 \in B$, contradicting $x_{-3} \in \{2,3\}$.
+\item If $x_{+1} = 11 \in B$, then we need $x_{-1} \in A \cap P_{-1} = \{5,6\}$ with $x_{-1} \lessdot 11$, forcing $x_{-1} = 5$. But $5$ covers only $1 \in B$, again contradicting $x_{-3} \in \{2,3\}$.
+\end{itemize}
+Hence $|c \cap A| \le 2 \le |c \cap B|$.
+\item \emph{Length $6$ ($P_{-5} \to P_{-3} \to P_{-1} \to P_{+1} \to P_{+3} \to P_{+5}$).} Every such chain has $x_{-5} = 0 \in A$, $x_{+5} = 17 \in A$, and $x_{+3} = 16 \in B$ (since $17$ covers only $16$). Suppose for contradiction that $|c \cap A| \ge 4$. Then at least two of $(x_{-3}, x_{-1}, x_{+1})$ lie in $A$. Because at most one of $(x_{-1},x_{+1})$ lies in $A$, we must have $x_{-3} \in A \cap P_{-3}$. Since $0$ is covered only by $\{1,2\}$, this forces $x_{-3} = 2$, and exactly one of $x_{-1},x_{+1}$ must lie in $A$. By Table~1, $2$ is covered only by $\{6,8\}$.
+\begin{itemize}
+\item If $x_{-1} = 6 \in A$, then $6$ is covered only by $9$, which is covered only by $15 \ne 16$, impossible.
+\item If $x_{-1} = 8 \in B$, then we need $x_{+1} \in A \cap P_{+1}$ with $8 \lessdot x_{+1}$. Since $8$ is covered by $\{9,11,13\}$, this forces $x_{+1} = 13$. But $13$ is covered only by $15 \ne 16$, impossible.
+\end{itemize}
+Hence $|c \cap A| \le 3 \le |c \cap B|$.
+\end{enumerate}
+
+Now suppose $\tau : C(P) \to \mathbb{R}_{\ge 0}$ is a fractional SCD of $P$. Summing the inequality $|c \cap A| \le |c \cap B|$ weighted by $\tau(c)$ yields
+\[
+10 = |A| = \sum_{x \in A} \sum_{c \ni x} \tau(c) = \sum_{c \in C(P)} \tau(c)|c \cap A|
+\le \sum_{c \in C(P)} \tau(c)|c \cap B| = \sum_{x \in B} \sum_{c \ni x} \tau(c) = |B| = 8,
+\]
+a contradiction. Thus $P$ admits no fractional SCD, and in particular no SCD.
+
+\section*{Remark}
+
+\href{https://arxiv.org/abs/2610.24148}{Harman, Rosas, Troutman, and Wu (arXiv:2610.24148, Section~5)} proved Conjecture~1.2 for all ranked posets with fewer than $14$ elements, and proved in Theorem~4.13 that every rank-$4$ poset admitting a strong $\mathfrak{sl}_2$-action admits a fractional SCD. The poset $P$ above has $18$ elements and $6$ ranks, showing that neither Conjecture~1.2 nor the fractional-SCD implication of Theorem~4.13 extends to general ranked posets. Because $P$ carries a strong $\mathfrak{sl}_2$-action, it is also automatically Peck (rank-symmetric, rank-unimodal, and strongly Sperner) by Proctor's theorem.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}

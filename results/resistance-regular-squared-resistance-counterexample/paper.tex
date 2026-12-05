@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Disproof of Conjecture 7.6 of arXiv:2611.21670}
+\author{Ian Mogensen}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~7.6 of Khan and Haidar (arXiv:2611.21670), which asserts that in every connected resistance-regular graph, vertices of strictly larger degree have strictly larger sums of squared effective resistances (equivalently, strictly larger diagonal entries of $(L^+)^2$). We construct an explicit connected simple resistance-regular graph $G$ on $n = 851{,}848{,}401{,}911{,}808$ vertices with two vertex-transitive layers of degrees $d_0 = 38{,}262{,}468{,}416{,}234$ and $d_1 = 38{,}262{,}468{,}416{,}233$, in which the higher-degree vertices have strictly smaller squared resistance sums.
+\end{abstract}
+
+\section*{Result}
+
+\paragraph{Theorem.}
+There exists a finite connected simple resistance-regular graph $G$ with vertices $u_0, u_1 \in V(G)$ satisfying $d_{u_0} = d_{u_1} + 1 > d_{u_1}$ and
+\[
+S_2(u_0) < S_2(u_1), \qquad \text{equivalently}\quad \bigl((L^+)^2\bigr)_{u_0 u_0} < \bigl((L^+)^2\bigr)_{u_1 u_1},
+\]
+where $S_2(v) = \sum_{w \in V(G)} R(v,w)^2$ and $L^+$ is the Moore--Penrose pseudoinverse of the combinatorial Laplacian $L$ of $G$. This disproves \href{https://arxiv.org/abs/2611.21670}{Khan and Haidar (arXiv:2611.21670, Conjecture~7.6)}.
+
+\medskip
+We are not aware of an earlier counterexample.
+
+\section*{Setup}
+
+Let $G=(V,E)$ be a connected simple graph on $n$ vertices with Laplacian $L = D - A$ and Moore--Penrose pseudoinverse $L^+$. The effective resistance between $u,v \in V$ is $R(u,v) = L^+_{uu} + L^+_{vv} - 2L^+_{uv}$. Following \href{https://arxiv.org/abs/2611.21670}{Khan and Haidar (arXiv:2611.21670, Section~1 and Section~7)}, $G$ is \emph{resistance-regular} if and only if $L^+_{vv} = \alpha$ is constant across all $v \in V$. In any resistance-regular graph, since $L^+ \mathbf{1} = \mathbf{0}$, expanding $R(v,u)^2 = (2\alpha - 2L^+_{vu})^2$ and summing over $u \in V$ gives
+\[
+S_2(v) = \sum_{u \in V} R(v,u)^2 = 4\alpha^2 n + 4\bigl((L^+)^2\bigr)_{vv},
+\]
+so for any two vertices $u_0, u_1 \in V$,
+\[
+S_2(u_0) - S_2(u_1) = 4\Bigl(\bigl((L^+)^2\bigr)_{u_0 u_0} - \bigl((L^+)^2\bigr)_{u_1 u_1}\Bigr).
+\]
+
+\section*{Counterexample}
+
+Set the even fiber size
+\[
+m = 6{,}655{,}065{,}639{,}936,
+\]
+and take the vertex set $V = \{0,1\} \times \mathbb{Z}_2^6 \times \mathbb{Z}_m$, identifying $\mathbb{Z}_2^6$ with $\{0,1,\dots,63\}$ under bitwise XOR $\oplus$. Thus $n = 128m = 851{,}848{,}401{,}911{,}808$. For an integer $p$ with $0 < p < m$, define the symmetric cyclic difference set $S_p \subset \mathbb{Z}_m$ of size $p$ by
+\[
+S_p = \begin{cases}
+\{\pm 1, \pm 2, \dots, \pm (p/2)\} \bmod m & \text{if $p$ is even,}\\
+\{0, \pm 1, \pm 2, \dots, \pm ((p-1)/2)\} \bmod m & \text{if $p$ is odd.}
+\end{cases}
+\]
+Because $p < m$ and $m$ is even, $p/2 < m/2$ when $p$ is even and $(p-1)/2 < m/2$ when $p$ is odd, so $|S_p| = p$ and $S_p = -S_p$ in every case.
+
+Define $G$ by four disjoint undirected adjacency rules on pairs of vertices $(\ell, x, z)$ and $(\ell', y, z')$, setting $\delta = x \oplus y \in \{0,\dots,63\}$:
+\begin{enumerate}
+\item \emph{Within a fiber ($\ell=\ell'$, $\delta=0$):} no edges when $\ell=0$ (independent fibers); join all $z \neq z'$ when $\ell=1$ (clique fibers $K_m$).
+\item \emph{Full joins within a layer ($\ell=\ell'$, $\delta$ odd):} join all pairs $(z,z') \in \mathbb{Z}_m^2$ when $\ell=0$ and $\delta \in \{1,3,5,7,9\}$, and when $\ell=1$ and $\delta \in \{1,3,17,33\}$.
+\item \emph{Cyclic joins within a layer ($\ell=\ell'$, $\delta \in \{2,4,\dots,62\}$ nonzero even):} join $(z,z')$ whenever $z - z' \in S_{p_{\mathrm{even}}(\delta)}$, where
+\[
+p_{\mathrm{even}}(\delta) = \begin{cases}
+4{,}159{,}013{,}398 & \text{if the $8$-bit of $\delta$ is $0$,}\\
+15{,}647{,}729{,}578 & \text{if the $8$-bit of $\delta$ is $1$,}
+\end{cases}
+\]
+increased by $237{,}680{,}915{,}712$ for $\delta \in \{16,32,48\}$ and by $3{,}327{,}532{,}819{,}968$ for $\delta = 4$. Every $p_{\mathrm{even}}(\delta)$ is even and satisfies $0 < p_{\mathrm{even}}(\delta) \le 3{,}331{,}691{,}833{,}366 < m$.
+\item \emph{Cyclic joins between layers ($\ell \neq \ell'$, any $\delta \in \{0,\dots,63\}$):} join $(z,z')$ whenever $z - z' \in S_{p_{\mathrm{cross}}(\delta)}$, where
+\[
+p_{\mathrm{cross}}(\delta) = \begin{cases}
+12{,}775{,}550{,}533 & \text{if the $8$-bit of $\delta$ is $0$,}\\
+7{,}031{,}192{,}443 & \text{if the $8$-bit of $\delta$ is $1$.}
+\end{cases}
+\]
+Both values are odd and strictly between $0$ and $m$.
+\end{enumerate}
+
+The four rules cover disjoint sets of $(\ell,\ell',\delta)$, each difference set is symmetric, and no self-loops occur; hence $G$ is simple and undirected. Every fiber in layer $0$ has a full join to its $\delta=1$ partner fiber, every fiber in layer $1$ is a clique, and every pair of fibers in opposite layers is joined by at least $7{,}031{,}192{,}443$ edges per vertex, so $G$ is connected.
+
+Let $S_{\mathrm{even}} = \sum_{\delta \in \{2,4,\dots,62\}} p_{\mathrm{even}}(\delta)$ and $S_{\mathrm{cross}} = \sum_{\delta=0}^{63} p_{\mathrm{cross}}(\delta)$. Every vertex in layer $0$ has degree
+\[
+d_0 = 5m + S_{\mathrm{even}} + S_{\mathrm{cross}} = 38{,}262{,}468{,}416{,}234,
+\]
+and every vertex in layer $1$ has degree
+\[
+d_1 = (m-1) + 4m + S_{\mathrm{even}} + S_{\mathrm{cross}} = d_0 - 1 = 38{,}262{,}468{,}416{,}233.
+\]
+Moreover, $\mathbb{Z}_2^6 \times \mathbb{Z}_m$ acts by graph automorphisms $(\ell, x, z) \mapsto (\ell, x \oplus a, z + b \bmod m)$ transitively on each layer, so $L^+_{vv}$ and $((L^+)^2)_{vv}$ depend only on the layer $\ell$ of $v$.
+
+\section*{Spectral Reduction}
+
+Decompose $\mathbb{C}^{128m} = W_{\mathrm{const}} \oplus W_0$, where $W_{\mathrm{const}} = \mathbb{C}^{128} \otimes \operatorname{span}(\mathbf{1}_m)$ consists of fiber-constant vectors and $W_0 = \mathbb{C}^{128} \otimes \mathbf{1}_m^\perp$ consists of vectors summing to $0$ on every fiber. Every $m \times m$ block of $L$ between two fibers is a circulant matrix and hence preserves both $W_{\mathrm{const}}$ and $W_0$. Thus $L$ block-diagonalizes as $L = L|_{W_{\mathrm{const}}} \oplus L|_{W_0}$, and consequently $(L^+)^k = (L|_{W_{\mathrm{const}}})^{+k} \oplus (L|_{W_0})^{+k}$ for every $k \ge 1$.
+
+\paragraph{Cancellation on $W_0$.}
+On $\mathbf{1}_m^\perp$, every all-ones block $J_m$ (arising from a full join) acts as $0$, and the layer-$1$ within-fiber clique adjacency $J_m - I_m$ acts as $-I$. Therefore the diagonal $m \times m$ block of $L = D - A$ restricted to $\mathbf{1}_m^\perp$ is $d_0 I$ on every layer-$0$ fiber and $(d_1 - (-1))I = (d_1 + 1)I = d_0 I$ on every layer-$1$ fiber. Every off-diagonal block on $W_0$ comes either from Rule~3 (identical in both layers) or from Rule~4 (symmetric between layers). Hence the orthogonal layer-exchange involution $T(\ell,x,z) = (1-\ell,x,z)$ commutes with $L|_{W_0}$. Because $G$ is connected, $\ker(L) = \operatorname{span}(\mathbf{1}_{128m}) \subset W_{\mathrm{const}}$, so $L|_{W_0}$ is invertible and $T (L|_{W_0})^{-k} T = (L|_{W_0})^{-k}$ for every $k \ge 1$. It follows that the $W_0$-contributions to $((L^+)^k)_{vv}$ are identical in layers $0$ and $1$ for every $k \ge 1$.
+
+\paragraph{Action on $W_{\mathrm{const}}$.}
+In the orthonormal basis $\{e_{\ell,x} \otimes m^{-1/2}\mathbf{1}_m\}$, the within-fiber clique contributes $0$ to $L$ and each inter-fiber join of fiber-degree $p$ contributes $p$ to the diagonal and $-p$ to the off-diagonal. Thus $L|_{W_{\mathrm{const}}} = m B$, where $B$ is the $128 \times 128$ weighted Laplacian of the quotient graph on $\{0,1\} \times \mathbb{Z}_2^6$ with edge weights $w_0(\delta) = p_0(\delta)/m$ in layer $0$, $w_1(\delta) = p_1(\delta)/m$ in layer $1$, and $w_c(\delta) = p_{\mathrm{cross}}(\delta)/m$ between layers (with $p_\ell(\delta) = m$ on full-join offsets). Since the projection of a standard basis vector $e_{\ell,x,z}$ onto $W_{\mathrm{const}}$ has squared norm $1/m$, the $W_{\mathrm{const}}$-contribution to $((L^+)^k)_{(\ell,x,z),(\ell,x,z)}$ is
+\[
+\frac{1}{m}\Bigl(\bigl((mB)^+\bigr)^k\Bigr)_{(\ell,x),(\ell,x)} = \frac{1}{m^{k+1}} \bigl((B^+)^k\bigr)_{(\ell,x),(\ell,x)}.
+\]
+Combining the two orthogonal subspaces gives, for any $u_0 \in \{0\} \times \mathbb{Z}_2^6 \times \mathbb{Z}_m$ and $u_1 \in \{1\} \times \mathbb{Z}_2^6 \times \mathbb{Z}_m$,
+\begin{align*}
+L^+_{u_0 u_0} - L^+_{u_1 u_1} &= \frac{1}{m^2}\Bigl((B^+)_{(0,0),(0,0)} - (B^+)_{(1,0),(1,0)}\Bigr), \\
+S_2(u_0) - S_2(u_1) &= \frac{4}{m^3}\Bigl(\bigl((B^+)^2\bigr)_{(0,0),(0,0)} - \bigl((B^+)^2\bigr)_{(1,0),(1,0)}\Bigr).
+\end{align*}
+
+\section*{Proof}
+
+Because $B$ is invariant under $\mathbb{Z}_2^6$-translations in both layers, the Walsh--Hadamard characters $\chi_j(x) = (-1)^{\langle j, x \rangle}$ ($j \in \{0,\dots,63\}$) block-diagonalize $B$ into $64$ symmetric $2 \times 2$ blocks
+\[
+M_j = \begin{pmatrix} a_j & -c_j \\ -c_j & b_j \end{pmatrix},
+\]
+where, letting $D_\ell = \sum_{\delta=1}^{63} w_\ell(\delta) + \sum_{\delta=0}^{63} w_c(\delta)$,
+\[
+a_j = D_0 - \sum_{\delta=1}^{63} \chi_j(\delta) w_0(\delta), \qquad
+b_j = D_1 - \sum_{\delta=1}^{63} \chi_j(\delta) w_1(\delta), \qquad
+c_j = \sum_{\delta=0}^{63} \chi_j(\delta) w_c(\delta).
+\]
+For $j = 0$, $a_0 = b_0 = c_0 = \sum_{\delta=0}^{63} w_c(\delta) = \frac{2}{21}$, so $M_0 = \frac{2}{21}\bigl(\begin{smallmatrix} 1 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$, whose Moore--Penrose pseudoinverse is $M_0^+ = \frac{21}{8}\bigl(\begin{smallmatrix} 1 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$, contributing equally to layers $0$ and $1$ in both $B^+$ and $(B^+)^2$. For each $j \in \{1,\dots,63\}$, direct exact rational evaluation confirms $a_j > 0$, $b_j > 0$, and $\Delta_j = a_j b_j - c_j^2 > 0$, so
+\[
+M_j^{-1} = \frac{1}{\Delta_j}\begin{pmatrix} b_j & c_j \\ c_j & a_j \end{pmatrix}, \qquad
+\bigl(M_j^{-2}\bigr)_{00} = \frac{b_j^2 + c_j^2}{\Delta_j^2}, \qquad
+\bigl(M_j^{-2}\bigr)_{11} = \frac{a_j^2 + c_j^2}{\Delta_j^2}.
+\]
+Averaging over all $64$ characters $j = 0, \dots, 63$ in exact rational arithmetic yields
+\[
+(B^+)_{(0,0),(0,0)} = (B^+)_{(1,0),(1,0)} = \frac{26{,}735{,}057{,}412{,}312{,}659{,}331{,}902{,}757}{70{,}726{,}623{,}381{,}236{,}337{,}359{,}257{,}600},
+\]
+so $L^+_{u_0 u_0} = L^+_{u_1 u_1}$ and $G$ is resistance-regular. For the second power, exact rational evaluation gives
+\[
+\bigl((B^+)^2\bigr)_{(0,0),(0,0)} - \bigl((B^+)^2\bigr)_{(1,0),(1,0)}
+= -\frac{27{,}210{,}433{,}750{,}190{,}411{,}004{,}319}{2{,}319{,}805{,}477{,}819{,}048{,}919{,}040{,}000} < 0.
+\]
+Multiplying by $4/m^3$ yields
+{\small
+\[
+S_2(u_0) - S_2(u_1)
+= -\frac{79{,}330{,}710{,}641{,}954{,}551{,}033}{498{,}372{,}979{,}860{,}304{,}079{,}688{,}067{,}754{,}595{,}711{,}369{,}100{,}345{,}394{,}006{,}505{,}553{,}920{,}000} < 0,
+\]}
+while $d_{u_0} = 38{,}262{,}468{,}416{,}234 > 38{,}262{,}468{,}416{,}233 = d_{u_1}$. This contradicts Conjecture~7.6.
+
+\section*{Remark}
+
+\href{https://arxiv.org/abs/2611.21670}{Khan and Haidar (arXiv:2611.21670, Section~7)} noted that Conjecture~7.6 would imply Conjecture~7.2 (that a connected graph whose resistance matrix rows are permutations of one another is regular), as well as regularity of any connected graph in which both $L^+$ and $(L^+)^2$ have constant diagonal. The counterexample above refutes the strict monotonicity of $S_2(v)$ with $d_v$, leaving Conjecture~7.2 and the constant-diagonal $(L^+)^2$ question open.
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}
