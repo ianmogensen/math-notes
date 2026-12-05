@@ -8,3 +8,4 @@ __pycache__/
 .zenodo.json
 .publish/
 zenodo.json
+paper.tex
