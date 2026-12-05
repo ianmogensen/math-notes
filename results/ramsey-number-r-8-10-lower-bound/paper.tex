@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{The Ramsey number \(R(8,10)\) is at least 346}
+\author{Ian Mogensen}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a graph on \(345\) vertices with no clique of order \(8\) and no independent set of order \(10\). Hence \(R(8,10)\ge346\), improving the bound \(R(8,10)\ge345\) of Cremer (arXiv:2610.12122), which in turn improved the bound \(343\) from Kuznetsov's circulant graph on \(342\) vertices. The graph was found by computer search, adding three vertices to Kuznetsov's graph with Cremer's exact conflict repair. Its two properties were checked by an exhaustive branch-and-bound search and confirmed by two further independent exhaustive computations.
+\end{abstract}
+
+\section*{Result}
+
+All graphs are finite and simple. For positive integers \(s,t\), the Ramsey number \(R(s,t)\) is the least \(n\) such that every graph on \(n\) vertices contains a clique of order \(s\) or an independent set of order \(t\). Equivalently, every red--blue colouring of the edges of \(K_n\) contains a red \(K_s\) or a blue \(K_t\). So a graph \(G\) on \(n\) vertices with clique number \(\omega(G)<s\) and independence number \(\alpha(G)<t\) shows \(R(s,t)\ge n+1\).
+
+Radziszowski's dynamic survey \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1}{(Small Ramsey Numbers, Electron.\ J.\ Combin.\ DS1, revision 18, 2026, Table~Ia)} lists \(343\le R(8,10)\le 6090\). The lower bound is due to Kuznetsov, who found a circulant graph on \(\mathbb Z_{342}\) with no \(K_8\) and no independent set of order \(10\) \href{https://arxiv.org/abs/1505.07186}{(Kuznetsov, arXiv:1505.07186, Table~2)}. \href{https://arxiv.org/abs/2610.12122}{Cremer (arXiv:2610.12122, Theorem~1 and Section~4.1)} extended this circulant, one vertex at a time, to graphs on \(343\) and \(344\) vertices with the same two properties, proving \(R(8,10)\ge345\). We add one more vertex.
+
+\paragraph{Theorem.} There is a graph \(G\) on \(345\) vertices with \(\omega(G)=7\) and \(\alpha(G)=9\). Consequently \(R(8,10)\ge346\).
+
+We are not aware of an earlier construction showing \(R(8,10)\ge346\).
+
+\section*{Construction}
+
+The vertex set of \(G\) is \(\{0,1,\dots,344\}\). Let
+\[
+\begin{aligned}
+D=\{&2, 6, 7, 9, 11, 12, 13, 14, 15, 18, 19, 21, 27, 28, 29, 30, 31, 32, 34, 35, 39, 40, 41, 42, 44, 46, 48, 50, 52,\\
+&53, 54, 55, 56, 59, 60, 62, 63, 64, 65, 66, 67, 73, 75, 76, 79, 80, 81, 82, 83, 85, 87, 88, 92, 96, 100, 101,\\
+&103, 105, 106, 107, 108, 112, 113, 121, 123, 125, 126, 128, 129, 133, 134, 138, 149, 154, 159, 171\},
+\end{aligned}
+\]
+a set of \(76\) distances, and let \(C\) be the circulant graph on \(\mathbb Z_{342}=\{0,\dots,341\}\) in which \(u\sim v\) when the circular distance \(\min(|u-v|,\,342-|u-v|)\) lies in \(D\). This is Kuznetsov's graph: it is \(151\)-regular, with no \(K_8\) and no independent set of order \(10\).
+
+The graph \(G\) agrees with \(C\) on the vertices \(0,\dots,341\) except for \(1{,}821\) of the \(\binom{342}{2}=58{,}311\) pairs, whose adjacency is reversed. The three further vertices \(342,343,344\) have degrees \(158\), \(159\) and \(160\). In total \(G\) has \(26{,}040\) edges, and every vertex has degree between \(145\) and \(160\). The graph is too large to print here: it is specified completely by its adjacency matrix, which accompanies this note in graph6 format together with the distance set \(D\) above.
+
+\paragraph{How the graph was found.} \(G\) was found by computer search, adding one vertex at a time to Kuznetsov's graph with the exact conflict repair of Cremer (arXiv:2610.12122, Section~3.1). A new vertex starts as a copy of an existing vertex, which creates many cliques of order \(8\) or independent sets of order \(10\) through it. Local search then reverses the adjacency of pairs anywhere in the graph until none of these remain. Three such steps lead from \(342\) to \(345\) vertices. Our intermediate graph on \(344\) vertices is not one of Cremer's: it differs from each of his two in more than \(2{,}000\) pairs.
+
+\section*{Proof}
+
+\paragraph{Proof of the Theorem.} The two properties \(\omega(G)\le7\) and \(\alpha(G)\le9\) are finite statements about \(G\), and we checked them by exhaustive search. To decide whether a vertex set \(S\) contains a clique of order \(k\), colour \(S\) greedily by independent sets, in vertex order. If \(S\) has a proper colouring with fewer than \(k\) colours, then \(S\) contains no clique of order \(k\), since the vertices of a clique receive distinct colours. Otherwise, list the vertices of \(S\) by colour class and branch on them from the last class down. For each vertex \(x\), search for a clique of order \(k-1\) among the neighbours of \(x\) that come before \(x\) in this list, and then remove \(x\). Stop as soon as the vertices that remain use fewer than \(k\) colours. Every clique of order \(k\) in \(S\) is found once, at its last vertex in the list, so the search is exhaustive. Applied to \(G\) with \(k=8\), and to the complement of \(G\) with \(k=10\), it finds nothing. Hence \(\omega(G)\le7\) and \(\alpha(G)\le9\). The same search finds a clique of order \(7\) in \(G\) and an independent set of order \(9\), so \(\omega(G)=7\) and \(\alpha(G)=9\).
+
+As an independent check, two further exhaustive computations, both by direct enumeration of cliques and without the colouring bound, also found no clique of order \(8\) in \(G\) and no independent set of order \(10\). They agree that \(G\) has exactly \(2{,}389{,}000\) cliques of order \(7\) and exactly \(3{,}913{,}384\) independent sets of order \(9\).
+
+Since \(G\) has \(345\) vertices, no clique of order \(8\) and no independent set of order \(10\), we get \(R(8,10)>345\), that is, \(R(8,10)\ge346\). \(\square\)
+
+\paragraph{Disclosure.} This note is unrefereed. AI tools assisted discovery, drafting, and code.
+\end{document}
