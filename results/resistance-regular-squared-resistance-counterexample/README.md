@@ -1,4 +1,4 @@
-# Disproof of Conjecture 7.6 of arXiv:2611.21670
+# Higher degree does not imply larger squared effective resistance in resistance-regular graphs
 
 We construct an explicit connected simple resistance-regular graph on 851,848,401,911,808 vertices with two vertex-transitive layers of degrees 38,262,468,416,234 and 38,262,468,416,233 in which the higher-degree vertices have a strictly smaller sum of squared effective resistances. This disproves Conjecture 7.6 of Khan and Haidar (arXiv:2611.21670).
 

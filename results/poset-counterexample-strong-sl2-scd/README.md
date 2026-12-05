@@ -1,4 +1,4 @@
-# Disproof of Conjecture 1.2 of arXiv:2610.24148
+# Strong sl₂-actions on posets do not imply symmetric chain decompositions
 
 We give an explicit 18-element connected ranked poset with rank vector [1, 3, 5, 5, 3, 1] and 36 cover relations that admits a rational strong sl_2-action, yet admits neither a symmetric chain decomposition (SCD) nor a fractional SCD. This disproves Conjecture 1.2 of Harman, Rosas, Troutman, and Wu (arXiv:2610.24148) and shows that their rank-4 fractional-SCD theorem (Theorem 4.13) does not extend to rank 6.
 
