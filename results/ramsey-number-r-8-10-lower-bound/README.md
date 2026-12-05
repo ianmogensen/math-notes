@@ -6,7 +6,7 @@ Read the [note](paper.pdf). Source: [Cremer, Lower bounds for Ramsey numbers: R(
 
 ## Construction
 
-G is a graph on the vertices 0, 1, …, 344 with 26,040 edges and degrees between 145 and 160. On the vertices 0, …, 341 it agrees with Kuznetsov's circulant graph on Z_342 (u ~ v when the circular distance of u and v lies in a set D of 76 distances; arXiv:1505.07186, Table 2) except for 1,821 of the 58,311 pairs. The vertices 342, 343 and 344 have degrees 158, 159 and 160. The note explains how G was found.
+G is a graph on the vertices 0, 1, …, 344 with 26,040 edges and degrees between 145 and 160. On the vertices 0, …, 341 it agrees with Kuznetsov's circulant graph on Z_342 (u ~ v when the circular distance of u and v lies in a set D of 76 distances; arXiv:1505.07186, Table 2) except for 1,821 of the 58,311 pairs. The vertices 342, 343 and 344 have degrees 158, 159 and 160. G has no symmetry: its automorphism group is trivial, because colour refinement (repeatedly splitting the vertices by how many neighbours they have in each class) separates all 345 vertices. The note explains how G was found.
 
 The graph is in [data.json](data.json):
 
@@ -31,6 +31,7 @@ The verifier needs only the Python standard library and runs in about a minute. 
 
 - `adjacency` is a symmetric 345 × 345 matrix of zeros and ones with a zero diagonal, with 26,040 edges, and `graph6` decodes to the same graph.
 - G differs from the circulant given by `reference_circulant` in exactly 1,821 pairs on the vertices 0, …, 341. This checks the description above; the bound does not depend on it.
+- Colour refinement separates all 345 vertices, so the automorphism group of G is trivial. This also checks the description above; the bound does not depend on it.
 - G has no clique of order 8, and its complement has none of order 10, so G has no independent set of order 10. This is the exhaustive search described in the note's proof: greedy colouring by independent sets, branching from the last colour class down, and stopping once the remaining vertices use fewer colours than the order sought.
 - As controls, the same search does find a clique of order 7 in G and an independent set of order 9. It also agrees with plain enumeration of cliques of orders 3 to 6 on 48 pseudo-random graphs with up to 22 vertices.
 
@@ -39,7 +40,7 @@ The verifier needs only the Python standard library and runs in about a minute. 
 The output of `python verify.py`:
 
 ~~~
-{"confirmed": true, "symmetric_0_1_matrix_zero_diagonal": true, "vertices": 345, "edges": 26040, "graph6_matches_adjacency": true, "degree_range": [145, 160], "pairs_differing_from_reference_circulant": 1821, "has_clique_of_order_8": false, "seconds_clique_search": 3.4, "has_independent_set_of_order_10": false, "seconds_independent_set_search": 66.2, "has_clique_of_order_7": true, "has_independent_set_of_order_9": true, "counter_vs_plain_enumeration": "48 random graphs, all agree", "seconds": 69.6}
+{"confirmed": true, "symmetric_0_1_matrix_zero_diagonal": true, "vertices": 345, "edges": 26040, "graph6_matches_adjacency": true, "degree_range": [145, 160], "pairs_differing_from_reference_circulant": 1821, "automorphism_group_trivial": true, "colour_refinement_rounds": 2, "has_clique_of_order_8": false, "seconds_clique_search": 3.2, "has_independent_set_of_order_10": false, "seconds_independent_set_search": 67.4, "has_clique_of_order_7": true, "has_independent_set_of_order_9": true, "counter_vs_plain_enumeration": "48 random graphs, all agree", "seconds": 70.7}
 ~~~
 
 This note is unrefereed. AI tools assisted discovery, drafting, and code.

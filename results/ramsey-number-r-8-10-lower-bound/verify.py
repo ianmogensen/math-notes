@@ -1,4 +1,6 @@
 """Check that the graph in data.json has no clique of order 8 and no independent set of order 10.
+It also checks the description in README.md (edges, graph6, differences from the circulant, trivial
+automorphism group).
 
 Run from this directory with `python verify.py` (Python standard library only, about one minute).
 `python verify.py --full` also counts every clique of order 7 and every independent set of order 9
@@ -92,6 +94,30 @@ def count_cliques(adj, cand, need, cap):
     return t
 
 
+def colour_refinement(adj, n):
+    """Colour refinement: start with one class and split every class by how many neighbours its vertices
+    have in each class, until no class splits. Returns (number of classes, number of rounds).
+
+    Every automorphism maps each class onto itself, so if every class is a single vertex, the
+    automorphism group is trivial."""
+    cls, rounds = [0] * n, 0
+    while True:
+        sigs = []
+        for v in range(n):
+            cnt, a = {}, adj[v]
+            while a:
+                low = a & -a
+                a ^= low
+                c = cls[low.bit_length() - 1]
+                cnt[c] = cnt.get(c, 0) + 1
+            sigs.append((cls[v], tuple(sorted(cnt.items()))))
+        order = {s: i for i, s in enumerate(sorted(set(sigs)))}
+        new = [order[s] for s in sigs]
+        if len(order) == len(set(cls)):
+            return len(order), rounds
+        cls, rounds = new, rounds + 1
+
+
 def brute_force_cliques(adj, n, need):
     """Plain enumeration over increasing vertex lists, for the small cross-checks."""
     def rec(cand_list, need_left):
@@ -154,6 +180,11 @@ def main():
                if (adj[u] >> v & 1) != (min((v - u) % m, (u - v) % m) in dist))
     report["pairs_differing_from_reference_circulant"] = diff
     ok &= diff == CIRCULANT_DIFFERENCES
+
+    classes, rounds = colour_refinement(adj, n)
+    report["automorphism_group_trivial"] = classes == n
+    report["colour_refinement_rounds"] = rounds
+    ok &= classes == n
 
     everyone = (1 << n) - 1
     comp = [everyone & ~a & ~(1 << u) for u, a in enumerate(adj)]
