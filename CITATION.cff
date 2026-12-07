@@ -13,6 +13,11 @@ references:
       - name: "OpenAI"
     version: "GPT-6.2 Sol"
   - type: software
+    title: "ChatGPT"
+    authors:
+      - name: "OpenAI"
+    version: "GPT-6.2 Astra"
+  - type: software
     title: "Claude"
     authors:
       - name: "Anthropic"
