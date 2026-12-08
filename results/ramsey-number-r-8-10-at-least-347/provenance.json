@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-08T04:00:25.557324+00:00",
+  "run": "ramsey-hunt, 2026-12-05 to 2026-12-08",
+  "check": "checked by the published verifier and by two independent exhaustive programs",
+  "target": {
+    "key": "ramsey:R(8,10):lower-bound",
+    "title": "Lower bounds for Ramsey numbers: R(6,8) ≥ 135 and R(8,10) ≥ 345",
+    "source_url": "https://arxiv.org/abs/2610.12122",
+    "arxiv_id": "2610.12122v1",
+    "source_locator": "Theorem 1 and Section 4.1",
+    "statement": "Is R(8,10) ≥ 347, that is, is there a graph on 346 vertices with no clique of order 8 and no independent set of order 10?"
+  },
+  "models": {
+    "search": {
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "returned_model": null
+    }
+  },
+  "contributors": [
+    "Claude Opus 5.5"
+  ],
+  "verification": {
+    "confirmed": true,
+    "symmetric_0_1_matrix_zero_diagonal": true,
+    "vertices": 346,
+    "edges": 26218,
+    "graph6_matches_adjacency": true,
+    "degree_range": [
+      146,
+      160
+    ],
+    "pairs_differing_from_reference_circulant": 2059,
+    "automorphism_group_trivial": true,
+    "colour_refinement_rounds": 2,
+    "has_clique_of_order_8": false,
+    "seconds_clique_search": 3.3,
+    "has_independent_set_of_order_10": false,
+    "seconds_independent_set_search": 81.7,
+    "has_clique_of_order_7": true,
+    "has_independent_set_of_order_9": true,
+    "counter_vs_plain_enumeration": "48 random graphs, all agree",
+    "seconds": 85.1
+  },
+  "sha256": {
+    "paper.pdf": "2acb3880635bae3bab76ec1ef76dd93b77fba3ee3c16990f61dbbb5ba6642470",
+    "verify.py": "736d722285dd8da1395cc42bcf7882640866b30d9ff08da90de51c0c8d1faa5a",
+    "data.json": "451e9ca294d2f2276b9589907e631febe4b8af2612824add30d0d28e241f5d62",
+    "README.md": "dcf8b4c165973893de9b71ba0fc4d2921fb3bb6a093e6164a43a2040f89b62e2"
+  },
+  "doi": "10.5281/zenodo.24963090"
+}
