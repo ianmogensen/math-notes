@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-08T06:29:54.399643+00:00",
+  "run": "runs/20261208T050253Z-2456918e/round-01",
+  "check": "written proof, independently reviewed",
+  "target": {
+    "key": "arxiv:2612.08962:conj-5.5-girth-eight",
+    "title": "Can a well-ve-covered graph have girth eight? (2026 preprint)",
+    "source_url": "https://arxiv.org/abs/2612.08962v1",
+    "arxiv_id": "2612.08962v1",
+    "source_locator": "Conjecture 5.5, §5",
+    "statement": "There is no finite simple undirected connected graph G of minimum degree at least 2 and girth exactly 8 for which every inclusion-minimal independent vertex-edge dominating set has the same cardinality."
+  },
+  "stages": [
+    "load_feed",
+    "scout",
+    "prepare",
+    "baseline_replay",
+    "research",
+    "search-replay",
+    "research-turn-02",
+    "referee"
+  ],
+  "models": {
+    "referee": {
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "returned_model": null
+    },
+    "prepare": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    },
+    "research-turn-02": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    },
+    "research": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    },
+    "scout": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "returned_model": null
+    }
+  },
+  "contributors": [
+    "GPT-6.2 Sol",
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5"
+  ],
+  "verification": {
+    "confirmed": true,
+    "C9_minimal_independent_ve_dominating_sizes": [
+      3
+    ],
+    "C8_minimal_independent_ve_dominating_sizes": [
+      2,
+      3
+    ],
+    "girth_8_min_degree_2_graphs_checked": 624,
+    "by_order": {
+      "8": 1,
+      "11": 1,
+      "12": 2,
+      "13": 3,
+      "14": 8,
+      "15": 19,
+      "16": 53,
+      "17": 130,
+      "18": 407
+    },
+    "well_ve_covered_among_them": 0
+  },
+  "sha256": {
+    "paper.pdf": "3dab744d84b00e46b658b1dbce7b73f59898665ab3239fbc3df730dc6439d87b",
+    "verify.py": "59101695ed64706f410326afcf3e1b4d3ad23f8adac52e2c11dedb3415e1deae",
+    "README.md": "b19b26cd526fd0effecfaa7440dcf764df13a48705cf5c5832df897e2a6530e8"
+  },
+  "doi": "10.5281/zenodo.24965549"
+}
