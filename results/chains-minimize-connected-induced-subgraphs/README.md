@@ -14,9 +14,9 @@ python verify.py
 
 The verifier uses only the Python standard library and exact integer counts. It checks, in order:
 
-- the closed formula for N(Ch(a, c, b)) in the Remark of the note, against direct enumeration of connected sets, for 1 ≤ c ≤ 6 and 2 ≤ a ≤ b ≤ 8, together with the order and the number of cut vertices of each chain; and the source's reference values 148, 141, 141 at (n, c) = (12, 6) and 171, 161, 160 at (13, 7) for a = 2, 3, 4;
-- the arm counts h(k, p) and D(k, p) of Lemma 1 for 0 ≤ k ≤ 6 and 1 ≤ p ≤ 7;
-- the three bounds of Lemma 2 (pairs, single vertices, total) on every 2-connected graph with 3 to 6 vertices (70 graphs up to isomorphism), at every vertex and every pair;
+- the chain formula for N(Ch(a, c, b)) (equation (1.1) of the source, recovered from Lemma 1 of the note), against direct enumeration of connected sets, for 1 ≤ c ≤ 6 and 2 ≤ a ≤ b ≤ 8, together with the order and the number of cut vertices of each chain; and the source's reference values 148, 141, 141 at (n, c) = (12, 6) and 171, 161, 160 at (13, 7) for a = 2, 3, 4;
+- the arm counts h(k, p) and s(k, p) of Lemma 1 for 0 ≤ k ≤ 6 and 1 ≤ p ≤ 7;
+- the three bounds of Lemma 2 (pairs, single vertices, total; Lemmas 2.6, 2.8 and Corollary 2.9 of the source) on every 2-connected graph with 3 to 6 vertices (70 graphs up to isomorphism), at every vertex and every pair;
 - Lemma 4 on every 2-connected block with 3 to 5 vertices, every set of child attachment vertices, a range of child arms (shafts up to length 2, gadgets up to a 4-cycle) and outside arms satisfying condition (2): the replacement keeps the order and the number of cut vertices and strictly lowers N (14331 cases);
 - Lemma 5 for 0 ≤ k, l ≤ 3 and 1 ≤ p, q ≤ 4 with several outside arms satisfying its hypothesis: N never increases, and ties occur only in the equality cases named in the proof (800 cases, 12 ties);
 - exhaustively over all labelled connected graphs with n ≤ 6 vertices and each 1 ≤ c ≤ n − 2: the minimum of N is M(n, c), and the minimisers up to isomorphism are exactly the chains attaining it.
