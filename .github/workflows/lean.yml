@@ -1,0 +1,31 @@
+name: Lean proofs
+
+on:
+  push:
+    paths: ["results/*/lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["results/*/lean/**", ".github/workflows/lean.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  stone:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: results/fully-semimonotone-q0-matrices-are-p0-matrices/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: results/fully-semimonotone-q0-matrices-are-p0-matrices/lean
+          test: false
+          lint: false
+      - name: Check axioms
+        shell: bash
+        run: |
+          printf 'import Stone\n#print axioms Stone.stone_conjecture\n' > /tmp/Axioms.lean
+          lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
+          grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" /tmp/axioms.txt
+          ! grep -q sorryAx /tmp/axioms.txt

@@ -9,3 +9,4 @@ __pycache__/
 .publish/
 zenodo.json
 paper.tex
+.lake/

@@ -29,7 +29,27 @@ Neither step uses a case analysis in the size of the matrix.
 |---|---|
 | `paper.pdf` | The paper. |
 | `verify.py` | Runs the quick computational check (`supplement/run_all.py --quick`) and prints `{"confirmed": ...}`. |
+| `lean/` | A complete Lean 4 + Mathlib formalization of the main theorem, with no `sorry`. See [`lean/README.md`](lean/README.md). |
 | `supplement/` | Exact rational-arithmetic checks of the paper's statements on concrete matrices: the toolkit `stone_kit.py`, `parity.py`, `audit.py` (every internal claim of Section 4 on one matrix), `examples.py` (Section 5), `run_all.py`, the test matrices in `data/`, and the expected output of the full run. See [`supplement/README.md`](supplement/README.md). |
+
+## Formal verification in Lean 4
+
+The whole proof is formalized in Lean 4 with Mathlib, in [`lean/`](lean/). The final theorem is
+
+~~~lean
+theorem Stone.stone_conjecture {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℝ) :
+    IsE0f M → IsQ0 M → IsP0 M
+~~~
+
+It contains no `sorry`, and `#print axioms Stone.stone_conjecture` reports only Lean's standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`). The definitions it rests on (principal minors, `P0`, `E0`, principal pivot
+transforms, `E0^f`, feasibility, solvability, `Q0`) are in `lean/Stone/Basic.lean`, about 50 lines. To build it,
+install [elan](https://github.com/leanprover/elan) and run, in `lean/`:
+
+~~~sh
+lake exe cache get   # download prebuilt Mathlib
+lake build
+~~~
 
 ## Computational checks
 
