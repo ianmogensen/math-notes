@@ -1,0 +1,18 @@
+[1] stone_kit selftest: selftest: PASS
+[2] audit.py: 506/506 (matrix, parameter) runs with alt_sum = 2 and no problems (253 matrices x 2 parameter pairs)
+[3] controls: 24/24 confirmed NOT E0^f; their alternating sums: 0: 3, 1: 18, 2: 3
+[4] examples.py:
+    == control 3x3: n=3 m=2 s=[1, 1] P=[0, 1] H=[] V=[0, 1] eta=11/10 rho=13/12
+    alternating sum = 1
+    == genericity example eta=1: n=6 m=4 s=[1, 1, 1, 1] P=[0, 1, 2, 3] H=[] V=[0, 1, 2, 3] eta=1 rho=13/12
+    alternating sum = 2
+    == genericity example eta=11/10: n=6 m=4 s=[1, 1, 1, 1] P=[0, 1, 2, 3] H=[] V=[0, 1, 2, 3] eta=11/10 rho=13/12
+    alternating sum = 2
+    == genericity example eta=1/2: n=6 m=4 s=[1, 1, 1, 1] P=[0, 1, 2, 3] H=[] V=[0, 1, 2, 3] eta=1/2 rho=13/12
+    alternating sum = 2
+    == X8: n=8 m=4 s=[1, 1, 1, 1] P=[0, 1, 2, 3] H=[] V=[0, 1, 2, 3] eta=11/10 rho=13/12
+    alternating sum = 2
+    z = ['0', '1', '0', '169/144', '0', '0', '0', '0']  w = q+Mz = ['0', '13/12', '0', '2197/1728', '2', '11/5', '887/3600', '1331/500']  feasible: True
+    solvable at t=2: False
+ALL CHECKS PASSED
+rc=0

@@ -27,6 +27,11 @@ references:
     authors:
       - name: "Anthropic"
     version: "Claude Sonnet 5.5"
+  - type: software
+    title: "Gemini"
+    authors:
+      - name: "Google"
+    version: "Gemini 4"
 abstract: "Math solutions with AI assistance in discovery, drafting, and verification."
 repository-code: https://github.com/ianmogensen/math-notes
 license: MIT
